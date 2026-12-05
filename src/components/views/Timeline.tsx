@@ -1,10 +1,13 @@
 "use client";
 // Day-by-day timeline of the conversation. Bars = messages from others; marks = messages cited as evidence.
-import { useTx } from "@/lib/i18n";
+import { useI18n, useTx } from "@/lib/i18n";
+import { ETH_MONTHS, fmtEth, fmtGreg, toEth } from "@/lib/ethdate";
 import type { Finding, NormalizedConversation } from "@/lib/types";
 
 export default function Timeline({ conv, findings, onPick }: { conv: NormalizedConversation; findings: Finding[]; onPick: (id: string) => void }) {
   const tx = useTx();
+  const { lang } = useI18n();
+  const short = (iso: string) => { if (lang === "en") return iso.slice(5); const e = toEth(iso)!; return `${ETH_MONTHS[lang][e.month - 1].slice(0, lang === "am" ? 3 : 4)} ${e.day}`; };
   const self = new Set(conv.participants.filter((p) => p.is_self).map((p) => p.participant_id));
   const msgs = conv.messages.filter((m) => m.timestamp && m.kind !== "service");
   if (!msgs.length) return null;
@@ -30,7 +33,7 @@ export default function Timeline({ conv, findings, onPick }: { conv: NormalizedC
   return (
     <section className="card p-5" aria-label={tx("Timeline", "የጊዜ መስመር")}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-bold">{tx("Timeline", "የጊዜ መስመር")}</h3>
+        <h3 className="font-bold">{tx("Timeline", "የጊዜ መስመር")} <span className="font-normal text-xs text-ink/50">{lang === "en" ? tx("(hover a day for the Ethiopian date)", "") : tx("Ethiopian calendar", "በኢትዮጵያ ዘመን አቆጣጠር")}</span></h3>
         <div className="flex gap-3 text-xs text-ink/60">
           <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm bg-ink/70" />{tx("from others", "ከሌሎች")}</span>
           <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm bg-ink/15" />{tx("from you", "ከእርስዎ")}</span>
@@ -40,7 +43,7 @@ export default function Timeline({ conv, findings, onPick }: { conv: NormalizedC
       </div>
       <div className="mt-4 flex items-end gap-[3px] h-40 overflow-x-auto pb-6 relative">
         {buckets.map((b, i) => (
-          <div key={b.date} className="flex flex-col items-center justify-end h-full min-w-[14px] flex-1 relative group">
+          <div key={b.date} title={`${fmtEth(b.date, lang)} · ${fmtGreg(b.date, lang)}`} className="flex flex-col items-center justify-end h-full min-w-[14px] flex-1 relative group">
             <div className="flex flex-col-reverse items-center gap-0.5 mb-1">
               {b.marks.map((mk) => (
                 <button key={mk.id} title={mk.id} onClick={() => { onPick(mk.id); document.getElementById(`msg-${mk.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }); }}
@@ -50,7 +53,7 @@ export default function Timeline({ conv, findings, onPick }: { conv: NormalizedC
             <div className="w-full rounded-t bg-ink/70" style={{ height: `${(b.others / max) * 70}%` }} />
             <div className="w-full bg-ink/15" style={{ height: `${(b.selfN / max) * 70}%` }} />
             {(i === 0 || i === buckets.length - 1 || b.others + b.selfN > 0) && (
-              <span className="absolute -bottom-5 text-[9px] text-ink/45 whitespace-nowrap">{b.others + b.selfN > 0 || i === 0 ? b.date.slice(5) : ""}</span>
+              <span className="absolute -bottom-5 text-[9px] text-ink/45 whitespace-nowrap">{b.others + b.selfN > 0 || i === 0 ? short(b.date) : ""}</span>
             )}
           </div>
         ))}
