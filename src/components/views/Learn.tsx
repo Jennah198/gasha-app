@@ -30,7 +30,7 @@ export default function Learn() {
 
   return (
     <>
-      <PageHead tag="working" img="/img/learn.webp" eyebrow={tx("Ethiopian law · UN guidance · Digital safety", "የኢትዮጵያ ሕግ · የተ.መ.ድ መመሪያ · ዲጂታል ደህንነት")} title={tx("Learn & know your rights", "ይማሩ፣ መብትዎን ይወቁ")} sub={tx("The same verified library the companion uses. Legal text is shown word-for-word from the cited source.", "አጋዡ የሚጠቀምበት የተረጋገጠ ቤተ-መጽሐፍት። የሕግ ጽሑፍ ከምንጩ ቃል በቃል ይታያል።")} />
+      <PageHead tag="working" eyebrow={tx("Ethiopian law · UN guidance · Digital safety", "የኢትዮጵያ ሕግ · የተ.መ.ድ መመሪያ · ዲጂታል ደህንነት")} title={tx("Learn & know your rights", "ይማሩ፣ መብትዎን ይወቁ")} sub={tx("The same verified library the companion uses. Legal text is shown word-for-word from the cited source.", "አጋዡ የሚጠቀምበት የተረጋገጠ ቤተ-መጽሐፍት። የሕግ ጽሑፍ ከምንጩ ቃል በቃል ይታያል።")} />
       <div className="mx-auto max-w-6xl px-4 py-8">
         <div className="flex flex-wrap gap-2">
           {(["all", "digital_safety", "gbv", "legal", "services"] as const).map((d) => (

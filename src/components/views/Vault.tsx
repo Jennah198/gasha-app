@@ -46,7 +46,7 @@ export default function VaultView() {
 
   return (
     <>
-      <PageHead tag="working" img="/img/vault.webp" eyebrow={tx("Private · encrypted · yours", "የግል · የተመሰጠረ · የእርስዎ")} title={tx("My private vault", "የግል ማስቀመጫዬ")} sub={tx("Keep screenshots, voice messages, videos, documents, notes and findings. Only what you choose to save. Nobody else, including us, can see it.", "ስክሪንሾቶችን፣ የድምፅ መልዕክቶችን፣ ቪዲዮዎችን፣ ሰነዶችን፣ ማስታወሻዎችንና ግኝቶችን ያስቀምጡ። እርስዎ የመረጡት ብቻ። እኛን ጨምሮ ማንም ሊያየው አይችልም።")} />
+      <PageHead tag="working" eyebrow={tx("Private · encrypted · yours", "የግል · የተመሰጠረ · የእርስዎ")} title={tx("My private vault", "የግል ማስቀመጫዬ")} sub={tx("Keep screenshots, voice messages, videos, documents, notes and findings. Only what you choose to save. Nobody else, including us, can see it.", "ስክሪንሾቶችን፣ የድምፅ መልዕክቶችን፣ ቪዲዮዎችን፣ ሰነዶችን፣ ማስታወሻዎችንና ግኝቶችን ያስቀምጡ። እርስዎ የመረጡት ብቻ። እኛን ጨምሮ ማንም ሊያየው አይችልም።")} />
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-[1fr_340px] gap-6 items-start">
         <div className="space-y-5">
           <div className="flex flex-wrap gap-2">

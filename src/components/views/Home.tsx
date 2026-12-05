@@ -37,9 +37,16 @@ export default function Home() {
             </div>
           </div>
           <div className="relative">
-            <div className="photo aspect-[4/3.4] md:rotate-[1.5deg]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/hero.webp" alt={tx("A smiling woman holding her phone", "ስልኳን የያዘች ፈገግ ያለች ሴት")} className="size-full object-cover object-[50%_30%]" />
+            <div className="rounded-[2rem] bg-gradient-to-br from-blush via-blush-3 to-lilac aspect-[4/3.4] md:rotate-[1.5deg] p-6 md:p-8 pb-28 md:pb-32 grid content-center gap-3" aria-hidden="true">
+              {[
+                ["scan", tx("Read on your device", "በመሣሪያዎ ይነበባል")],
+                ["lock", tx("Encrypted, in your vault", "የተመሰጠረ፣ በማስቀመጫዎ")],
+                ["book", tx("The law, word for word", "ሕጉ ቃል በቃል")],
+              ].map(([ic, label]) => (
+                <div key={ic} className="card px-4 py-3 flex items-center gap-3 font-semibold">
+                  <span className="size-9 rounded-xl bg-blush text-rose grid place-items-center"><Icon name={ic} className="size-4" /></span>{label}
+                </div>
+              ))}
             </div>
             <div className="absolute -bottom-6 left-4 md:-left-8 card px-5 py-4 max-w-[260px]">
               <div className="flex items-center gap-2 font-display font-bold text-lg"><span className="size-8 rounded-xl bg-blush text-rose grid place-items-center"><Icon name="shield" className="size-4" /></span>{tx("Stay safe. Stay private.", "ደህና ይሁኑ። ግላዊነትዎ ይጠበቅ።")}</div>
@@ -86,23 +93,6 @@ export default function Home() {
               </button>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* PHOTO BAND */}
-      <section className="mx-auto max-w-6xl px-4 pt-16">
-        <div className="grid md:grid-cols-3 gap-4">
-          {[
-            { src: "/img/culture.webp", alt: tx("People in traditional white clothing celebrating", "ባህላዊ ነጭ ልብስ የለበሱ ሰዎች ሲያከብሩ"), cap: tx("Made with Ethiopian women in mind", "ኢትዮጵያውያን ሴቶችን ታሳቢ አድርጎ የተሰራ") },
-            { src: "/img/addis.webp", alt: tx("Addis Ababa skyline", "የአዲስ አበባ ገጽታ"), cap: tx("Starting in Addis Ababa", "ከአዲስ አበባ ጀምሮ") },
-            { src: "/img/window.webp", alt: tx("Two smiling women at a window", "በመስኮት ፈገግ ያሉ ሁለት ሴቶች"), cap: tx("Your pace, your choices", "በእርስዎ ፍጥነት፣ በእርስዎ ምርጫ") },
-          ].map((x) => (
-            <figure key={x.src} className="photo relative aspect-[4/3]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={x.src} alt={x.alt} className="size-full object-cover" loading="lazy" />
-              <figcaption className="absolute left-3 bottom-3 right-3 rounded-2xl bg-white/90 backdrop-blur px-4 py-2.5 text-sm font-semibold">{x.cap}</figcaption>
-            </figure>
-          ))}
         </div>
       </section>
 
