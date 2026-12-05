@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { OM } from "./om";
+import { savePrefLang } from "./lock";
 
 export type Lang = "am" | "en" | "om";
 export const LANGS: { id: Lang; label: string; name: string }[] = [
@@ -79,8 +80,10 @@ const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: Key) 
   t: (k) => D[k].en,
 });
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("am");
+export function I18nProvider({ children, initial = "am" }: { children: ReactNode; initial?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(initial);
+  // The chosen language becomes the default the next time the passcode is entered.
+  const setLang = (l: Lang) => { setLangState(l); savePrefLang(l); };
   return <Ctx.Provider value={{ lang, setLang, t: (k) => D[k][lang] }}>{children}</Ctx.Provider>;
 }
 

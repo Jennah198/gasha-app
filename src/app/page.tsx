@@ -4,9 +4,11 @@ import Calculator from "@/components/Calculator";
 import AppShell from "@/components/AppShell";
 import { I18nProvider } from "@/lib/i18n";
 import { lockAndClear } from "@/lib/vault";
+import type { Lang } from "@/lib/i18n";
 
 export default function Page() {
   const [open, setOpen] = useState(false);
+  const [lang, setLang] = useState<Lang>("am");
   // A fresh key remounts the app after a quick exit so no analysis state survives.
   const [session, setSession] = useState(0);
   const lastEsc = useRef(0);
@@ -32,9 +34,9 @@ export default function Page() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, exit]);
 
-  if (!open) return <Calculator onUnlock={() => setOpen(true)} />;
+  if (!open) return <Calculator onUnlock={(l) => { setLang(l); setOpen(true); }} />;
   return (
-    <I18nProvider key={session}>
+    <I18nProvider key={session} initial={lang}>
       <AppShell onExit={exit} />
     </I18nProvider>
   );
