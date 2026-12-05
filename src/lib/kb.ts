@@ -19,6 +19,13 @@ export interface KbEntry {
   keywords: string;
   review: "verbatim_source" | "draft_pending_expert_review" | "pending_verification";
   note: string;
+  note_am?: string;
+  /** Amharic text of the provision, from the official Amharic edition. */
+  verbatim_am?: string;
+  /** Official PDF copies served from /public/legal, with the page where the provision is. */
+  legal_pdf?: { en: { url: string; page: number }; am: { url: string; page: number } };
+  /** Survey statistics entry (shown in Learn's "by the numbers" section). */
+  stats?: boolean;
 }
 
 export const KB = raw as KbEntry[];
@@ -39,7 +46,7 @@ const terms = (t: string) => (ETH.test(t) ? (t.length <= 2 ? [t] : bigrams(t).fi
 
 const index = KB.map((e) => {
   const kw = new Set(tokenize(e.keywords).flatMap(terms));
-  const body = new Set(tokenize(`${e.title_en} ${e.title_am} ${e.summary_en} ${e.summary_am}`).flatMap(terms));
+  const body = new Set(tokenize(`${e.title_en} ${e.title_am} ${e.title_om} ${e.summary_en} ${e.summary_am} ${e.summary_om}`).flatMap(terms));
   return { e, kw, body };
 });
 

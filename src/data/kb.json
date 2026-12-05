@@ -79,9 +79,21 @@
   "summary_am": "አንድን ሰው ስጋት የሚፈጥር አደጋ ወይም ጉዳት አደርስብሃለሁ ብሎ ማስፈራራት ወንጀል ነው (በግል አቤቱታ)።",
   "keywords": "threat threaten intimidation scared alarm regret ዛቻ ማስፈራራት ፍርሃት doorsisa sodaachisuu sodaa",
   "review": "verbatim_source",
-  "note": "Verbatim legal text. Penalties and wording may have been amended since publication. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
+  "note": "Verbatim legal text. English as published (WIPO Lex, cross-checked with the official English edition); Amharic transcribed from the official Amharic edition (page 236) and proofread. Penalties may have been amended since. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
   "title_om": "Seera Yakkaa Kwt. 580: Sodaachisuu",
-  "summary_om": "Nama tokko balaa ykn miidhaa sodaa uumuu danda'uun doorsisuun yakka (himata dhuunfaan)."
+  "summary_om": "Nama tokko balaa ykn miidhaa sodaa uumuu danda'uun doorsisuun yakka (himata dhuunfaan).",
+  "verbatim_am": "አንቀጽ 580 ዛቻ\nማንም ሰው በሌላ ሰው ላይ ድንጋጤን ወይም ፍርሀትን በሚቀሰቅስ ሁኔታ ከባድ አደጋ ወይም ጉዳት የሚያደርስበት መሆኑን በመግለጽ ያስፈራራው እንደሆነ፤ የግል አቤቱታ ሲቀርብበት ከአምስት መቶ ብር በማይበልጥ መቀጮ ወይም ከስድስት ወር በማይበልጥ ቀላል እሥራት ይቀጣል፡፡\n\nየዚህ አንቀጽ ድንጋጌ ፍርድ ቤቱ ጥፋተኛው ለወደፊቱ በመልካም ጠባይ እንደሚመራ የማረጋገጫ ቃል እንዲገባና በቂ የሆነ ዋስ እንዲጠራ (አንቀጽ 135) ከማዘዝ የሚያግድ አይደለም፡፡",
+  "legal_pdf": {
+   "en": {
+    "url": "/legal/criminal-code-2004-en.pdf",
+    "page": 393
+   },
+   "am": {
+    "url": "/legal/criminal-code-2004-am.pdf",
+    "page": 236
+   }
+  },
+  "note_am": "የሕጉ ቃል በቃል ጽሑፍ። አማርኛው ከኦፊሴላዊው የአማርኛ እትም (ገጽ 236) የተገለበጠና የተረጋገጠ ነው። ቅጣቶች ከዚያ በኋላ ተሻሽለው ሊሆን ይችላል፤ ከመተማመንዎ በፊት ብቁ የሕግ ባለሙያ (ለምሳሌ ኢሴሕባማ) ያማክሩ።"
  },
  {
   "id": "crim-581",
@@ -100,9 +112,21 @@
   "summary_am": "ክብርዎን ወይም መልካም ስምዎን የሚጎዳ ነገር እገልጻለሁ ብሎ ፍላጎቱን እንዲቀበሉ ማስገደድ በሕጉ ተሸፍኗል።",
   "keywords": "blackmail expose photos reveal secret family reputation shame sextortion ፎቶ ማጋለጥ ውርደት ጥቁር ማስፈራሪያ ፎቶ አሰራጫለሁ suuraa saaxiluu salphina doorsisa maatii",
   "review": "verbatim_source",
-  "note": "Verbatim legal text. Penalties and wording may have been amended since publication. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
+  "note": "Verbatim legal text. English as published (WIPO Lex, cross-checked with the official English edition); Amharic transcribed from the official Amharic edition (page 237) and proofread. Penalties may have been amended since. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
   "title_om": "Seera Yakkaa Kwt. 581: Himataan ykn salphinaan doorsisuu",
-  "summary_om": "Waan ulfina ykn maqaa gaarii keessan (ykn maatii keessanii) miidhu ifa baasuun doorsisanii fedhii isaanii akka fudhattan dirqisiisuun seera kanaan uwwifameera."
+  "summary_om": "Waan ulfina ykn maqaa gaarii keessan (ykn maatii keessanii) miidhu ifa baasuun doorsisanii fedhii isaanii akka fudhattan dirqisiisuun seera kanaan uwwifameera.",
+  "verbatim_am": "አንቀጽ 581 የመክሰስ ወይም የማዋረድ ዛቻ\nማንም ሰው በሌላ ሰው ላይ ወይም ከዚሁ ሰው ጋር በሥጋ ወይም በጋብቻ ዝምድና ወይም በወዳጅነት በተሳሰረ ሰው ላይ የክስ አቤቱታ ወይም የወንጀል ክስ፣ ወይም ክብርን ወይም መልካም ስምን የሚነካ ፍሬ ነገር እገልጻለሁ ብሎ በመዛት ሌላው ሰው ለመልካም ሥነ ምግባር ተቃራኒ የሆነ ፍላጐቱን እንዲፈፅምለት ወይም ግዴታ እንዲገባ ያግባባ እንደሆነ፤ የግል አቤቱታ ሲቀርብበት ከዚህ በላይ በአንቀጽ 580 በተመለከተው ቅጣት ይቀጣል፡፡",
+  "legal_pdf": {
+   "en": {
+    "url": "/legal/criminal-code-2004-en.pdf",
+    "page": 393
+   },
+   "am": {
+    "url": "/legal/criminal-code-2004-am.pdf",
+    "page": 237
+   }
+  },
+  "note_am": "የሕጉ ቃል በቃል ጽሑፍ። አማርኛው ከኦፊሴላዊው የአማርኛ እትም (ገጽ 237) የተገለበጠና የተረጋገጠ ነው። ቅጣቶች ከዚያ በኋላ ተሻሽለው ሊሆን ይችላል፤ ከመተማመንዎ በፊት ብቁ የሕግ ባለሙያ (ለምሳሌ ኢሴሕባማ) ያማክሩ።"
  },
  {
   "id": "crim-582",
@@ -121,9 +145,21 @@
   "summary_am": "በኃይል፣ በከባድ ዛቻ ወይም በሌላ ሕገወጥ መንገድ አንድን ሰው አንድ ነገር እንዲያደርግ ወይም እንዳያደርግ ማስገደድ ወንጀል ነው።",
   "keywords": "coercion force control demand code password isolate ማስገደድ ቁጥጥር dirqisiisuu to'annaa koodii jecha darbii",
   "review": "verbatim_source",
-  "note": "Verbatim legal text. Penalties and wording may have been amended since publication. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
+  "note": "Verbatim legal text. English as published (WIPO Lex, cross-checked with the official English edition); Amharic transcribed from the official Amharic edition (page 237) and proofread. Penalties may have been amended since. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
   "title_om": "Seera Yakkaa Kwt. 582: Dirqisiisuu",
-  "summary_om": "Humnaan, doorsisa cimaan ykn karaa seeraan alaa biraatiin nama tokko waa akka godhu ykn akka hin goone dirqisiisuun yakka."
+  "summary_om": "Humnaan, doorsisa cimaan ykn karaa seeraan alaa biraatiin nama tokko waa akka godhu ykn akka hin goone dirqisiisuun yakka.",
+  "verbatim_am": "አንቀጽ 582 ማስገደድ\nማንም ሰው ከዚህ በላይ ባለው አንቀጽ በተመለከተው ሁኔታ በሌላ ሰው ላይ ወይም ከእርሱ ጋር በሥጋ ወይም በጋብቻ ዝምድና ወይም በወዳጅነት በተሳሰረ ሰው ላይ በኃይል ድርጊት ወይም ከባድ አደጋ ለማድረስ በመዛት ወይም ሕገ ወጥ በሆነ ወይም በማይገባ በማናቸውም ሌላ መንገድ በተበዳዩ ነጻነት ጣልቃ በመግባት አንድን ነገር እንዲያደርግ ወይም እንዳያደርግ ወይም አንድ ነገር መደረጉን እንዲፈቅድ ወይም እንዳይፈቅድ ያስገደደ እንደሆነ፤\n\nከዚህ የበለጠ ከፍተኛ ቅጣት በሚወስን ከባድ ድንጋጌ ተጠያቂ ካልሆነ በቀር ከሦስት ዓመት በማይበልጥ ቀላል እሥራት ወይም በመቀጮ ይቀጣል፡፡",
+  "legal_pdf": {
+   "en": {
+    "url": "/legal/criminal-code-2004-en.pdf",
+    "page": 393
+   },
+   "am": {
+    "url": "/legal/criminal-code-2004-am.pdf",
+    "page": 237
+   }
+  },
+  "note_am": "የሕጉ ቃል በቃል ጽሑፍ። አማርኛው ከኦፊሴላዊው የአማርኛ እትም (ገጽ 237) የተገለበጠና የተረጋገጠ ነው። ቅጣቶች ከዚያ በኋላ ተሻሽለው ሊሆን ይችላል፤ ከመተማመንዎ በፊት ብቁ የሕግ ባለሙያ (ለምሳሌ ኢሴሕባማ) ያማክሩ።"
  },
  {
   "id": "crim-606",
@@ -137,14 +173,26 @@
    "retrieved": "2026-12-05",
    "title": "Criminal Code (Proc. 414/2004), Article 606"
   },
-  "verbatim": "Article 606.- Violation of the Privacy of Correspondence or Consignments. \n(1) Whoever, without lawful authority:\na) deliberately learns about the contents of or opens a business or private closed or open letter, envelope or correspondence, or accesses electronic, telegram, telephone or telecommunication correspondence, commercial or private closed letter or envelope, or a packet, a sealed parcel or any consignment, which is not his; or\nb) having learned of certain facts by opening, even by mistake or negligence, such a closed envelope or parcel not addressed to him, divulges such facts or derives a gain therefrom,\nis punishable, upon complaint, with a fine not exceeding one thousand Birr, or according to the circumstances of the case, with simple imprisonment not exceeding three months.\n(2) Whoever intentionally and unlawfully intercepts, destroys, retains or diverts from their true destination such correspondence or packages, is punishable upon accusation with simple imprisonment not exceeding six months, where his act does not constitute a specific crime punishable more severely.\n(3) Nothing shall affect the provisions relating to breach of official secrecy, unlawful disposal of objects in charge and appropriation and misappropriation in the discharge of duties by public servants (Arts.397, 412 and 413).\nTITLE III CRIMES AGAINST HONOUR \nCHAPTER I GENERAL PROVISIONS",
+  "verbatim": "Article 606.- Violation of the Privacy of Correspondence or Consignments. \n(1) Whoever, without lawful authority:\na) deliberately learns about the contents of or opens a business or private closed or open letter, envelope or correspondence, or accesses electronic, telegram, telephone or telecommunication correspondence, commercial or private closed letter or envelope, or a packet, a sealed parcel or any consignment, which is not his; or\nb) having learned of certain facts by opening, even by mistake or negligence, such a closed envelope or parcel not addressed to him, divulges such facts or derives a gain therefrom,\nis punishable, upon complaint, with a fine not exceeding one thousand Birr, or according to the circumstances of the case, with simple imprisonment not exceeding three months.\n(2) Whoever intentionally and unlawfully intercepts, destroys, retains or diverts from their true destination such correspondence or packages, is punishable upon accusation with simple imprisonment not exceeding six months, where his act does not constitute a specific crime punishable more severely.\n(3) Nothing shall affect the provisions relating to breach of official secrecy, unlawful disposal of objects in charge and appropriation and misappropriation in the discharge of duties by public servants (Arts.397, 412 and 413).",
   "summary_en": "Accessing someone else's electronic or telecommunication correspondence without lawful authority is punishable upon complaint.",
   "summary_am": "ያለ ሕጋዊ ሥልጣን የሌላ ሰውን የኤሌክትሮኒክ ወይም የቴሌኮም መልዕክት ማየት በአቤቱታ ያስቀጣል።",
   "keywords": "read my messages access account spy phone hacked privacy correspondence መልዕክት ስልክ መሰለል ergaa koo dubbisuu akkaawuntii hatuu basaasuu bilbila",
   "review": "verbatim_source",
-  "note": "Verbatim legal text. Penalties and wording may have been amended since publication. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
+  "note": "Verbatim legal text. English as published (WIPO Lex, cross-checked with the official English edition); Amharic transcribed from the official Amharic edition (page 246) and proofread. Penalties may have been amended since. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
   "title_om": "Seera Yakkaa Kwt. 606: Dhuunfaa walqunnamtii cabsuu",
-  "summary_om": "Hayyama seeraa malee ergaa elektirooniksii ykn telekoomii nama biraa ilaaluun himataan adabsiisa."
+  "summary_om": "Hayyama seeraa malee ergaa elektirooniksii ykn telekoomii nama biraa ilaaluun himataan adabsiisa.",
+  "verbatim_am": "አንቀጽ 606 የመጻጻፍ ወይም የግንኙነት ግላዊነት መብትን መድፈር\n(1) ማንም ሰው በሕግ ሳይፈቀድለት፡-\nሀ/ የርሱ ያልሆነውን የሥራ /የመሥሪያ ቤት/ የጉዳይ ማስፈጸሚያ ወይም የግል የሆነ ዝግ ወይም ግልፅ የደብዳቤ /የፖስታ/ ወይም የመጻጻፍ፣ የቴሌግራም፣ የስልክ /የቴሌፎን/፣ የኤሌክትሮኒክ ወይም የቴሌኮሙኒኬሽን ወይም በማናቸውም ሌላ ዘዴ የሚደረግ ግንኙነትን፣ የንግድ ወይም የግል የሆነ የተዘጋ ደብዳቤን ወይም ኤንቬሎፕን ወይም አንድን ጥቅል፤ የታሸገ ጥቅል ዕቃን /ኮሊ/ ወይም ማናቸውንም የተላከ ነገር አስቦ የከፈተ ወይም ውስጡ ያለውን ነገር ያወቀ እንደሆነ፣ ወይም\nለ/ ለእርሱ ያልተላከውን እንደዚህ ዓይነቱን ደብዳቤ ወይም የታሸገ ጥቅል /ኮሊ/ በስህተት ወይም በቸልተኛነት በመክፈት አንዳንድ ነገሮችን ካወቀ በኋላ ለሌላ ሰው ያሳወቀ ወይም ጥቅም ያገኘበት እንደሆነ፤\nየግል አቤቱታ ሲቀርብበት ከአንድ ሺህ ብር በማይበልጥ መቀጮ ወይም እንደነገሩ ሁኔታ ከሦስት ወር በማይበልጥ ቀላል እሥራት ይቀጣል፡፡\n(2) ማንም ሰው አስቦና ህገወጥ በሆነ መንገድ እንደዚህ ዓይነቱን ደብዳቤ ወይም የሚላክ ዕቃ ወደተላከበት አድራሻ እንዳይደርስ ያቋረጠ ወይም ያስቀረ፣ ወደ ሌላ አድራሻ እንዲደርስ ያደረገ ወይም ያወደመ እንደሆነ፣ ድርጊቱ የበለጠ ቅጣት በሚያስከትል ድንጋጌ የሚያስጠይቅ ካልሆነ በቀር በወንጀል ክስ አቅራቢነት ከስድስት ወር በማይበልጥ ቀላል እሥራት ይቀጣል፡፡\n(3) በመንግሥት ሠራተኞች ስለሚፈጸሙ የሥራ ምስጢርን ስለመግለጽ፣ በአደራ በተሰጠ ዕቃ ያለአግባብ ስለማዘዝ እና በሥራ ተግባር ስለሚፈጸም የመውሰድና የመሠወር ወንጀሎች የተመለከቱት ድንጋጌዎች (አንቀጽ 397፣ 412 እና 413) እንደተጠበቁ ናቸው፡፡",
+  "legal_pdf": {
+   "en": {
+    "url": "/legal/criminal-code-2004-en.pdf",
+    "page": 406
+   },
+   "am": {
+    "url": "/legal/criminal-code-2004-am.pdf",
+    "page": 246
+   }
+  },
+  "note_am": "የሕጉ ቃል በቃል ጽሑፍ። አማርኛው ከኦፊሴላዊው የአማርኛ እትም (ገጽ 246) የተገለበጠና የተረጋገጠ ነው። ቅጣቶች ከዚያ በኋላ ተሻሽለው ሊሆን ይችላል፤ ከመተማመንዎ በፊት ብቁ የሕግ ባለሙያ (ለምሳሌ ኢሴሕባማ) ያማክሩ።"
  },
  {
   "id": "crim-613",
@@ -163,9 +211,21 @@
   "summary_am": "የአንድን ሰው ክብር ወይም ስም ለማጥፋት የሚነገሩ፣ በተለይ ሐሰተኛ፣ ቃላት በአቤቱታ ያስቀጣሉ።",
   "keywords": "defamation fake page lies reputation rumours impersonation ስም ማጥፋት ሐሰት maqaa balleessuu fuula sobaa soba",
   "review": "verbatim_source",
-  "note": "Verbatim legal text. Penalties and wording may have been amended since publication. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
+  "note": "Verbatim legal text. English as published (WIPO Lex, cross-checked with the official English edition); Amharic transcribed from the official Amharic edition (page 249) and proofread. Penalties may have been amended since. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
   "title_om": "Seera Yakkaa Kwt. 613: Maqaa balleessuu",
-  "summary_om": "Ulfina ykn maqaa nama tokkoo balleessuuf odeessa, keessattuu kan sobaa, faca'suun himataan adabsiisa."
+  "summary_om": "Ulfina ykn maqaa nama tokkoo balleessuuf odeessa, keessattuu kan sobaa, faca'suun himataan adabsiisa.",
+  "verbatim_am": "አንቀጽ 613 ስም ማጥፋት እና የሐሰት ሐሜት\n(1) ነገሩ እውነት ሆኖ እና የሌላ ሰውን ክብር ወይም መልካም ስም ለመጉዳት በማሰብ ሌላው ሰው እንደዚህ ያለውን ሥራ ሠርቷል፣ እንደዚህ ያለውን ነገር አድርጓል፣ እንደዚህ ያለ መጥፎ ነገር አለበት በማለት ለሦስተኛ ወገን ያስታወቀ ወይም የገለፀ ማንም ሰው፤\nየግል አቤቱታ ሲቀርብበት በስም ማጥፋት ከስድስት ወር በማይበልጥ ቀላል እሥራት ወይም በመቀጮ ይቀጣል፡፡\nአንድ ሰው በፍርድ መሠረት ጥፋተኛነቱ የተረጋገጠበትን ወይም በአግባቡ የተቀጣበትን ወይም ይቅርታ ወይም ምህረት ያገኘበትን ወንጀል በመጥቀስ መናገር ወይም መግለፅ ስም እንደማጥፋት ተቆጥሮ ከላይ በተመለከተው ቅጣት መሠረት ያስቀጣል፡፡\n(2) የተወራው ወይም የተገለፀው ነገር ሐሰት መሆኑ እየታወቀ ድርጊቱ ተፈፅሞ እንደሆነ፤ ጥፋተኛው የግል አቤቱታ ሲቀርብበት በሐሰት ሐሜት ከአንድ ወር በማያንስ ቀላል እሥራትና በመቀጮ ይቀጣል፡፡\n(3) ጥፋተኛው ወንጀሉን የፈፀመው በመልካም ስም ላይ ከባድ ጉዳት ለማድረስ በማሰብ እንደሆነ፤ ተበዳዩ የግል አቤቱታ ሲያቀርብ ቅጣቱ ከሶስት ወር የማያንስ ቀላል እሥራትና መቀጮ ይሆናል፡፡\n(4) የተነገረው ወይም የተገለፀው ነገር ሐሰት ሆኖ፣ በቸልተኛነት ድርጊቱ ተፈፅሞ እንደሆነ፣ የግል አቤቱታ ሲቀርብበት ከአንድ ዓመት በማይበልጥ ቀላል እሥራት ወይም በመቀጮ ያስቀጣል፡፡\n(5) በባለሥልጣን ዘንድ ሰውን በሐሰት መወንጀል ወይም መክሰስ በአንቀጽ 447 መሠረት የሚያስቀጣ በመሆኑ በስም ማጥፋት ወንጀል በተደራቢነት አያስቀጣም፡፡",
+  "legal_pdf": {
+   "en": {
+    "url": "/legal/criminal-code-2004-en.pdf",
+    "page": 409
+   },
+   "am": {
+    "url": "/legal/criminal-code-2004-am.pdf",
+    "page": 249
+   }
+  },
+  "note_am": "የሕጉ ቃል በቃል ጽሑፍ። አማርኛው ከኦፊሴላዊው የአማርኛ እትም (ገጽ 249) የተገለበጠና የተረጋገጠ ነው። ቅጣቶች ከዚያ በኋላ ተሻሽለው ሊሆን ይችላል፤ ከመተማመንዎ በፊት ብቁ የሕግ ባለሙያ (ለምሳሌ ኢሴሕባማ) ያማክሩ።"
  },
  {
   "id": "crim-620",
@@ -184,9 +244,21 @@
   "summary_am": "አስገድዶ መድፈር በወንጀል ሕጉ ከባድ ወንጀል ነው። በተባባሱ ሁኔታዎች ቅጣቱ ይጨምራል።",
   "keywords": "rape sexual assault forced sex አስገድዶ መድፈር ወሲባዊ ጥቃት gudeeddii miidhaa saalaa",
   "review": "verbatim_source",
-  "note": "Verbatim legal text. Penalties and wording may have been amended since publication. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
+  "note": "Verbatim legal text. English as published (WIPO Lex, cross-checked with the official English edition); Amharic transcribed from the official Amharic edition (page 252) and proofread. Penalties may have been amended since. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
   "title_om": "Seera Yakkaa Kwt. 620: Gudeeddii",
-  "summary_om": "Gudeeddiin seera yakkaa jalatti yakka cimaa dha; haala hammaataa keessatti adabbiin ni dabala."
+  "summary_om": "Gudeeddiin seera yakkaa jalatti yakka cimaa dha; haala hammaataa keessatti adabbiin ni dabala.",
+  "verbatim_am": "አንቀጽ 620 አስገድዶ መድፈር\n(1) ማንም ሰው የኃይል ድርጊት በመጠቀም ወይም በብርቱ ዛቻ ወይም ህሊናዋን እንድትስት ወይም በማናቸውም ሌላ መንገድ መከላከል እንዳትችል በማድረግ ከጋብቻ ውጭ አስገድዶ ከአንዲት ሴት ጋር የግብረ ሥጋ ግንኙነት የፈጸመ እንደሆነ፤\nከአምስት ዓመት እስከ አሥራ አምስት ዓመት በሚደርስ ጽኑ እሥራት ይቀጣል፡፡\n(2) ወንጀሉ የተፈፀመው፡-\nሀ/ ዕድሜዋ አሥራ ሦስት ዓመት ሆኖ አሥራ ስምንት ዓመት ባልሞላት ሴት ልጅ ላይ ሲሆን፤ ወይም\nለ/ በጥፋተኛው መሪነት፣ ቁጥጥር ወይም ሥልጣን ሥር በሆነ የመጦሪያ ቤት፣ የመማጠኛ ቦታ፣ የሕክምና፣ የትምህርት፣ የጠባይ ማረሚያ፣ የመታሠሪያ ወይም የተያዙ ሰዎች መቆያ ተቋማት ውስጥ በምትገኝ ወይም በተከሳሹ ጥበቃ ወይም ቁጥጥር ስር በምትገኝ ወይም የእሱ ጥገኛ በሆነች ሴት ላይ ሲሆን፣ ወይም\nሐ/ በዕድሜ መግፋት፣ በአካል ወይም በአእምሮ ሕመም፣ በመንፈስ ድክመት ወይም በማናቸውም ሌላ ምክንያት የድርጊቱን ምንነት /ባህርይ/ ወይም ድርጊቱ የሚያስከትለውን ውጤት ለይታ ለማወቅ ወይም ለመከላከል በማትችል ሴት ላይ ሲሆን፤ ወይም\nመ/ በጭካኔ ወይም በማሰቃየት፣ ወይም ቁጥራቸው ከአንድ በላይ በሆኑ ወንዶች ህብረት ሲሆን፤\nቅጣቱ ከአምስት ዓመት እስከ ሃያ ዓመት ለመድረስ የሚችል ፅኑ እሥራት ይሆናል፡፡\n(3) አስገድዶ መድፈሩ ከባድ የአካል ወይም የአእምሮ ጉዳትን ወይም ሞትን ያስከተለ ሲሆን ቅጣቱ የዕድሜ ልክ እስራት ይሆናል፡፡\n(4) ከአስገድዶ መድፈሩ ወንጀል ጋር ተያይዞ ተበዳይዋን ከሕግ ውጭ ይዞ የማስቀመጥ ወይም የመጥለፍ ወንጀል የተደረገ ወይም ተበዳይዋ በወንጀሉ ምክንያት በሽታ የተላለፈባት ሲሆን፣ አግባብነት ያላቸው የዚህ ሕግ ድንጋጌዎች በተደራቢነት ተፈፃሚ ይሆናሉ፡፡",
+  "legal_pdf": {
+   "en": {
+    "url": "/legal/criminal-code-2004-en.pdf",
+    "page": 414
+   },
+   "am": {
+    "url": "/legal/criminal-code-2004-am.pdf",
+    "page": 252
+   }
+  },
+  "note_am": "የሕጉ ቃል በቃል ጽሑፍ። አማርኛው ከኦፊሴላዊው የአማርኛ እትም (ገጽ 252) የተገለበጠና የተረጋገጠ ነው። ቅጣቶች ከዚያ በኋላ ተሻሽለው ሊሆን ይችላል፤ ከመተማመንዎ በፊት ብቁ የሕግ ባለሙያ (ለምሳሌ ኢሴሕባማ) ያማክሩ።"
  },
  {
   "id": "crim-625",
@@ -205,9 +277,21 @@
   "summary_am": "አሠሪ፣ መምህር ወይም ተመሳሳይ ሥልጣንን ወይም የሴትን ችግር በመጠቀም ወሲብ ወይም ነውረኛ ድርጊት መፈጸም በአቤቱታ ወንጀል ነው።",
   "keywords": "boss supervisor employer teacher workplace harassment contract job sexual አለቃ ሥራ ትንኮሳ መምህር አለቃዬ አለቃ ወሲባዊ ሥራ ቦታ hoggansa hojjechiisaa bakka hojii dararaa barsiisaa",
   "review": "verbatim_source",
-  "note": "Verbatim legal text. Penalties and wording may have been amended since publication. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
+  "note": "Verbatim legal text. English as published (WIPO Lex, cross-checked with the official English edition); Amharic transcribed from the official Amharic edition (page 254) and proofread. Penalties may have been amended since. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
   "title_om": "Seera Yakkaa Kwt. 625: Rakkoo ykn hirkattummaa dubartii fayyadamuu",
-  "summary_om": "Aangoo hojjechiisaa, barsiisaa ykn kan biraa ykn rakkoo dubartii fayyadamuun saalqunnamtii ykn gocha qaanii raawwachuun himataan yakka."
+  "summary_om": "Aangoo hojjechiisaa, barsiisaa ykn kan biraa ykn rakkoo dubartii fayyadamuun saalqunnamtii ykn gocha qaanii raawwachuun himataan yakka.",
+  "verbatim_am": "አንቀጽ 625 አንድ ሴት ያለባትን ከፍ ያለ ችግር ወይም ጥገኝነትዋን ምክንያት በማድረግ የሚፈፀም ድርጊት\nከዚህ በላይ ከተመለከቱት ሁኔታዎች ውጭ ማንም ሰው ባንዲት ሴት ላይ የደረሰውን ከፍ ያለ ቁሣዊ ችግር ወይም የኅሊና ኅዘን ምክንያት በማድረግ ወይም በጠባቂነት፣ በአስተማሪነት፣ በአሳዳሪነት፣ በአሠሪነት ወይም ይህን በመሰለ በማናቸውም ሌላ ግንኙነት ምክንያት ያገኘውን ሥልጣን፣ ኃላፊነት ወይም ችሎታ በመጠቀም ከተባለችው ሴት ጋር የግብረ ሥጋ ግንኙነት የፈፀመ ወይም የግብረ ሥጋ ግንኙነትን የመሰለ ድርጊት ወይም ለንፅህና ክብር ተቃራኒ የሆነ ማናቸውንም ሌላ አይነት ድርጊት የፈጸመ እንደሆነ፤\n\nየግል አቤቱታ ሲቀርብበት በቀላል እሥራት ይቀጣል፡፡",
+  "legal_pdf": {
+   "en": {
+    "url": "/legal/criminal-code-2004-en.pdf",
+    "page": 417
+   },
+   "am": {
+    "url": "/legal/criminal-code-2004-am.pdf",
+    "page": 254
+   }
+  },
+  "note_am": "የሕጉ ቃል በቃል ጽሑፍ። አማርኛው ከኦፊሴላዊው የአማርኛ እትም (ገጽ 254) የተገለበጠና የተረጋገጠ ነው። ቅጣቶች ከዚያ በኋላ ተሻሽለው ሊሆን ይችላል፤ ከመተማመንዎ በፊት ብቁ የሕግ ባለሙያ (ለምሳሌ ኢሴሕባማ) ያማክሩ።"
  },
  {
   "id": "crim-640",
@@ -226,9 +310,21 @@
   "summary_am": "ጸያፍ ምስሎችን መሥራት፣ ማሰራጨት ወይም ማዘዋወር ያስቀጣል።",
   "keywords": "share photos nude images distribute post leak obscene ምስል ማሰራጨት suuraa raabsuu maxxansuu qaanii",
   "review": "verbatim_source",
-  "note": "Verbatim legal text. Penalties and wording may have been amended since publication. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
+  "note": "Verbatim legal text. English as published (WIPO Lex, cross-checked with the official English edition); Amharic transcribed from the official Amharic edition (page 261) and proofread. Penalties may have been amended since. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
   "title_om": "Seera Yakkaa Kwt. 640: Maxxansa qaanii",
-  "summary_om": "Suuraa ykn waan qaanii hojjechuu, qabachuu, raabsuu ykn faca'suun adabsiisa."
+  "summary_om": "Suuraa ykn waan qaanii hojjechuu, qabachuu, raabsuu ykn faca'suun adabsiisa.",
+  "verbatim_am": "አንቀጽ 640 ፀያፍ ወይም የብልግና ወይም ለመልካም ጠባይ ተቃራኒ የሆኑ ነገሮችን ለሕዝብ መግለፅ\n(1) ማንም ሰው፡-\nሀ/ ጸያፍ ወይም ለመልካም ጠባይ ተቃራኒ የሆኑ ጽሑፎችን፣ ምስሎችን፣ ስዕላዊ መግለጫዎችን /ፖስተሮችን/፣ ፊልሞችን ወይም ሌሎች ነገሮችን ያዘጋጀ፣ ወደ አገር ውስጥ ያስገባ ወይም ወደ ውጭ አገር የላከ፣ ያጓጓዘ፣ የተቀበለ፣ የያዘ፣ ለህዝብ ያሳየ፣ ለሽያጭ ወይም ለኪራይ ያቀረበ፣ ያከፋፈለ፣ ያሰራጨ ወይም በማናቸውም ሌላ መንገድ ከቦታ ቦታ ያዘዋወረ ወይም በነዚህ ነገሮች የነገደ፤ ወይም\nለ/ እነዚህ ነገሮች እንደምን ወይም ከማን ሊገኙ ወይም ሊዘዋወሩ፣ ሊሠራጩ እንደሚችሉ በማናቸውም ዘዴ በቀጥታም ሆነ በተዘዋዋሪ ያስታወቀ፣ ያመለከተ ወይም እንዲታወቅ ያደረገ፤\nእንደሆነ፤ የተከሰሰባቸው ነገሮች መወረሳቸው ወይም እንዲጠፉ መደረጋቸው ሳይቀር ከስድስት ወር በማያንስ ቀላል እስራት እና በመቀጮ ይቀጣል፡፡\n(2) ወንጀለኛው፡-\nሀ/ ይህ ዓይነቱን ንግድ ሙያው አድርጐ የያዘው ወይም የተሠማራበት፤\nለ/ እንደዚህ ያሉትን ነገሮች ለአካለ መጠን ላልደረሱ ልጆች አስቦ ያሳየ፣ የሰጠ ወይም ያስረከበ እንደሆነ፤ ወይም\nሐ/ ለዚሁ ዓላማ ሲባል አካለ መጠን ያልደረሱ ልጆች የግብረ ሥጋ ግንኙነት የፈጸሙ በማስመሰል ያሳየ ወይም ሀፍረተ ሥጋቸው እንዲታይ ያደረገ እንደሆነ፣\nቅጣቱ ከአንድ ዓመት የማያንስ ቀላል እሥራት እና ከአስር ሺህ ብር የማይበልጥ መቀጮ ይሆናል፡፡",
+  "legal_pdf": {
+   "en": {
+    "url": "/legal/criminal-code-2004-en.pdf",
+    "page": 425
+   },
+   "am": {
+    "url": "/legal/criminal-code-2004-am.pdf",
+    "page": 261
+   }
+  },
+  "note_am": "የሕጉ ቃል በቃል ጽሑፍ። አማርኛው ከኦፊሴላዊው የአማርኛ እትም (ገጽ 261) የተገለበጠና የተረጋገጠ ነው። ቅጣቶች ከዚያ በኋላ ተሻሽለው ሊሆን ይችላል፤ ከመተማመንዎ በፊት ብቁ የሕግ ባለሙያ (ለምሳሌ ኢሴሕባማ) ያማክሩ።"
  },
  {
   "id": "crim-564",
@@ -247,9 +343,21 @@
   "summary_am": "የትዳር አጋርን ወይም አብሮ የሚኖርን ሰው አካላዊ ወይም አእምሯዊ ጤና የሚጎዳ ጥቃት በሕጉ ተሸፍኗል።",
   "keywords": "husband partner domestic violence marriage boyfriend ባል የትዳር አጋር የቤት ውስጥ ጥቃት abbaa manaa hiriyaa jeequmsa manaa gaa'ela",
   "review": "verbatim_source",
-  "note": "Verbatim legal text. Penalties and wording may have been amended since publication. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
+  "note": "Verbatim legal text. English as published (WIPO Lex, cross-checked with the official English edition); Amharic transcribed from the official Amharic edition (page 230) and proofread. Penalties may have been amended since. Confirm with a qualified Ethiopian lawyer (e.g. EWLA) before relying on it.",
   "title_om": "Seera Yakkaa Kwt. 564: Jeequmsa hiriyaa gaa'elaa ykn waliin jiraataa irratti",
-  "summary_om": "Jeequmsi fayyaa qaamaa ykn sammuu hiriyaa gaa'elaa ykn nama waliin jiraatu miidhu seera kanaan uwwifameera."
+  "summary_om": "Jeequmsi fayyaa qaamaa ykn sammuu hiriyaa gaa'elaa ykn nama waliin jiraatu miidhu seera kanaan uwwifameera.",
+  "verbatim_am": "አንቀጽ 564 በትዳር ጓደኛ ወይም ከጋብቻ ውጭ በሆነ የግብረ ሥጋ ግንኙነት አብሮ በሚኖር ሰው ላይ ጥቃት ማድረስ\nማንም ሰው በትዳር ጓደኛው ወይም ከጋብቻ ውጭ በሆነ የግብረ ሥጋ ግንኙነት አብሮት በሚኖር ሰው አካል ወይም የአእምሮ ጤንነት ላይ ከባድ ወይም ቀላል ጉዳት በሚያደርስ ሁኔታ ጥቃት የፈጸመበት እንደሆነ፤\n\nተገቢነት ያለው የዚህ ሕግ ድንጋጌ (አንቀጽ 555 እስከ 560) ተፈፃሚ ይሆንበታል፡፡",
+  "legal_pdf": {
+   "en": {
+    "url": "/legal/criminal-code-2004-en.pdf",
+    "page": 384
+   },
+   "am": {
+    "url": "/legal/criminal-code-2004-am.pdf",
+    "page": 230
+   }
+  },
+  "note_am": "የሕጉ ቃል በቃል ጽሑፍ። አማርኛው ከኦፊሴላዊው የአማርኛ እትም (ገጽ 230) የተገለበጠና የተረጋገጠ ነው። ቅጣቶች ከዚያ በኋላ ተሻሽለው ሊሆን ይችላል፤ ከመተማመንዎ በፊት ብቁ የሕግ ባለሙያ (ለምሳሌ ኢሴሕባማ) ያማክሩ።"
  },
  {
   "id": "computer-crime-958",
@@ -502,5 +610,27 @@
   "note": "Practical guidance written by the Gasha team from widely published platform safety advice. DRAFT: pending review by a cybersecurity practitioner and a GBV specialist.",
   "title_om": "Akkaawuntii ykn fuula sobaa maqaa keessaniin",
   "summary_om": "Liinkii/maqaa fayyadamaa fi suuraa iskiriinii walitti qabaa, unka gabaasa fakkeessuu waltajjichaa fayyadamaa. Hiriyoonni amanamoon akka gabaasan gaafadhaa. Tajaajilli seera qabeessi chaatii keessatti koodii hin gaafatu."
+ },
+ {
+  "id": "dhs-et-2016",
+  "domain": "gbv",
+  "jurisdiction": "Ethiopia",
+  "title_en": "How common is acceptance of wife-beating? (Ethiopia DHS 2016)",
+  "title_am": "ሚስትን መምታት ተቀባይነት ያለው ይመስላቸዋል? (የኢትዮጵያ DHS 2016)",
+  "title_om": "Haadha manaa rukutuun fudhatama qabaa? (DHS Itoophiyaa 2016)",
+  "source": {
+   "url": "https://dhsprogram.com/",
+   "publisher": "Demographic and Health Surveys (DHS) Program, Ethiopia 2016, via the team's dataset (violence_data.csv)",
+   "retrieved": "2026-12-05",
+   "title": "Attitudes towards wife-beating, Ethiopia 2016"
+  },
+  "verbatim": null,
+  "summary_en": "In Ethiopia's 2016 Demographic and Health Survey, 69.8% of rural women and 39.2% of urban women aged 15–49 said a husband is justified in hitting or beating his wife for at least one reason (men: 30.8% rural, 15.1% urban). Among women with no education it was 71.9%, with higher education 26.1%. These are attitudes, not rates of violence. Violence is never your fault, and you deserve support.",
+  "summary_am": "በ2016 (እ.ኤ.አ.) የኢትዮጵያ የሥነ-ሕዝብና ጤና ጥናት፣ ዕድሜያቸው 15–49 ከሆኑ ሴቶች በገጠር 69.8% በከተማ 39.2% ባል ሚስቱን ቢያንስ በአንድ ምክንያት መምታቱ ተገቢ ነው ብለዋል (ወንዶች፦ ገጠር 30.8%፣ ከተማ 15.1%)። ያልተማሩ ሴቶች 71.9%፣ ከፍተኛ ትምህርት ያላቸው 26.1%። ይህ አመለካከት እንጂ የጥቃት መጠን አይደለም። ጥቃት በፍጹም የእርስዎ ጥፋት አይደለም፤ ድጋፍ ይገባዎታል።",
+  "summary_om": "Qorannoo Dimoograafii fi Fayyaa Itoophiyaa 2016tti, dubartoota umuriin isaanii 15–49 keessaa baadiyyaa 69.8% fi magaalaa 39.2% abbaan manaa sababa tokkoof haadha manaa isaa rukutuun sirrii dha jedhan (dhiirota: baadiyyaa 30.8%, magaalaa 15.1%). Dubartoota hin baranne 71.9%, barnoota olaanaa 26.1%. Kun ilaalcha malee baay'ina miidhaa miti. Miidhaan yeroo kamuu balleessaa kee miti; deeggarsa ni malta.",
+  "keywords": "statistics data survey dhs how common normal beating hitting husband wife justified attitudes domestic violence rural urban education ቁጥር ጥናት መረጃ መምታት ባል ሚስት የቤት ውስጥ ጥቃት ስታቲስቲክስ lakkoofsa qorannoo rukutuu abbaa manaa haadha manaa",
+  "review": "verbatim_source",
+  "note": "Figures copied from the dataset provided by the team (DHS Program, Ethiopia 2016 survey round). They measure attitudes among women and men aged 15–49, not how often violence happens.",
+  "stats": true
  }
 ]
