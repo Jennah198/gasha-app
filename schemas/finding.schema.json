@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gasha.local/schemas/finding.schema.json",
+  "title": "Finding",
+  "description": "One evidence-linked analysis result. Produced by the LLM classifier (message signals) or deterministic temporal rules (patterns). Never a prediction of violence, never a verdict.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["finding_id", "conversation_id", "kind", "category", "concern_level", "title", "explanation", "evidence", "confidence_band", "alternative_interpretations", "limitations", "recommended_resources", "engine", "user_disposition", "created_at"],
+  "properties": {
+    "finding_id": { "type": "string" },
+    "conversation_id": { "type": "string" },
+    "kind": { "enum": ["message_signal", "temporal_pattern"] },
+    "category": {
+      "enum": [
+        "threats_intimidation",
+        "blackmail_sextortion",
+        "cyberstalking_surveillance",
+        "harassment_sexual",
+        "coercive_control",
+        "impersonation_identity",
+        "account_compromise_phishing",
+        "nonconsensual_sharing"
+      ]
+    },
+    "concern_level": {
+      "enum": ["concerning_signal", "repeated_pattern", "needs_context"],
+      "description": "Plain-language level. Deliberately NOT a numeric risk score."
+    },
+    "title": { "type": "string" },
+    "explanation": { "type": "string", "description": "Why this message or sequence may matter." },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["message_id", "excerpt", "timestamp", "role"],
+        "properties": {
+          "message_id": { "type": "string" },
+          "excerpt": { "type": "string" },
+          "timestamp": { "type": ["string", "null"] },
+          "role": { "enum": ["primary", "context"] }
+        }
+      }
+    },
+    "pattern": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["rule_id", "description", "metrics"],
+      "properties": {
+        "rule_id": { "type": "string" },
+        "description": { "type": "string" },
+        "metrics": { "type": "object", "additionalProperties": { "type": ["number", "string"] } }
+      }
+    },
+    "confidence_band": { "enum": ["low", "medium", "high"], "description": "Confidence in the classification, not a probability of future harm." },
+    "alternative_interpretations": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "recommended_resources": { "type": "array", "items": { "type": "string" }, "description": "Knowledge-base entry ids." },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "model", "policy_version"],
+      "properties": {
+        "type": { "enum": ["llm", "rules", "temporal_rules"] },
+        "model": { "type": ["string", "null"] },
+        "policy_version": { "type": "string" }
+      }
+    },
+    "user_disposition": { "enum": ["unreviewed", "dismissed", "corrected", "saved"] },
+    "user_note": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}
