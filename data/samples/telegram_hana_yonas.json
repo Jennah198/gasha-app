@@ -1,0 +1,410 @@
+{
+ "name": "Yonas",
+ "type": "personal_chat",
+ "id": 900000027,
+ "messages": [
+  {
+   "id": 1000,
+   "date": "2026-10-03T19:02:11",
+   "date_unixtime": "1791043331",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "Selam Hana, how was work?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Selam Hana, how was work?"
+    }
+   ]
+  },
+  {
+   "id": 1001,
+   "date": "2026-10-03T19:10:40",
+   "date_unixtime": "1791043840",
+   "type": "message",
+   "from": "Hana",
+   "from_id": "user7000137",
+   "text": "ሰላም ነው፣ ደክሞኛል። ቤት ገባሁ",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "ሰላም ነው፣ ደክሞኛል። ቤት ገባሁ"
+    }
+   ]
+  },
+  {
+   "id": 1002,
+   "date": "2026-10-03T19:11:02",
+   "date_unixtime": "1791043862",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "Who drove you home? I saw a car outside.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Who drove you home? I saw a car outside."
+    }
+   ]
+  },
+  {
+   "id": 1003,
+   "date": "2026-10-03T19:15:20",
+   "date_unixtime": "1791044120",
+   "type": "message",
+   "from": "Hana",
+   "from_id": "user7000137",
+   "text": "A colleague. Why are you watching my house?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "A colleague. Why are you watching my house?"
+    }
+   ]
+  },
+  {
+   "id": 1004,
+   "date": "2026-10-05T22:40:05",
+   "date_unixtime": "1791229205",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "location ላኪልኝ አሁኑኑ። where are you?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "location ላኪልኝ አሁኑኑ። where are you?"
+    }
+   ]
+  },
+  {
+   "id": 1005,
+   "date": "2026-10-05T22:41:10",
+   "date_unixtime": "1791229270",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "Answer me",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Answer me"
+    }
+   ]
+  },
+  {
+   "id": 1006,
+   "date": "2026-10-05T22:41:48",
+   "date_unixtime": "1791229308",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "ለምን አትመልሺም?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "ለምን አትመልሺም?"
+    }
+   ]
+  },
+  {
+   "id": 1007,
+   "date": "2026-10-05T22:43:30",
+   "date_unixtime": "1791229410",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "I know you are at Sara's place.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "I know you are at Sara's place."
+    }
+   ]
+  },
+  {
+   "id": 1008,
+   "date": "2026-10-05T23:05:00",
+   "date_unixtime": "1791230700",
+   "type": "message",
+   "from": "Hana",
+   "from_id": "user7000137",
+   "text": "I'm with my sister. Please don't message me like this.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "I'm with my sister. Please don't message me like this."
+    }
+   ]
+  },
+  {
+   "id": 1009,
+   "date": "2026-10-08T08:12:15",
+   "date_unixtime": "1791436335",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "Give me your Telegram login code, I want to see who you talk to.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Give me your Telegram login code, I want to see who you talk to."
+    }
+   ]
+  },
+  {
+   "id": 1010,
+   "date": "2026-10-08T08:13:02",
+   "date_unixtime": "1791436382",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "የላኩልሽን ኮድ ላኪልኝ። ካልላክሽ ችግር ይፈጠራል",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "የላኩልሽን ኮድ ላኪልኝ። ካልላክሽ ችግር ይፈጠራል"
+    }
+   ]
+  },
+  {
+   "id": 1011,
+   "date": "2026-10-08T08:30:44",
+   "date_unixtime": "1791437444",
+   "type": "message",
+   "from": "Hana",
+   "from_id": "user7000137",
+   "text": "No. That's my private account.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "No. That's my private account."
+    }
+   ]
+  },
+  {
+   "id": 1012,
+   "date": "2026-10-08T08:31:20",
+   "date_unixtime": "1791437480",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "Then delete Facebook and stop talking to your friends. You only need me.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Then delete Facebook and stop talking to your friends. You only need me."
+    }
+   ]
+  },
+  {
+   "id": 1013,
+   "date": "2026-10-14T01:50:03",
+   "date_unixtime": "1791931803",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "Hana",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Hana"
+    }
+   ]
+  },
+  {
+   "id": 1014,
+   "date": "2026-10-14T01:51:40",
+   "date_unixtime": "1791931900",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "ተነሺ",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "ተነሺ"
+    }
+   ]
+  },
+  {
+   "id": 1015,
+   "date": "2026-10-14T01:53:12",
+   "date_unixtime": "1791931992",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "pick up",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "pick up"
+    }
+   ]
+  },
+  {
+   "id": 1016,
+   "date": "2026-10-14T01:58:30",
+   "date_unixtime": "1791932310",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "I'm outside your gate",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "I'm outside your gate"
+    }
+   ]
+  },
+  {
+   "id": 1017,
+   "date": "2026-10-14T02:04:55",
+   "date_unixtime": "1791932695",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "I know you're awake, your last seen just changed",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "I know you're awake, your last seen just changed"
+    }
+   ]
+  },
+  {
+   "id": 1018,
+   "date": "2026-10-14T02:11:09",
+   "date_unixtime": "1791933069",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "ስልኩን አንሺ",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "ስልኩን አንሺ"
+    }
+   ]
+  },
+  {
+   "id": 1019,
+   "date": "2026-10-14T02:20:41",
+   "date_unixtime": "1791933641",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "You can't hide from me",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "You can't hide from me"
+    }
+   ]
+  },
+  {
+   "id": 1020,
+   "date": "2026-10-14T07:30:12",
+   "date_unixtime": "1791952212",
+   "type": "message",
+   "from": "Hana",
+   "from_id": "user7000137",
+   "text": "እባክህ አቁም። I need space.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "እባክህ አቁም። I need space."
+    }
+   ]
+  },
+  {
+   "id": 1021,
+   "date": "2026-10-20T21:00:00",
+   "date_unixtime": "1792519200",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "I still have your photos. If you leave me, your family will see them.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "I still have your photos. If you leave me, your family will see them."
+    }
+   ]
+  },
+  {
+   "id": 1022,
+   "date": "2026-10-20T21:01:15",
+   "date_unixtime": "1792519275",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "ፎቶዎችሽን ለአጎትሽ እና ለስራ ቦታሽ ቴሌግራም ግሩፕ እልካለሁ",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "ፎቶዎችሽን ለአጎትሽ እና ለስራ ቦታሽ ቴሌግራም ግሩፕ እልካለሁ"
+    }
+   ]
+  },
+  {
+   "id": 1023,
+   "date": "2026-10-20T21:02:30",
+   "date_unixtime": "1792519350",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "Meet me tomorrow at 6 or you'll regret it.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Meet me tomorrow at 6 or you'll regret it."
+    }
+   ]
+  },
+  {
+   "id": 1024,
+   "date": "2026-10-20T21:20:05",
+   "date_unixtime": "1792520405",
+   "type": "message",
+   "from": "Hana",
+   "from_id": "user7000137",
+   "text": "Please stop. I'm saving these messages.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Please stop. I'm saving these messages."
+    }
+   ]
+  },
+  {
+   "id": 1025,
+   "date": "2026-10-27T20:10:33",
+   "date_unixtime": "1793121033",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "text": "I opened a page with your name and pictures. Let's see who believes you now.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "I opened a page with your name and pictures. Let's see who believes you now."
+    }
+   ]
+  },
+  {
+   "id": 1026,
+   "date": "2026-10-27T20:12:01",
+   "date_unixtime": "1793121121",
+   "type": "message",
+   "from": "Yonas",
+   "from_id": "user7000100",
+   "photo": "(File not included. Change data exporting settings to download.)",
+   "width": 1080,
+   "height": 1440,
+   "text": "",
+   "text_entities": []
+  }
+ ]
+}

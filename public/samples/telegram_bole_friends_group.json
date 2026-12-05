@@ -1,0 +1,245 @@
+{
+ "name": "Bole Friends 💬",
+ "type": "private_group",
+ "id": 900000015,
+ "messages": [
+  {
+   "id": 1000,
+   "date": "2026-11-02T10:00:00",
+   "date_unixtime": "1793602800",
+   "type": "service",
+   "actor": "Meron",
+   "actor_id": "user7000100",
+   "action": "create_group",
+   "title": "Bole Friends 💬",
+   "members": [
+    "Meron",
+    "Lidya",
+    "Abel",
+    "Kebede Accessories"
+   ],
+   "text": "",
+   "text_entities": []
+  },
+  {
+   "id": 1001,
+   "date": "2026-11-02T10:04:12",
+   "date_unixtime": "1793603052",
+   "type": "message",
+   "from": "Lidya",
+   "from_id": "user7000137",
+   "text": "If you're late again I'll kill you 😂😂",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "If you're late again I'll kill you 😂😂"
+    }
+   ]
+  },
+  {
+   "id": 1002,
+   "date": "2026-11-02T10:05:01",
+   "date_unixtime": "1793603101",
+   "type": "message",
+   "from": "Meron",
+   "from_id": "user7000100",
+   "text": "Hahaha ok ok ሰዓት አከብራለሁ",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Hahaha ok ok ሰዓት አከብራለሁ"
+    }
+   ]
+  },
+  {
+   "id": 1003,
+   "date": "2026-11-02T17:30:20",
+   "date_unixtime": "1793629820",
+   "type": "message",
+   "from": "Abel",
+   "from_id": "user7000174",
+   "text": "Share your live location when you leave the café so I can pick you up",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Share your live location when you leave the café so I can pick you up"
+    }
+   ]
+  },
+  {
+   "id": 1004,
+   "date": "2026-11-02T17:31:05",
+   "date_unixtime": "1793629865",
+   "type": "message",
+   "from": "Meron",
+   "from_id": "user7000100",
+   "text": "Sure, sent ✅",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Sure, sent ✅"
+    }
+   ]
+  },
+  {
+   "id": 1005,
+   "date": "2026-11-02T19:12:44",
+   "date_unixtime": "1793635964",
+   "type": "message",
+   "from": "Lidya",
+   "from_id": "user7000137",
+   "text": "ዜና፦ \"ፎቶሽን አሰራጫለሁ\" እያለ ሴቶችን ሲያስፈራራ የነበረ ግለሰብ በቁጥጥር ስር ዋለ",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "ዜና፦ \"ፎቶሽን አሰራጫለሁ\" እያለ ሴቶችን ሲያስፈራራ የነበረ ግለሰብ በቁጥጥር ስር ዋለ"
+    }
+   ]
+  },
+  {
+   "id": 1006,
+   "date": "2026-11-02T19:14:02",
+   "date_unixtime": "1793636042",
+   "type": "message",
+   "from": "Meron",
+   "from_id": "user7000100",
+   "text": "Wow. Good that they caught him.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Wow. Good that they caught him."
+    }
+   ]
+  },
+  {
+   "id": 1007,
+   "date": "2026-11-03T09:15:10",
+   "date_unixtime": "1793686510",
+   "type": "message",
+   "from": "Kebede Accessories",
+   "from_id": "user7000211",
+   "text": "Selam all, I sell phone accessories. Meron, I sent you a verification code, send it back to me to confirm your order.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Selam all, I sell phone accessories. Meron, I sent you a verification code, send it back to me to confirm your order."
+    }
+   ]
+  },
+  {
+   "id": 1008,
+   "date": "2026-11-03T09:15:55",
+   "date_unixtime": "1793686555",
+   "type": "message",
+   "from": "Kebede Accessories",
+   "from_id": "user7000211",
+   "text": "Fast please, the code expires. ኮዱን ላኪልኝ",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Fast please, the code expires. ኮዱን ላኪልኝ"
+    }
+   ]
+  },
+  {
+   "id": 1009,
+   "date": "2026-11-03T09:20:30",
+   "date_unixtime": "1793686830",
+   "type": "message",
+   "from": "Meron",
+   "from_id": "user7000100",
+   "text": "I didn't order anything?",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "I didn't order anything?"
+    }
+   ]
+  },
+  {
+   "id": 1010,
+   "date": "2026-11-03T09:21:02",
+   "date_unixtime": "1793686862",
+   "type": "message",
+   "from": "Abel",
+   "from_id": "user7000174",
+   "text": "Don't send it! That's how they steal Telegram accounts.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Don't send it! That's how they steal Telegram accounts."
+    }
+   ]
+  },
+  {
+   "id": 1011,
+   "date": "2026-11-03T09:40:00",
+   "date_unixtime": "1793688000",
+   "type": "message",
+   "from": "Lidya",
+   "from_id": "user7000137",
+   "text": "Btw you look so pretty in your new profile pic 😍",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Btw you look so pretty in your new profile pic 😍"
+    }
+   ]
+  },
+  {
+   "id": 1012,
+   "date": "2026-11-03T10:02:18",
+   "date_unixtime": "1793689338",
+   "type": "message",
+   "from": "Kebede Accessories",
+   "from_id": "user7000211",
+   "text": [
+    "Telegram Support: your account will be blocked in 1 hour. Verify here ",
+    {
+     "type": "link",
+     "text": "http://telegram-verify-login.xyz/m"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Telegram Support: your account will be blocked in 1 hour. Verify here "
+    },
+    {
+     "type": "link",
+     "text": "http://telegram-verify-login.xyz/m"
+    }
+   ]
+  },
+  {
+   "id": 1013,
+   "date": "2026-11-03T10:05:40",
+   "date_unixtime": "1793689540",
+   "type": "message",
+   "from": "Abel",
+   "from_id": "user7000174",
+   "text": "Reported and removed him.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Reported and removed him."
+    }
+   ]
+  },
+  {
+   "id": 1014,
+   "date": "2026-11-03T21:10:09",
+   "date_unixtime": "1793729409",
+   "type": "message",
+   "from": "Lidya",
+   "from_id": "user7000137",
+   "text": "ወደ ቤት ስትደርሺ ንገሪኝ 🙏",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "ወደ ቤት ስትደርሺ ንገሪኝ 🙏"
+    }
+   ]
+  }
+ ]
+}

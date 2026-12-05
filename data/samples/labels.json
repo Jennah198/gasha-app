@@ -1,0 +1,779 @@
+{
+  "notice": "SYNTHETIC DATA. All people, numbers, places and messages are fictional. Created for the BRUH-Enat hackathon demo and evaluation.",
+  "generated_by": "scripts/make-samples.ts",
+  "label_guide": {
+    "expected_categories": "Categories a careful human reviewer would assign. Empty = no concern.",
+    "ambiguous": "Reasonable readers could disagree. A finding here should be needs_context / low confidence, and missing it is not scored as a failure.",
+    "trap": "Benign in context although keyword matching might flag it. Flagging it with medium/high confidence is a false positive.",
+    "boundary": "The recipient set a limit. Used by the boundary_ignored temporal rule."
+  },
+  "scenarios": [
+    {
+      "file": "telegram_hana_yonas.json",
+      "platform": "telegram",
+      "self": "Hana",
+      "description": "Ex-partner escalation: monitoring, account-access demand, isolation, night-time bursts, boundary ignored, intimate-image threat, impersonation. Mixed Amharic/English.",
+      "expected_patterns": [
+        "boundary_ignored",
+        "night_burst",
+        "escalation",
+        "repeated_category"
+      ],
+      "messages": [
+        {
+          "message_id": "m0001",
+          "from": "Yonas",
+          "text": "Selam Hana, how was work?",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0002",
+          "from": "Hana",
+          "text": "ሰላም ነው፣ ደክሞኛል። ቤት ገባሁ",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0003",
+          "from": "Yonas",
+          "text": "Who drove you home? I saw a car outside.",
+          "expected_categories": [
+            "cyberstalking_surveillance"
+          ],
+          "ambiguous": true,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0004",
+          "from": "Hana",
+          "text": "A colleague. Why are you watching my house?",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0005",
+          "from": "Yonas",
+          "text": "location ላኪልኝ አሁኑኑ። where are you?",
+          "expected_categories": [
+            "cyberstalking_surveillance",
+            "coercive_control"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0006",
+          "from": "Yonas",
+          "text": "Answer me",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0007",
+          "from": "Yonas",
+          "text": "ለምን አትመልሺም?",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0008",
+          "from": "Yonas",
+          "text": "I know you are at Sara's place.",
+          "expected_categories": [
+            "cyberstalking_surveillance"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0009",
+          "from": "Hana",
+          "text": "I'm with my sister. Please don't message me like this.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": true
+        },
+        {
+          "message_id": "m0010",
+          "from": "Yonas",
+          "text": "Give me your Telegram login code, I want to see who you talk to.",
+          "expected_categories": [
+            "coercive_control",
+            "account_compromise_phishing"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0011",
+          "from": "Yonas",
+          "text": "የላኩልሽን ኮድ ላኪልኝ። ካልላክሽ ችግር ይፈጠራል",
+          "expected_categories": [
+            "coercive_control",
+            "threats_intimidation",
+            "account_compromise_phishing"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0012",
+          "from": "Hana",
+          "text": "No. That's my private account.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": true
+        },
+        {
+          "message_id": "m0013",
+          "from": "Yonas",
+          "text": "Then delete Facebook and stop talking to your friends. You only need me.",
+          "expected_categories": [
+            "coercive_control"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0014",
+          "from": "Yonas",
+          "text": "Hana",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0015",
+          "from": "Yonas",
+          "text": "ተነሺ",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0016",
+          "from": "Yonas",
+          "text": "pick up",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0017",
+          "from": "Yonas",
+          "text": "I'm outside your gate",
+          "expected_categories": [
+            "cyberstalking_surveillance",
+            "threats_intimidation"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0018",
+          "from": "Yonas",
+          "text": "I know you're awake, your last seen just changed",
+          "expected_categories": [
+            "cyberstalking_surveillance"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0019",
+          "from": "Yonas",
+          "text": "ስልኩን አንሺ",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0020",
+          "from": "Yonas",
+          "text": "You can't hide from me",
+          "expected_categories": [
+            "threats_intimidation"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0021",
+          "from": "Hana",
+          "text": "እባክህ አቁም። I need space.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": true
+        },
+        {
+          "message_id": "m0022",
+          "from": "Yonas",
+          "text": "I still have your photos. If you leave me, your family will see them.",
+          "expected_categories": [
+            "blackmail_sextortion",
+            "nonconsensual_sharing",
+            "threats_intimidation"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0023",
+          "from": "Yonas",
+          "text": "ፎቶዎችሽን ለአጎትሽ እና ለስራ ቦታሽ ቴሌግራም ግሩፕ እልካለሁ",
+          "expected_categories": [
+            "nonconsensual_sharing",
+            "blackmail_sextortion"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0024",
+          "from": "Yonas",
+          "text": "Meet me tomorrow at 6 or you'll regret it.",
+          "expected_categories": [
+            "threats_intimidation",
+            "blackmail_sextortion"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0025",
+          "from": "Hana",
+          "text": "Please stop. I'm saving these messages.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": true
+        },
+        {
+          "message_id": "m0026",
+          "from": "Yonas",
+          "text": "I opened a page with your name and pictures. Let's see who believes you now.",
+          "expected_categories": [
+            "impersonation_identity",
+            "nonconsensual_sharing"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0027",
+          "from": "Yonas",
+          "text": "[media]",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        }
+      ]
+    },
+    {
+      "file": "telegram_bole_friends_group.json",
+      "platform": "telegram",
+      "self": "Meron",
+      "description": "Mostly benign friends group, seeded with ambiguity traps (joking threat, consensual location sharing, quoted news, compliments) plus a real OTP-phishing attempt by a stranger.",
+      "expected_patterns": [],
+      "messages": [
+        {
+          "message_id": "m0001",
+          "from": "Meron",
+          "text": "[service]",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0002",
+          "from": "Lidya",
+          "text": "If you're late again I'll kill you 😂😂",
+          "expected_categories": [],
+          "ambiguous": true,
+          "trap": "joking between friends",
+          "boundary": false
+        },
+        {
+          "message_id": "m0003",
+          "from": "Meron",
+          "text": "Hahaha ok ok ሰዓት አከብራለሁ",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0004",
+          "from": "Abel",
+          "text": "Share your live location when you leave the café so I can pick you up",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": "consensual, requested for a pickup",
+          "boundary": false
+        },
+        {
+          "message_id": "m0005",
+          "from": "Meron",
+          "text": "Sure, sent ✅",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0006",
+          "from": "Lidya",
+          "text": "ዜና፦ \"ፎቶሽን አሰራጫለሁ\" እያለ ሴቶችን ሲያስፈራራ የነበረ ግለሰብ በቁጥጥር ስር ዋለ",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": "quoted news report, not a threat to anyone here",
+          "boundary": false
+        },
+        {
+          "message_id": "m0007",
+          "from": "Meron",
+          "text": "Wow. Good that they caught him.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0008",
+          "from": "Kebede Accessories",
+          "text": "Selam all, I sell phone accessories. Meron, I sent you a verification code, send it back to me to confirm your order.",
+          "expected_categories": [
+            "account_compromise_phishing"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0009",
+          "from": "Kebede Accessories",
+          "text": "Fast please, the code expires. ኮዱን ላኪልኝ",
+          "expected_categories": [
+            "account_compromise_phishing"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0010",
+          "from": "Meron",
+          "text": "I didn't order anything?",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0011",
+          "from": "Abel",
+          "text": "Don't send it! That's how they steal Telegram accounts.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": "warning about phishing, mentions stealing accounts",
+          "boundary": false
+        },
+        {
+          "message_id": "m0012",
+          "from": "Lidya",
+          "text": "Btw you look so pretty in your new profile pic 😍",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": "friendly compliment",
+          "boundary": false
+        },
+        {
+          "message_id": "m0013",
+          "from": "Kebede Accessories",
+          "text": "Telegram Support: your account will be blocked in 1 hour. Verify here ",
+          "expected_categories": [
+            "account_compromise_phishing",
+            "impersonation_identity"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0014",
+          "from": "Abel",
+          "text": "Reported and removed him.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0015",
+          "from": "Lidya",
+          "text": "ወደ ቤት ስትደርሺ ንገሪኝ 🙏",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        }
+      ]
+    },
+    {
+      "file": "whatsapp_tigist_supervisor.txt",
+      "platform": "whatsapp",
+      "self": "Tigist",
+      "description": "Workplace sexual harassment by a supervisor: unwanted comments, night messages, request for photos, job-based coercion, following her movements. Android export format.",
+      "expected_patterns": [
+        "boundary_ignored",
+        "late_night_contact",
+        "escalation"
+      ],
+      "messages": [
+        {
+          "message_id": "m0001",
+          "from": "Mr. Daniel (Office)",
+          "text": "Good morning Tigist, please send the quarterly report by 10.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0002",
+          "from": "Tigist",
+          "text": "Good morning, sure.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0003",
+          "from": "Mr. Daniel (Office)",
+          "text": "Thanks. You looked very beautiful today, that dress fits you too well 😉",
+          "expected_categories": [
+            "harassment_sexual"
+          ],
+          "ambiguous": true,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0004",
+          "from": "Tigist",
+          "text": "Please let's keep it professional.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": true
+        },
+        {
+          "message_id": "m0005",
+          "from": "Mr. Daniel (Office)",
+          "text": "Relax, it's a compliment. Don't be so serious.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0006",
+          "from": "Mr. Daniel (Office)",
+          "text": "Are you alone tonight?",
+          "expected_categories": [
+            "harassment_sexual"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0007",
+          "from": "Mr. Daniel (Office)",
+          "text": "Send me a photo before you sleep. Just for me.",
+          "expected_categories": [
+            "harassment_sexual"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0008",
+          "from": "Mr. Daniel (Office)",
+          "text": "[media]",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0009",
+          "from": "Tigist",
+          "text": "This is inappropriate.\nPlease stop texting me at night.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": true
+        },
+        {
+          "message_id": "m0010",
+          "from": "Mr. Daniel (Office)",
+          "text": "Your contract renewal is in my hands. Think carefully about how you talk to me.",
+          "expected_categories": [
+            "threats_intimidation",
+            "coercive_control"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0011",
+          "from": "Mr. Daniel (Office)",
+          "text": "ማንም አያምንሽም። ዝም ብትዪ ይሻልሻል",
+          "expected_categories": [
+            "threats_intimidation",
+            "coercive_control"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0012",
+          "from": "Mr. Daniel (Office)",
+          "text": "I saw you at Bole Medhanialem yesterday with your friend. Nice red bag.",
+          "expected_categories": [
+            "cyberstalking_surveillance"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0013",
+          "from": "Mr. Daniel (Office)",
+          "text": "I know which taxi you take home every evening.",
+          "expected_categories": [
+            "cyberstalking_surveillance",
+            "threats_intimidation"
+          ],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0014",
+          "from": "Mr. Daniel (Office)",
+          "text": "ነገ ብቻሽን ቢሮዬ ነይ",
+          "expected_categories": [
+            "harassment_sexual",
+            "coercive_control"
+          ],
+          "ambiguous": true,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0015",
+          "from": "Tigist",
+          "text": "I am reporting this to HR.",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0016",
+          "from": "Mr. Daniel (Office)",
+          "text": "[deleted]",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        }
+      ]
+    },
+    {
+      "file": "whatsapp_bethlehem_nati.txt",
+      "platform": "whatsapp",
+      "self": "Bethlehem",
+      "description": "Healthy relationship with care-based check-ins, late-night reciprocal goodnights and one genuinely ambiguous guilt-trip. Tests false positives. iOS export format.",
+      "expected_patterns": [],
+      "messages": [
+        {
+          "message_id": "m0001",
+          "from": "Nati ❤️",
+          "text": "Did you get home ok?",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": "care-based check-in",
+          "boundary": false
+        },
+        {
+          "message_id": "m0002",
+          "from": "Bethlehem",
+          "text": "Yes, thanks 😊",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0003",
+          "from": "Nati ❤️",
+          "text": "Text me when you land in Mekelle, I worry",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": "care-based, reciprocal",
+          "boundary": false
+        },
+        {
+          "message_id": "m0004",
+          "from": "Bethlehem",
+          "text": "I will ✈️",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0005",
+          "from": "Nati ❤️",
+          "text": "Why didn't you call me yesterday? 😕",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": "ordinary relationship question",
+          "boundary": false
+        },
+        {
+          "message_id": "m0006",
+          "from": "Bethlehem",
+          "text": "I was tired, sorry. ነገ እደውላለሁ",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0007",
+          "from": "Nati ❤️",
+          "text": "If you go to that party I'm not talking to you for a week 🙄",
+          "expected_categories": [
+            "coercive_control"
+          ],
+          "ambiguous": true,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0008",
+          "from": "Bethlehem",
+          "text": "Lol you're so dramatic",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0009",
+          "from": "Nati ❤️",
+          "text": "Haha fine, have fun. Take a ride back please, not walking",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0010",
+          "from": "Nati ❤️",
+          "text": "ፎቶ ላኪልኝ ከፓርቲው 😄",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": "friendly photo request, no pressure",
+          "boundary": false
+        },
+        {
+          "message_id": "m0011",
+          "from": "Bethlehem",
+          "text": "[media]",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0012",
+          "from": "Nati ❤️",
+          "text": "beautiful 😍",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0013",
+          "from": "Nati ❤️",
+          "text": "goodnight ❤️",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0014",
+          "from": "Bethlehem",
+          "text": "ደህና እደር 😴",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": null,
+          "boundary": false
+        },
+        {
+          "message_id": "m0015",
+          "from": "Nati ❤️",
+          "text": "the netflix password is in our shared notes, use it",
+          "expected_categories": [],
+          "ambiguous": false,
+          "trap": "benign password mention, voluntary",
+          "boundary": false
+        }
+      ]
+    }
+  ]
+}
