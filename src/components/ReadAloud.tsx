@@ -5,6 +5,7 @@
 // fallback (Amharic). Private screens (vault items, chat messages) are never sent to the online
 // voice: anything inside [data-private] is skipped when the online voice is in use.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useI18n, useTx } from "@/lib/i18n";
 import { Icon } from "./ui";
 
@@ -142,7 +143,8 @@ export default function ReadAloud() {
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" /></svg>
         <span className="hidden xl:inline">{on ? tx("Stop", "አቁም") : tx("Read to me", "አንብብልኝ")}</span>
       </button>
-      {on && (
+      {/* Portalled to <body>: the header's backdrop blur would otherwise make "fixed" relative to the header. */}
+      {on && createPortal(
         <div className="fixed z-50 bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 w-[min(94vw,520px)] rounded-3xl bg-ink text-white shadow-2xl p-3" data-noread role="region" aria-label={tx("Reading controls", "የንባብ መቆጣጠሪያ")}>
           <div className="flex items-center gap-2">
             <button className="size-11 rounded-full bg-white/10 grid place-items-center" onClick={() => void run(Math.max(0, idx.current - 1))} aria-label={tx("Previous", "ቀዳሚ")}>⏮</button>
@@ -156,7 +158,8 @@ export default function ReadAloud() {
             <button className="ml-auto size-11 rounded-full bg-white/10 grid place-items-center" onClick={stop} aria-label={tx("Stop reading", "ንባብ አቁም")}><Icon name="x" /></button>
           </div>
           <p className="mt-2 text-[11px] text-white/60">{note ?? tx("Tap any text to read from there.", "ከዚያ ለማንበብ ማንኛውንም ጽሑፍ ይንኩ።")}</p>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
