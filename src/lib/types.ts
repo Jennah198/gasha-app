@@ -1,7 +1,7 @@
 // TypeScript mirror of /schemas/*.schema.json (v1.0). The JSON Schemas are the
 // source of truth; scripts/eval.ts validates pipeline output against them.
 
-export type Platform = "telegram" | "whatsapp";
+export type Platform = "telegram" | "whatsapp" | "screenshot";
 export type Language = "am" | "en" | "am-latn" | "mixed" | "unknown";
 export type TimestampConfidence = "exact" | "minute" | "ambiguous_date_order" | "unknown";
 
@@ -31,7 +31,7 @@ export interface NormalizedConversation {
   conversation_id: string;
   source: {
     platform: Platform;
-    format: "telegram_json" | "whatsapp_txt";
+    format: "telegram_json" | "whatsapp_txt" | "screenshot_ocr";
     file_name: string | null;
     chat_title: string | null;
     parser_version: string;

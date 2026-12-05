@@ -14,8 +14,8 @@
       "additionalProperties": false,
       "required": ["platform", "format", "parser_version", "imported_at"],
       "properties": {
-        "platform": { "enum": ["telegram", "whatsapp"] },
-        "format": { "enum": ["telegram_json", "whatsapp_txt"] },
+        "platform": { "enum": ["telegram", "whatsapp", "screenshot"], "description": "screenshot = text recognised (OCR) on the device from chat screenshots; additive in v1.0." },
+        "format": { "enum": ["telegram_json", "whatsapp_txt", "screenshot_ocr"] },
         "file_name": { "type": ["string", "null"] },
         "chat_title": { "type": ["string", "null"], "description": "Display title of the chat, if the export has one." },
         "parser_version": { "type": "string" },

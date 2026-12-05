@@ -4,8 +4,10 @@ import { analyzeConversation, type AnalysisResult, type EngineChoice } from "@/l
 import { ImportError, parseExport, readExportFile } from "@/lib/parsers";
 import { useI18n, useTx } from "@/lib/i18n";
 import type { Finding, NormalizedConversation } from "@/lib/types";
-import { addItem } from "@/lib/vault";
+import { addItem, addMedia } from "@/lib/vault";
+import { screenshotsToConversation, type OcrProgress } from "@/lib/ocr";
 import { Icon, PageHead } from "../ui";
+import { DateInput, DualDate } from "../DateBits";
 import FindingCard from "./FindingCard";
 import Timeline from "./Timeline";
 import { useNav } from "../nav";
@@ -24,7 +26,12 @@ export default function Analyze() {
   const tx = useTx();
   const { go } = useNav();
   const [step, setStep] = useState<Step>("import");
-  const [platform, setPlatform] = useState<"telegram" | "whatsapp">("telegram");
+  const [platform, setPlatform] = useState<"telegram" | "whatsapp" | "screenshot">("telegram");
+  const [shots, setShots] = useState<File[]>([]);
+  const [shotDate, setShotDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [ocr, setOcr] = useState<OcrProgress | null>(null);
+  const [shotsSaved, setShotsSaved] = useState(false);
+  const shotRef = useRef<HTMLInputElement>(null);
   const [conv, setConv] = useState<NormalizedConversation | null>(null);
   const [isDemo, setIsDemo] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +56,20 @@ export default function Analyze() {
     }
   }
 
+  async function readShots(files: File[]) {
+    const imgs = files.filter((f) => f.type.startsWith("image/")).slice(0, 12);
+    if (!imgs.length) return setError(tx("Choose image files (PNG or JPG screenshots).", "የምስል ፋይሎችን ይምረጡ (PNG ወይም JPG ስክሪንሾት)።"));
+    setShots(imgs); setShotsSaved(false);
+    setOcr({ file: 1, files: imgs.length, status: "loading", progress: 0 });
+    await load(() => screenshotsToConversation(imgs, shotDate, setOcr));
+    setOcr(null);
+  }
+
+  async function saveShots() {
+    for (const f of shots) await addMedia(f, { incident: conv?.source.chat_title ?? tx("Screenshots", "ስክሪንሾቶች"), event_date: shotDate, source: tx("Screenshot used in analysis", "ለትንተና የተጠቀሙበት ስክሪንሾት") });
+    setShotsSaved(true);
+  }
+
   async function run() {
     if (!conv) return;
     setBusy(true);
@@ -71,7 +92,7 @@ export default function Analyze() {
       event_date: dates[0]?.slice(0, 10) ?? null,
       body: f.evidence.map((e) => `[${e.timestamp?.replace("T", " ").slice(0, 16) ?? "?"}] ${e.excerpt}`).join("\n"),
       finding: { ...f, user_disposition: "saved" },
-      source: `${conv.source.platform === "telegram" ? "Telegram" : "WhatsApp"} export${isDemo ? " (synthetic demo)" : ""}`,
+      source: `${platformName(conv.source.platform)}${isDemo ? " (synthetic demo)" : ""}`,
     });
     updateFinding(f.finding_id, { user_disposition: "saved" });
   }
@@ -82,11 +103,12 @@ export default function Analyze() {
     findings.filter((f) => f.user_disposition !== "dismissed").forEach((f) => c[f.concern_level]++);
     return c;
   }, [findings]);
+  const platformName = (p: string) => (p === "telegram" ? tx("Telegram export", "የቴሌግራም ኤክስፖርት") : p === "whatsapp" ? tx("WhatsApp export", "የዋትስአፕ ኤክስፖርት") : tx("Screenshots (text read on device)", "ስክሪንሾቶች (ጽሑፍ በመሣሪያው የተነበበ)"));
   const nameOf = (pid: string) => conv?.participants.find((p) => p.participant_id === pid)?.display_alias ?? pid;
 
   return (
     <>
-      <PageHead tag="working" title={tx("Analyse a conversation", "ውይይት ይተንትኑ")} sub={tx("Signals, not verdicts. You decide what matters and what to keep.", "ምልክቶች እንጂ ፍርድ አይደሉም። ምን አስፈላጊ እንደሆነና ምን እንደሚያስቀምጡ እርስዎ ይወስናሉ።")}>
+      <PageHead tag="working" img="/img/analyze.webp" eyebrow={tx("Telegram · WhatsApp · Screenshots", "ቴሌግራም · ዋትስአፕ · ስክሪንሾት")} title={tx("Analyse a conversation", "ውይይት ይተንትኑ")} sub={tx("Signals, not verdicts. You decide what matters and what to keep.", "ምልክቶች እንጂ ፍርድ አይደሉም። ምን አስፈላጊ እንደሆነና ምን እንደሚያስቀምጡ እርስዎ ይወስናሉ።")}>
         <ol className="mt-6 flex items-center gap-2 text-sm font-semibold" aria-label="Progress">
           {(["import", "review", "findings"] as Step[]).map((s, i) => (
             <li key={s} className="flex items-center gap-2">
@@ -104,12 +126,33 @@ export default function Analyze() {
           <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-6">
             <div className="card p-6">
               <div className="inline-flex rounded-full bg-lilac p-1" role="tablist">
-                {(["telegram", "whatsapp"] as const).map((p) => (
-                  <button key={p} role="tab" aria-selected={platform === p} onClick={() => setPlatform(p)} className={`px-5 h-10 rounded-full font-bold text-sm ${platform === p ? "bg-white shadow" : "text-ink/60"}`}>
-                    {p === "telegram" ? "Telegram" : "WhatsApp"}
+                {(["telegram", "whatsapp", "screenshot"] as const).map((p) => (
+                  <button key={p} role="tab" aria-selected={platform === p} onClick={() => setPlatform(p)} className={`px-4 sm:px-5 h-10 rounded-full font-bold text-sm ${platform === p ? "bg-white shadow" : "text-ink/60"}`}>
+                    {p === "telegram" ? "Telegram" : p === "whatsapp" ? "WhatsApp" : tx("Screenshots", "ስክሪንሾት")}
                   </button>
                 ))}
               </div>
+              {platform === "screenshot" ? (
+                <div className="mt-5">
+                  <h2 className="font-bold text-lg">{tx("Analyse screenshots", "ስክሪንሾቶችን ይተንትኑ")}</h2>
+                  <ol className="mt-3 space-y-2 text-[15px] text-ink/80 list-decimal pl-5">
+                    <li>{tx("Take screenshots of the chat (any app: Telegram, WhatsApp, Messenger, SMS, Instagram…).", "የቻቱን ስክሪንሾት ያንሱ (ማንኛውም መተግበሪያ፦ ቴሌግራም፣ ዋትስአፕ፣ ሜሴንጀር፣ SMS፣ ኢንስታግራም…)።")}</li>
+                    <li>{tx("Choose up to 12 screenshots, in order from oldest to newest.", "እስከ 12 ስክሪንሾቶችን ከቀድሞው ወደ አዲሱ በቅደም ተከተል ይምረጡ።")}</li>
+                    <li>{tx("Tell us the day the messages were sent (used when the screenshot shows only times).", "መልዕክቶቹ የተላኩበትን ቀን ይንገሩን (ስክሪንሾቱ ሰዓት ብቻ ሲያሳይ ጥቅም ላይ ይውላል)።")}</li>
+                    <li>{tx("Check the recognised text, fix mistakes, then analyse.", "የተነበበውን ጽሑፍ ይመልከቱ፣ ስህተቶችን ያርሙ፣ ከዚያ ይተንትኑ።")}</li>
+                  </ol>
+                  <div className="mt-4"><div className="text-sm font-semibold mb-1.5">{tx("Day of the messages", "የመልዕክቶቹ ቀን")}</div><DateInput value={shotDate} onChange={setShotDate} label={tx("Day of the messages", "የመልዕክቶቹ ቀን")} /></div>
+                  <input ref={shotRef} type="file" multiple accept="image/*" className="sr-only" onChange={(e) => { void readShots([...(e.target.files ?? [])]); e.target.value = ""; }} />
+                  <button className="btn btn-primary mt-6 w-full sm:w-auto" disabled={!!ocr} onClick={() => shotRef.current?.click()}><Icon name="image" /> {tx("Choose screenshots", "ስክሪንሾቶችን ይምረጡ")}</button>
+                  {ocr && (
+                    <div className="mt-4 rounded-xl bg-lilac p-4 text-sm" role="status">
+                      <div className="font-semibold">{tx("Reading screenshots on your device…", "ስክሪንሾቶቹ በመሣሪያዎ እየተነበቡ ነው…")} {ocr.file}/{ocr.files}</div>
+                      <div className="mt-2 h-2 rounded-full bg-white overflow-hidden"><div className="h-full bg-rose transition-all" style={{ width: `${Math.round((ocr.status.startsWith("recognizing") ? ocr.progress : 0.05) * 100)}%` }} /></div>
+                      <div className="mt-1 text-xs text-ink/55">{ocr.status.startsWith("recognizing") ? tx("Recognising text (Amharic + English)", "ጽሑፍ እየለየ (አማርኛ + እንግሊዝኛ)") : tx("Preparing the text reader (first time only, ~10 MB)", "የጽሑፍ አንባቢውን በማዘጋጀት ላይ (የመጀመሪያ ጊዜ ብቻ፣ ~10 MB)")}</div>
+                    </div>
+                  )}
+                </div>
+              ) : (<>
               <h2 className="mt-5 font-bold text-lg">{tx("How to export", "እንዴት ኤክስፖርት እንደሚደረግ")}</h2>
               <ol className="mt-3 space-y-2 text-[15px] text-ink/80 list-decimal pl-5">
                 {platform === "telegram" ? (
@@ -130,6 +173,7 @@ export default function Analyze() {
               </ol>
               <input ref={fileRef} type="file" accept=".json,.txt,application/json,text/plain" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) void load(() => readExportFile(f)); e.target.value = ""; }} />
               <button className="btn btn-primary mt-6 w-full sm:w-auto" onClick={() => fileRef.current?.click()}><Icon name="file" /> {t("choose_file")}</button>
+              </>)}
               {error && <p role="alert" className="mt-4 rounded-xl bg-rose/10 text-rose p-3 text-sm font-semibold">{error}</p>}
 
               <div className="mt-8 border-t border-line pt-6">
@@ -152,9 +196,14 @@ export default function Analyze() {
                 <li>• {tx("The file is read inside this browser. It is never uploaded or stored on a server.", "ፋይሉ የሚነበበው በዚህ ብራውዘር ውስጥ ነው። ወደ ሰርቨር አይጫንም፣ አይቀመጥም።")}</li>
                 <li>• {tx("The chat contains other people's messages too. Use it only to understand your own situation.", "ቻቱ የሌሎች ሰዎችን መልዕክቶችም ይዟል። የራስዎን ሁኔታ ለመረዳት ብቻ ይጠቀሙበት።")}</li>
                 <li>• {tx("We never ask for passwords, login codes or account access.", "የይለፍ ቃል፣ የመግቢያ ኮድ ወይም የአካውንት መዳረሻ በፍጹም አንጠይቅም።")}</li>
-                <li>• {tx("Only .json (Telegram) and .txt (WhatsApp), up to 5 MB. Media is not processed.", ".json (ቴሌግራም) እና .txt (ዋትስአፕ) ብቻ፣ እስከ 5 MB። ሚዲያ አይተነተንም።")}</li>
+                <li>• {tx("Exports: .json (Telegram) and .txt (WhatsApp), up to 5 MB. Screenshots: text is read on this device; the images are not uploaded.", "ኤክስፖርት፦ .json (ቴሌግራም) እና .txt (ዋትስአፕ)፣ እስከ 5 MB። ስክሪንሾት፦ ጽሑፍ በዚህ መሣሪያ ይነበባል፤ ምስሎቹ አይጫኑም።")}</li>
                 <li>• {tx("Quick exit clears everything from this session.", "ፈጥኖ ውጣ ከዚህ ክፍለ ጊዜ ሁሉንም ያጠፋል።")}</li>
               </ul>
+              <div className="mt-6 rounded-2xl bg-white/10 p-4">
+                <div className="font-bold text-sm">{tx("Have photos, voice messages, videos or documents?", "ፎቶዎች፣ የድምፅ መልዕክቶች፣ ቪዲዮዎች ወይም ሰነዶች አሉዎት?")}</div>
+                <p className="text-xs text-white/70 mt-1">{tx("Keep them safely in your private vault, together with your findings.", "ከግኝቶችዎ ጋር በግል ማስቀመጫዎ በደህና ያስቀምጧቸው።")}</p>
+                <button className="btn btn-primary mt-3 min-h-10 text-sm" onClick={() => go("vault", "upload")}><Icon name="upload" className="size-4" /> {tx("Add to my vault", "ወደ ማስቀመጫዬ ጨምር")}</button>
+              </div>
             </aside>
           </div>
         )}
@@ -165,12 +214,12 @@ export default function Analyze() {
             <div className="space-y-6">
               <div className="card p-6">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-bold text-lg">{conv.source.platform === "telegram" ? "Telegram" : "WhatsApp"} · {conv.source.chat_title ?? tx("Chat", "ቻት")}</h2>
+                  <h2 className="font-bold text-lg">{platformName(conv.source.platform)} · {conv.source.chat_title ?? tx("Chat", "ቻት")}</h2>
                   {isDemo && <span className="chip bg-amber/15 text-[#9a6200]">{tx("Synthetic", "ሰው ሰራሽ")}</span>}
                 </div>
                 <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
                   <div className="rounded-xl bg-lilac p-3"><dt className="text-ink/60">{tx("Messages", "መልዕክቶች")}</dt><dd className="text-2xl font-extrabold">{conv.messages.filter((m) => m.kind !== "service").length}</dd></div>
-                  <div className="rounded-xl bg-lilac p-3"><dt className="text-ink/60">{tx("Date range", "የጊዜ ክልል")}</dt><dd className="font-bold">{conv.time_window.start?.slice(0, 10)} → {conv.time_window.end?.slice(0, 10)}</dd></div>
+                  <div className="rounded-xl bg-lilac p-3"><dt className="text-ink/60">{tx("Date range", "የጊዜ ክልል")}</dt><dd className="font-bold text-sm"><DualDate iso={conv.time_window.start} /> → <DualDate iso={conv.time_window.end} /></dd></div>
                   <div className="rounded-xl bg-lilac p-3 col-span-2"><dt className="text-ink/60">{tx("Languages detected", "የተለዩ ቋንቋዎች")}</dt>
                     <dd className="mt-1 flex flex-wrap gap-1.5">{Object.entries(conv.messages.reduce<Record<string, number>>((a, m) => { if (m.kind === "text") a[m.language] = (a[m.language] ?? 0) + 1; return a; }, {})).map(([l, n]) => <span key={l} className="chip bg-white border border-line">{({ am: "አማርኛ", en: "English", mixed: tx("Mixed", "ድብልቅ"), "am-latn": tx("Romanized Amharic", "በላቲን አማርኛ"), unknown: "?" } as Record<string, string>)[l]} · {n}</span>)}</dd></div>
                 </dl>
@@ -219,7 +268,8 @@ export default function Analyze() {
                 <h3 className="font-bold">{tx("Messages to include", "የሚካተቱ መልዕክቶች")}</h3>
                 <span className="text-xs text-ink/50">{conv.messages.filter((m) => m.included).length} {tx("selected", "ተመርጠዋል")}</span>
               </div>
-              <div className="max-h-[640px] overflow-y-auto divide-y divide-line">
+              {conv.source.platform === "screenshot" && <p className="px-4 pt-3 text-xs text-ink/60">{tx("Text read from your screenshots. Fix any mistakes, and tap a name to switch who sent it.", "ከስክሪንሾቶችዎ የተነበበ ጽሑፍ። ስህተቶችን ያርሙ፤ ማን እንደላከው ለመቀየር ስሙን ይንኩ።")}</p>}
+              <div className="max-h-[640px] overflow-y-auto divide-y divide-line" data-private>
                 {conv.messages.filter((m) => m.kind !== "service").map((m) => {
                   const self = conv.participants.find((p) => p.participant_id === m.sender_id)?.is_self;
                   return (
@@ -227,8 +277,14 @@ export default function Analyze() {
                       <input type="checkbox" className="accent-rose mt-1" disabled={m.kind !== "text"} checked={m.included}
                         onChange={() => setConv({ ...conv, messages: conv.messages.map((x) => (x.message_id === m.message_id ? { ...x, included: !x.included } : x)) })} />
                       <div className="min-w-0">
-                        <div className="text-xs text-ink/50"><span className={`font-semibold ${self ? "text-rose" : "text-ink"}`}>{nameOf(m.sender_id)}</span> · {m.timestamp?.replace("T", " ").slice(0, 16)}</div>
-                        <div className="whitespace-pre-wrap break-words">{m.kind === "text" ? m.text : <em className="text-ink/50">{m.kind === "media_omitted" ? tx("[media not included]", "[ሚዲያ አልተካተተም]") : tx("[deleted]", "[ተሰርዟል]")}</em>}</div>
+                        <div className="text-xs text-ink/50">
+                          {conv.source.platform === "screenshot" ? (
+                            <button type="button" className={`font-semibold underline decoration-dotted ${self ? "text-rose" : "text-ink"}`} onClick={(e) => { e.preventDefault(); const other = conv.participants.find((p) => p.participant_id !== m.sender_id); if (other) setConv({ ...conv, messages: conv.messages.map((x) => (x.message_id === m.message_id ? { ...x, sender_id: other.participant_id } : x)) }); }}>{nameOf(m.sender_id)} ⇄</button>
+                          ) : <span className={`font-semibold ${self ? "text-rose" : "text-ink"}`}>{nameOf(m.sender_id)}</span>} · {m.timestamp?.replace("T", " ").slice(0, 16)}</div>
+                        {conv.source.platform === "screenshot" && m.kind === "text" ? (
+                          <textarea className="mt-1 w-full rounded-lg border border-line p-2 text-sm" rows={Math.min(5, m.text.split("\n").length + 1)} value={m.text} onClick={(e) => e.preventDefault()}
+                            onChange={(e) => setConv({ ...conv, messages: conv.messages.map((x) => (x.message_id === m.message_id ? { ...x, text: e.target.value } : x)) })} />
+                        ) : <div className="whitespace-pre-wrap break-words">{m.kind === "text" ? m.text : <em className="text-ink/50">{m.kind === "media_omitted" ? tx("[media not included]", "[ሚዲያ አልተካተተም]") : tx("[deleted]", "[ተሰርዟል]")}</em>}</div>}
                       </div>
                     </label>
                   );
@@ -268,7 +324,9 @@ export default function Analyze() {
                 )}
                 <div className="flex flex-wrap gap-3 pt-2">
                   <button className="btn btn-dark" onClick={() => go("vault")}><Icon name="lock" /> {tx("Open my vault", "ማስቀመጫዬን ክፈት")}</button>
-                  <button className="btn btn-ghost" onClick={() => { setStep("import"); setConv(null); setResult(null); }}>{tx("Analyse another chat", "ሌላ ቻት ተንትን")}</button>
+                  <button className="btn btn-primary" onClick={() => go("vault", "upload")}><Icon name="upload" /> {tx("Add screenshots, voice, video or files", "ስክሪንሾት፣ ድምፅ፣ ቪዲዮ ወይም ፋይል ጨምር")}</button>
+                  {shots.length > 0 && <button className="btn btn-ghost" disabled={shotsSaved} onClick={() => void saveShots()}><Icon name={shotsSaved ? "check" : "image"} /> {shotsSaved ? tx("Screenshots saved", "ስክሪንሾቶቹ ተቀምጠዋል") : `${tx("Save screenshots to vault", "ስክሪንሾቶቹን ወደ ማስቀመጫ አስቀምጥ")} (${shots.length})`}</button>}
+                  <button className="btn btn-ghost" onClick={() => { setStep("import"); setConv(null); setResult(null); setShots([]); }}>{tx("Analyse another chat", "ሌላ ቻት ተንትን")}</button>
                 </div>
               </div>
 
@@ -277,7 +335,7 @@ export default function Analyze() {
                   <h3 className="font-bold">{tx("Conversation", "ውይይት")}</h3>
                   <p className="text-xs text-ink/50">{tx("Tap a quoted message in a finding to locate it here.", "በግኝት ውስጥ ያለ መልዕክት ሲነኩ እዚህ ያገኙታል።")}</p>
                 </div>
-                <div className="max-h-[560px] overflow-y-auto p-3 space-y-2">
+                <div className="max-h-[560px] overflow-y-auto p-3 space-y-2" data-private>
                   {conv.messages.filter((m) => m.kind !== "service").map((m) => {
                     const self = conv.participants.find((p) => p.participant_id === m.sender_id)?.is_self;
                     const label = result.labels.find((l) => l.message_id === m.message_id);

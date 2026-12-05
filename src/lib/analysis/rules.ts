@@ -5,7 +5,7 @@ import type { Category, MessageLabel, NormalizedConversation } from "../types";
 
 const P: Record<Category, RegExp[]> = {
   threats_intimidation: [
-    /you'?ll regret|or else|you will pay|watch your back|you can'?t hide|i will (hurt|kill|destroy|finish) you|kill you/i,
+    /you'?ll regret|you will regret|i know where you (live|work|sleep|are)|don'?t test me|or else|you will pay|watch your back|you can'?t hide|i will (hurt|kill|destroy|finish) you|kill you/i,
     /in my hands|think carefully|nobody will believe you|no one will believe you|if you leave me/i,
     /i'?m outside your|i know which (taxi|bus|road|route)/i,
     /ችግር ይፈጠራል|ትጸጸቻለሽ|አጠፋሻለሁ|እገድልሻለሁ|ዝም ብትዪ ይሻልሻል|ማንም አያምንሽም|ዋጋሽን/,
