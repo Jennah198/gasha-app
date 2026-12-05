@@ -1,9 +1,11 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PLACES } from "@/data/places";
 import { useI18n, usePick, useTx } from "@/lib/i18n";
-import { addItem, clearAll, destroyDeviceVault, enableDeviceVault, exportItems, hasDeviceVault, recordReferral, removeItem, unlockDeviceVault, updateItem, useVault, type VaultItem } from "@/lib/vault";
-import { Icon, PageHead } from "../ui";
+import { addItem, addMedia, clearAll, destroyDeviceVault, enableDeviceVault, exportItems, hasDeviceVault, MAX_MEDIA_BYTES, mediaBlob, recordReferral, removeItem, unlockDeviceVault, updateItem, useVault, type VaultItem } from "@/lib/vault";
+import { exportDocx, exportPdf } from "@/lib/report";
+import { Icon, PageHead, SecretInput } from "../ui";
+import { DateInput, DualDate } from "../DateBits";
 import { useNav } from "../nav";
 
 export default function VaultView() {
@@ -11,7 +13,7 @@ export default function VaultView() {
   const tx = useTx();
   const pick = usePick();
   const pickName = (p?: { name_en: string }) => (p ? pick(p, "name") : "");
-  const { go } = useNav();
+  const { go, intent } = useNav();
   const v = useVault();
   const [deviceExists, setDeviceExists] = useState(false);
   const [pass, setPass] = useState("");
@@ -20,10 +22,15 @@ export default function VaultView() {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [noteOpen, setNoteOpen] = useState(false);
   const [note, setNote] = useState({ title: "", body: "", date: "", incident: "" });
-  const [referral, setReferral] = useState<null | { service: string; purpose: string; days: number; step: "form" | "preview" | "done" }>(null);
+  const [referral, setReferral] = useState<null | { service: string; purpose: string; days: number; until?: string; step: "form" | "preview" | "done" }>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [addOpen, setAddOpen] = useState(intent === "upload");
+  const [exportOpen, setExportOpen] = useState(false);
+  const [help, setHelp] = useState<null | "referral" | "export">(null);
+  const addRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { void hasDeviceVault().then(setDeviceExists); }, [v.mode]);
+  useEffect(() => { if (intent === "upload") setTimeout(() => addRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 120); }, [intent]);
 
   const groups = useMemo(() => {
     const g = new Map<string, VaultItem[]>();
@@ -34,25 +41,66 @@ export default function VaultView() {
   const toggle = (id: string) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const sel = v.items.filter((i) => selected.has(i.id));
   const services = PLACES.filter((p) => p.category !== "emergency");
+  const kindLabel = (k: string) => ({ image: tx("Screenshot / photo", "ስክሪንሾት / ፎቶ"), audio: tx("Voice / audio", "ድምፅ"), video: tx("Video", "ቪዲዮ"), document: tx("Document", "ሰነድ") })[k] ?? k;
+  const typeLabel = (k: string) => ({ finding: tx("Finding", "ግኝት"), note: tx("Note", "ማስታወሻ"), excerpt: tx("Excerpt", "ቅንጭብ"), link: tx("Link", "ሊንክ") })[k] ?? k;
 
   return (
     <>
-      <PageHead tag="working" title={tx("My private vault", "የግል ማስቀመጫዬ")} sub={tx("Only what you chose to save. Nobody else, including us, can see it.", "እርስዎ ለማስቀመጥ የመረጡት ብቻ። እኛን ጨምሮ ማንም ሊያየው አይችልም።")} />
+      <PageHead tag="working" img="/img/vault.webp" eyebrow={tx("Private · encrypted · yours", "የግል · የተመሰጠረ · የእርስዎ")} title={tx("My private vault", "የግል ማስቀመጫዬ")} sub={tx("Keep screenshots, voice messages, videos, documents, notes and findings. Only what you choose to save. Nobody else, including us, can see it.", "ስክሪንሾቶችን፣ የድምፅ መልዕክቶችን፣ ቪዲዮዎችን፣ ሰነዶችን፣ ማስታወሻዎችንና ግኝቶችን ያስቀምጡ። እርስዎ የመረጡት ብቻ። እኛን ጨምሮ ማንም ሊያየው አይችልም።")} />
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-[1fr_340px] gap-6 items-start">
         <div className="space-y-5">
           <div className="flex flex-wrap gap-2">
+            <button className="btn btn-primary" onClick={() => setAddOpen(!addOpen)} aria-expanded={addOpen}><Icon name="upload" /> {tx("Add screenshots, voice, video or files", "ስክሪንሾት፣ ድምፅ፣ ቪዲዮ ወይም ፋይል ጨምር")}</button>
             <button className="btn btn-ghost" onClick={() => setNoteOpen(!noteOpen)}><Icon name="file" /> {t("add_note")}</button>
-            <button className="btn btn-ghost" disabled={!v.items.length} onClick={() => exportItems(sel.length ? sel.map((i) => i.id) : undefined)}><Icon name="download" /> {t("export")}{sel.length ? ` (${sel.length})` : ""}</button>
-            <button className="btn btn-primary" disabled={!sel.length} onClick={() => setReferral({ service: services[0].id, purpose: "", days: 7, step: "form" })}><Icon name="arrow" /> {t("refer")}{sel.length ? ` (${sel.length})` : ""}</button>
+            <div className="relative">
+              <button className="btn btn-ghost" disabled={!v.items.length} onClick={() => setExportOpen(!exportOpen)} aria-expanded={exportOpen}><Icon name="download" /> {t("export")}{sel.length ? ` (${sel.length})` : ""}</button>
+              {exportOpen && (
+                <div className="absolute z-20 mt-2 w-72 card p-2" role="menu">
+                  {([
+                    ["pdf", tx("PDF report", "PDF ሪፖርት"), tx("Readable, printable. Pick “Save as PDF” in the print window.", "ለማንበብና ለማተም። በሕትመት መስኮቱ “Save as PDF” ይምረጡ።")],
+                    ["docx", tx("Word document (.docx)", "የWord ሰነድ (.docx)"), tx("Editable. Screenshots are included.", "ሊስተካከል የሚችል። ስክሪንሾቶች ይካተታሉ።")],
+                    ["json", tx("Data file (.json)", "የዳታ ፋይል (.json)"), tx("For importing into other tools. Not for reading.", "ወደ ሌላ መሣሪያ ለማስገባት። ለንባብ አይደለም።")],
+                  ] as const).map(([k, label, hint]) => (
+                    <button key={k} role="menuitem" className="w-full text-left rounded-xl p-3 hover:bg-lilac" onClick={() => { setExportOpen(false); const items = sel.length ? sel : v.items; if (k === "pdf") void exportPdf(items, lang); else if (k === "docx") void exportDocx(items, lang); else exportItems(sel.length ? sel.map((i) => i.id) : undefined); }}>
+                      <div className="font-semibold text-sm">{label}</div><div className="text-xs text-ink/55">{hint}</div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <button className="btn btn-dark" disabled={!sel.length} onClick={() => setReferral({ service: services[0].id, purpose: "", days: 7, step: "form" })}><Icon name="arrow" /> {t("refer")}{sel.length ? ` (${sel.length})` : ""}</button>
+            <span className="flex gap-3 text-sm items-center ml-1">
+              <button className="underline text-rose font-semibold" onClick={() => setHelp(help === "export" ? null : "export")}>{tx("What is export?", "ኤክስፖርት ምንድነው?")}</button>
+              <button className="underline text-rose font-semibold" onClick={() => setHelp(help === "referral" ? null : "referral")}>{tx("What is a referral?", "ሪፈራል ምንድነው?")}</button>
+            </span>
           </div>
+          {!sel.length && v.items.length > 0 && <p className="text-xs text-ink/55 -mt-2">{tx("Tick items to export or refer only those. With nothing ticked, export includes everything.", "የተወሰኑትን ብቻ ለማውጣት ወይም ለመላክ ንጥሎችን ምልክት ያድርጉ። ምንም ካልተመረጠ ሁሉም ይወጣሉ።")}</p>}
+
+          {help === "export" && (
+            <div className="card p-5 bg-lilac border-lilac-2 text-[15px]">
+              <h3 className="font-bold">{tx("Export: take a copy with you", "ኤክስፖርት፦ ቅጂ ይዘው ይሂዱ")}</h3>
+              <p className="mt-1 text-ink/75">{tx("Export makes a copy of your saved items outside the app, so you can print it, keep it somewhere safe, or hand it to a lawyer, police officer, counsellor or one-stop centre yourself. The PDF report and Word document list each item in date order with both Ethiopian and Gregorian dates, the messages, your screenshots and a checksum for each item.", "ኤክስፖርት የተቀመጡ ንጥሎችዎን ቅጂ ከመተግበሪያው ውጭ ያዘጋጃል፤ ለማተም፣ በአስተማማኝ ቦታ ለማስቀመጥ ወይም ለጠበቃ፣ ለፖሊስ፣ ለአማካሪ ወይም ለአንድ ማዕከል አገልግሎት በራስዎ ለመስጠት። PDF ሪፖርቱና የWord ሰነዱ እያንዳንዱን ንጥል በቀን ቅደም ተከተል በኢትዮጵያና በጎርጎሮሳዊ ቀን፣ ከመልዕክቶቹ፣ ከስክሪንሾቶቹና ከቼክሰሙ ጋር ይዘረዝራሉ።")}</p>
+              <p className="mt-2 text-sm text-ink/60">{tx("Careful: an exported file is no longer protected by the vault. Anyone with your phone or computer could open it.", "ጥንቃቄ፦ የወጣ ፋይል በማስቀመጫው አይጠበቅም። ስልክዎን ወይም ኮምፒውተርዎን የያዘ ማንኛውም ሰው ሊከፍተው ይችላል።")}</p>
+            </div>
+          )}
+          {help === "referral" && (
+            <div className="card p-5 bg-lilac border-lilac-2 text-[15px]">
+              <h3 className="font-bold">{tx("Referral: share only what you choose, with one service", "ሪፈራል፦ የመረጡትን ብቻ ለአንድ አገልግሎት ማጋራት")}</h3>
+              <p className="mt-1 text-ink/75">{tx("A referral is how you would ask a support service (a one-stop centre or a legal aid organisation such as EWLA) for help and give them the evidence you pick, without sending your whole vault. You choose the service, the items, what you need help with and how long they can see it. You see a preview and confirm first.", "ሪፈራል ሙሉ ማስቀመጫዎን ሳይልኩ የድጋፍ አገልግሎትን (አንድ ማዕከል ወይም እንደ ኢሴሕባማ ያለ የሕግ እርዳታ ድርጅት) እርዳታ የሚጠይቁበትና የመረጡትን ማስረጃ የሚሰጡበት መንገድ ነው። አገልግሎቱን፣ ንጥሎቹን፣ የሚፈልጉትን እርዳታና ለምን ያህል ጊዜ እንደሚያዩት እርስዎ ይመርጣሉ። መጀመሪያ ቅድመ-ዕይታ አይተው ያረጋግጣሉ።")}</p>
+              <p className="mt-2 text-sm text-ink/60">{tx("Prototype: we have no partner agreements yet, so nothing is actually sent. Your consent is recorded in your vault only. Until partners are connected, use Export and share the file yourself.", "ፕሮቶታይፕ፦ እስካሁን የአጋር ስምምነት ስለሌለን ምንም አይላክም። ፈቃድዎ በማስቀመጫዎ ብቻ ይመዘገባል። አጋሮች እስኪገናኙ ድረስ ኤክስፖርት አድርገው ፋይሉን በራስዎ ያጋሩ።")}</p>
+            </div>
+          )}
+
+          {addOpen && <div ref={addRef}><MediaAdder onDone={() => setAddOpen(false)} /></div>}
 
           {noteOpen && (
             <form className="card p-5 grid gap-3" onSubmit={async (e) => { e.preventDefault(); if (!note.body.trim()) return; await addItem({ type: "note", title: note.title || tx("Note", "ማስታወሻ"), body: note.body, event_date: note.date || null, incident: note.incident, source: tx("Written by me", "በእኔ የተጻፈ") }); setNote({ title: "", body: "", date: "", incident: "" }); setNoteOpen(false); }}>
-              <div className="grid sm:grid-cols-3 gap-3">
+              <div className="grid sm:grid-cols-2 gap-3">
                 <input className="rounded-xl border border-line px-3 h-11" placeholder={tx("Title", "ርዕስ")} value={note.title} onChange={(e) => setNote({ ...note, title: e.target.value })} />
                 <input className="rounded-xl border border-line px-3 h-11" placeholder={tx("Incident label", "የክስተት መለያ")} value={note.incident} onChange={(e) => setNote({ ...note, incident: e.target.value })} />
-                <input type="date" className="rounded-xl border border-line px-3 h-11" value={note.date} onChange={(e) => setNote({ ...note, date: e.target.value })} aria-label={tx("Date it happened", "የሆነበት ቀን")} />
               </div>
+              <div className="text-sm font-semibold">{tx("Date it happened", "የሆነበት ቀን")}</div>
+              <DateInput value={note.date} onChange={(d) => setNote({ ...note, date: d })} label={tx("Date it happened", "የሆነበት ቀን")} />
               <textarea className="rounded-xl border border-line p-3" rows={4} placeholder={tx("What happened, in your own words…", "የሆነውን በራስዎ ቃል…")} value={note.body} onChange={(e) => setNote({ ...note, body: e.target.value })} />
               <button className="btn btn-dark w-fit">{tx("Save note", "ማስታወሻ አስቀምጥ")}</button>
             </form>
@@ -66,23 +114,25 @@ export default function VaultView() {
             </div>
           ) : (
             groups.map(([incident, items]) => (
-              <section key={incident} className="card p-5">
+              <section key={incident} className="card p-5" data-private>
                 <h2 className="font-bold flex items-center gap-2"><Icon name="clock" className="size-4 text-rose" />{incident} <span className="text-ink/40 font-normal text-sm">· {items.length}</span></h2>
                 <ol className="mt-4 relative border-l-2 border-lilac-2 ml-2 space-y-4">
                   {items.map((i) => (
                     <li key={i.id} className="pl-5 relative">
-                      <span className={`absolute -left-[9px] top-2 size-4 rounded-full border-2 border-white ${i.type === "finding" ? "bg-rose" : "bg-ink"}`} />
+                      <span className={`absolute -left-[9px] top-2 size-4 rounded-full border-2 border-white ${i.type === "finding" ? "bg-rose" : i.type === "media" ? "bg-blush-2" : "bg-ink"}`} />
                       <div className={`rounded-2xl border p-4 ${selected.has(i.id) ? "border-rose bg-rose/5" : "border-line"}`}>
                         <div className="flex items-start gap-3">
                           <input type="checkbox" className="accent-rose mt-1.5 size-4" checked={selected.has(i.id)} onChange={() => toggle(i.id)} aria-label={tx("Select", "ምረጥ")} />
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2 text-xs text-ink/50">
-                              <input type="date" value={i.event_date ?? ""} onChange={(e) => updateItem(i.id, { event_date: e.target.value })} className="rounded-md border border-line px-1.5 py-0.5" aria-label={tx("Event date", "የክስተቱ ቀን")} />
-                              <span>{i.source}</span>
-                              <span className="chip bg-lilac py-0">{i.type}</span>
+                              <DateInput compact value={i.event_date ?? ""} onChange={(d) => updateItem(i.id, { event_date: d })} label={tx("Event date", "የክስተቱ ቀን")} />
+                              {i.source && <span>{i.source}</span>}
+                              <span className="chip bg-lilac py-0">{i.media ? kindLabel(i.media.kind) : typeLabel(i.type)}</span>
                             </div>
+                            {i.event_date && <DualDate iso={i.event_date} className="block mt-1 text-xs text-ink/55" />}
                             <h3 className="mt-1.5 font-semibold">{i.title}</h3>
-                            <pre className="mt-2 whitespace-pre-wrap break-words font-sans text-sm text-ink/75 max-h-40 overflow-y-auto">{i.body}</pre>
+                            {i.media && <MediaPreview item={i} />}
+                            {i.body && <pre className="mt-2 whitespace-pre-wrap break-words font-sans text-sm text-ink/75 max-h-40 overflow-y-auto">{i.body}</pre>}
                             <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-ink/40">
                               <span title={tx("SHA-256 at save time. Shows the item hasn't changed since. It does not prove legal authenticity.", "SHA-256 በተቀመጠበት ጊዜ")}>sha256 {i.sha256.slice(0, 12)}…</span>
                               <input defaultValue={i.incident} onBlur={(e) => updateItem(i.id, { incident: e.target.value })} className="rounded-md border border-line px-1.5 py-0.5 text-ink/70" aria-label={tx("Incident label", "የክስተት መለያ")} />
@@ -102,7 +152,7 @@ export default function VaultView() {
             <section className="card p-5">
               <h2 className="font-bold">{tx("Referral record", "የሪፈራል መዝገብ")}</h2>
               <ul className="mt-3 text-sm space-y-2">{v.referrals.map((r) => (
-                <li key={r.id} className="rounded-xl bg-lilac p-3">{r.at.slice(0, 16).replace("T", " ")} · <b>{pickName(PLACES.find((p) => p.id === r.service))}</b> · {r.item_ids.length} {tx("items", "ንጥሎች")} · {tx("access until", "እስከ")} {r.expires.slice(0, 10)} · <span className="chip bg-amber/20 text-[#8a5800]">{tx("prepared, not sent (prototype)", "ተዘጋጀ፣ አልተላከም (ፕሮቶታይፕ)")}</span></li>
+                <li key={r.id} className="rounded-xl bg-lilac p-3"><DualDate iso={r.at} /> · <b>{pickName(PLACES.find((p) => p.id === r.service))}</b> · {r.item_ids.length} {tx("items", "ንጥሎች")} · {tx("access until", "እስከ")} <DualDate iso={r.expires} /> · <span className="chip bg-amber/20 text-[#8a5800]">{tx("prepared, not sent (prototype)", "ተዘጋጀ፣ አልተላከም (ፕሮቶታይፕ)")}</span></li>
               ))}</ul>
             </section>
           )}
@@ -118,14 +168,15 @@ export default function VaultView() {
                 {deviceExists ? (
                   <form className="mt-4 space-y-2" onSubmit={async (e) => { e.preventDefault(); const ok = await unlockDeviceVault(pass); setMsg(ok ? null : tx("Wrong passphrase.", "የተሳሳተ የይለፍ ሐረግ።")); setPass(""); }}>
                     <div className="text-sm font-semibold">{tx("Unlock saved vault on this device", "በዚህ መሣሪያ የተቀመጠውን ማስቀመጫ ክፈት")}</div>
-                    <input type="password" autoComplete="off" value={pass} onChange={(e) => setPass(e.target.value)} className="w-full rounded-xl border border-line px-3 h-11" placeholder={tx("Passphrase", "የይለፍ ሐረግ")} />
+                    <SecretInput value={pass} onChange={setPass} placeholder={tx("Passphrase", "የይለፍ ሐረግ")} />
                     <button className="btn btn-dark w-full">{tx("Unlock", "ክፈት")}</button>
                   </form>
                 ) : (
                   <form className="mt-4 space-y-2" onSubmit={async (e) => { e.preventDefault(); if (pass.length < 8) return setMsg(tx("Use at least 8 characters.", "ቢያንስ 8 ፊደላት ይጠቀሙ።")); if (pass !== pass2) return setMsg(tx("Passphrases don't match.", "አይመሳሰሉም።")); await enableDeviceVault(pass); setPass(""); setPass2(""); setMsg(null); }}>
                     <div className="text-sm font-semibold">{tx("Keep it on this device, encrypted", "በዚህ መሣሪያ ተመስጥሮ ያቆዩ")}</div>
-                    <input type="password" autoComplete="new-password" value={pass} onChange={(e) => setPass(e.target.value)} className="w-full rounded-xl border border-line px-3 h-11" placeholder={tx("New passphrase (8+ characters)", "አዲስ የይለፍ ሐረግ (8+)")} />
-                    <input type="password" autoComplete="new-password" value={pass2} onChange={(e) => setPass2(e.target.value)} className="w-full rounded-xl border border-line px-3 h-11" placeholder={tx("Repeat passphrase", "ይድገሙ")} />
+                    <SecretInput autoComplete="new-password" value={pass} onChange={setPass} placeholder={tx("New passphrase (8+ characters)", "አዲስ የይለፍ ሐረግ (8+)")} />
+                    <SecretInput autoComplete="new-password" value={pass2} onChange={setPass2} placeholder={tx("Repeat passphrase", "ይድገሙ")} />
+                    {pass2 && <p className={`text-xs font-semibold ${pass === pass2 ? "text-[#11785d]" : "text-rose"}`}>{pass === pass2 ? tx("✓ They match", "✓ ይመሳሰላሉ") : tx("They don't match yet", "ገና አይመሳሰሉም")}</p>}
                     <button className="btn btn-dark w-full">{tx("Encrypt & keep", "አመስጥር እና አቆይ")}</button>
                     <p className="text-xs text-ink/55">{tx("AES-256-GCM, key derived from your passphrase (PBKDF2, 310k rounds). We can't recover a forgotten passphrase. Consider whether someone could see you using this device.", "የይለፍ ሐረግ ቢረሱ ማስመለስ አንችልም። ሌላ ሰው ይህን መሣሪያ ሲጠቀሙ ሊያይ ይችል እንደሆነ ያስቡ።")}</p>
                   </form>
@@ -171,18 +222,18 @@ export default function VaultView() {
                   <select className="mt-1 w-full rounded-xl border border-line h-11 px-3" value={referral.days} onChange={(e) => setReferral({ ...referral, days: +e.target.value })}>
                     {[1, 7, 30].map((d) => <option key={d} value={d}>{d} {tx("day(s)", "ቀን")}</option>)}
                   </select></label>
-                <button className="btn btn-dark w-full" onClick={() => setReferral({ ...referral, step: "preview" })}>{tx("Preview exactly what would be shared", "የሚጋራውን በትክክል ቅድመ-ዕይታ")}</button>
+                <button className="btn btn-dark w-full" onClick={() => setReferral({ ...referral, until: new Date(Date.now() + referral.days * 864e5).toISOString(), step: "preview" })}>{tx("Preview exactly what would be shared", "የሚጋራውን በትክክል ቅድመ-ዕይታ")}</button>
               </div>
             )}
             {referral.step === "preview" && (
               <div className="mt-4 space-y-3 text-sm">
-                <div className="rounded-xl bg-lilac p-3"><b>{tx("To", "ለ")}:</b> {pickName(PLACES.find((p) => p.id === referral.service))}<br /><b>{tx("Purpose", "ዓላማ")}:</b> {referral.purpose || "—"}<br /><b>{tx("Access until", "እስከ")}:</b> {new Date(Date.now() + referral.days * 864e5).toISOString().slice(0, 10)}</div>
+                <div className="rounded-xl bg-lilac p-3"><b>{tx("To", "ለ")}:</b> {pickName(PLACES.find((p) => p.id === referral.service))}<br /><b>{tx("Purpose", "ዓላማ")}:</b> {referral.purpose || "—"}<br /><b>{tx("Access until", "እስከ")}:</b> <DualDate iso={referral.until} /></div>
                 <div className="font-semibold">{tx("Only these items, nothing else from your vault:", "እነዚህ ንጥሎች ብቻ፤ ከማስቀመጫዎ ሌላ ምንም የለም፦")}</div>
                 <ul className="space-y-1.5">{sel.map((i) => <li key={i.id} className="rounded-lg border border-line p-2">{i.title}</li>)}</ul>
                 <p className="text-ink/60">{tx("Not shared: your name, phone, location, other vault items, or your analysis history.", "አይጋራም፦ ስምዎ፣ ስልክዎ፣ አካባቢዎ፣ ሌሎች ንጥሎች።")}</p>
                 <div className="flex gap-2 pt-2">
                   <button className="btn btn-ghost" onClick={() => setReferral({ ...referral, step: "form" })}>{tx("Back", "ተመለስ")}</button>
-                  <button className="btn btn-primary flex-1" onClick={() => { recordReferral({ service: referral.service, item_ids: sel.map((i) => i.id), purpose: referral.purpose, expires: new Date(Date.now() + referral.days * 864e5).toISOString() }); setReferral({ ...referral, step: "done" }); }}>{tx("I confirm", "አረጋግጣለሁ")}</button>
+                  <button className="btn btn-primary flex-1" onClick={() => { recordReferral({ service: referral.service, item_ids: sel.map((i) => i.id), purpose: referral.purpose, expires: referral.until ?? new Date().toISOString() }); setReferral({ ...referral, step: "done" }); }}>{tx("I confirm", "አረጋግጣለሁ")}</button>
                 </div>
               </div>
             )}
@@ -196,5 +247,115 @@ export default function VaultView() {
         </div>
       )}
     </>
+  );
+}
+
+function MediaPreview({ item }: { item: VaultItem }) {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    const b = mediaBlob(item.id);
+    if (!b) return;
+    const u = URL.createObjectURL(b);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [item.id]);
+  if (!url || !item.media) return null;
+  const m = item.media;
+  return (
+    <div className="mt-2">
+      {m.kind === "image" && <a href={url} target="_blank" rel="noreferrer"><img src={url} alt={item.title} className="max-h-64 rounded-xl border border-line" /></a>}
+      {m.kind === "audio" && <audio controls src={url} className="w-full max-w-md" />}
+      {m.kind === "video" && <video controls src={url} className="max-h-72 rounded-xl border border-line" />}
+      {m.kind === "document" && <a href={url} download={m.name} className="chip border border-line"><Icon name="file" className="size-3.5" />{m.name}</a>}
+      <div className="mt-1 text-[11px] text-ink/45">{m.name} · {m.size > 1048576 ? `${(m.size / 1048576).toFixed(1)} MB` : `${Math.ceil(m.size / 1024)} KB`}</div>
+    </div>
+  );
+}
+
+function MediaAdder({ onDone }: { onDone: () => void }) {
+  const tx = useTx();
+  const input = useRef<HTMLInputElement>(null);
+  const [incident, setIncident] = useState("");
+  const [date, setDate] = useState("");
+  const [desc, setDesc] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+  const [rec, setRec] = useState<MediaRecorder | null>(null);
+  const [secs, setSecs] = useState(0);
+  const chunks = useRef<Blob[]>([]);
+
+  useEffect(() => {
+    if (!rec) return;
+    const t0 = Date.now();
+    const h = setInterval(() => setSecs(Math.round((Date.now() - t0) / 1000)), 500);
+    return () => clearInterval(h);
+  }, [rec]);
+
+  const save = async (files: (Blob & { name?: string })[]) => {
+    setMsg(null);
+    let n = 0;
+    for (const f of files) {
+      if (f.size > MAX_MEDIA_BYTES) { setMsg(tx("A file is larger than 25 MB and was skipped.", "ከ25 MB በላይ የሆነ ፋይል ታልፏል።")); continue; }
+      await addMedia(f, { incident, event_date: date || null, body: desc, source: tx("Added by me", "በእኔ የተጨመረ") });
+      n++;
+    }
+    if (n) { setMsg(`✓ ${tx("Saved to your vault", "ወደ ማስቀመጫዎ ተቀምጧል")}: ${n}`); setDesc(""); }
+  };
+
+  const record = async () => {
+    if (rec) { rec.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const r = new MediaRecorder(stream);
+      chunks.current = [];
+      r.ondataavailable = (e) => chunks.current.push(e.data);
+      r.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunks.current, { type: r.mimeType || "audio/webm" });
+        const ext = (r.mimeType || "audio/webm").includes("mp4") ? "m4a" : "webm";
+        void save([Object.assign(blob, { name: `voice-note-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.${ext}` })]);
+        setRec(null); setSecs(0);
+      };
+      r.start();
+      setRec(r);
+    } catch {
+      setMsg(tx("Microphone not available or permission was not given.", "ማይክሮፎን አልተገኘም ወይም ፈቃድ አልተሰጠም።"));
+    }
+  };
+
+  return (
+    <div className="card p-5 space-y-4">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="font-bold text-lg">{tx("Add evidence", "ማስረጃ ጨምር")}</h2>
+          <p className="text-sm text-ink/60">{tx("Screenshots, photos, voice messages, recordings, videos, PDFs or documents. Up to 25 MB each. Stays in this browser.", "ስክሪንሾቶች፣ ፎቶዎች፣ የድምፅ መልዕክቶች፣ ቅጂዎች፣ ቪዲዮዎች፣ PDF ወይም ሰነዶች። እያንዳንዳቸው እስከ 25 MB። በዚህ ብራውዘር ውስጥ ብቻ ይቆያሉ።")}</p>
+        </div>
+        <button onClick={onDone} aria-label={tx("Close", "ዝጋ")}><Icon name="x" /></button>
+      </div>
+      <div className="grid sm:grid-cols-2 gap-3">
+        <input className="rounded-xl border border-line px-3 h-11" placeholder={tx("Incident label (optional)", "የክስተት መለያ (አማራጭ)")} value={incident} onChange={(e) => setIncident(e.target.value)} />
+        <input className="rounded-xl border border-line px-3 h-11" placeholder={tx("Short description (optional)", "አጭር መግለጫ (አማራጭ)")} value={desc} onChange={(e) => setDesc(e.target.value)} />
+      </div>
+      <div>
+        <div className="text-sm font-semibold mb-1.5">{tx("Date it happened (optional)", "የሆነበት ቀን (አማራጭ)")}</div>
+        <DateInput value={date} onChange={setDate} label={tx("Date it happened", "የሆነበት ቀን")} />
+      </div>
+      <input ref={input} type="file" multiple className="sr-only" accept="image/*,audio/*,video/*,.pdf,.doc,.docx,.txt,.json,.zip" onChange={(e) => { void save([...(e.target.files ?? [])]); e.target.value = ""; }} />
+      <div className="grid sm:grid-cols-2 gap-3">
+        <button className="rounded-2xl border-2 border-dashed border-blush-2 bg-lilac p-5 text-left hover:border-rose transition" onClick={() => input.current?.click()}
+          onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); void save([...e.dataTransfer.files]); }}>
+          <div className="flex gap-2 text-rose"><Icon name="image" /><Icon name="video" /><Icon name="file" /></div>
+          <div className="mt-2 font-bold">{tx("Choose files", "ፋይሎችን ይምረጡ")}</div>
+          <div className="text-xs text-ink/55">{tx("or drop them here", "ወይም እዚህ ይጣሉ")}</div>
+        </button>
+        <button className={`rounded-2xl border-2 p-5 text-left transition ${rec ? "border-rose bg-rose text-white" : "border-line hover:border-rose"}`} onClick={() => void record()} aria-pressed={!!rec}>
+          <Icon name="mic" className={rec ? "size-6 animate-pulse" : "size-6 text-rose"} />
+          <div className="mt-2 font-bold">{rec ? `${tx("Recording… tap to stop & save", "እየቀዳ… ለማቆምና ለማስቀመጥ ይንኩ")} · ${secs}s` : tx("Record a voice note", "የድምፅ ማስታወሻ ይቅዱ")}</div>
+          <div className={`text-xs ${rec ? "text-white/80" : "text-ink/55"}`}>{tx("Describe what happened in your own words.", "የሆነውን በራስዎ ቃል ይግለጹ።")}</div>
+        </button>
+      </div>
+      {msg && <p role="status" className="text-sm font-semibold text-[#11785d]">{msg}</p>}
+      <p className="text-xs text-ink/50">{tx("Each file gets a SHA-256 checksum when saved. Turn on “Keep it on this device, encrypted” to keep files after you close the tab.", "እያንዳንዱ ፋይል ሲቀመጥ SHA-256 ቼክሰም ያገኛል። ትሩን ከዘጉ በኋላም እንዲቆዩ “በዚህ መሣሪያ ተመስጥሮ ያቆዩ”ን ያብሩ።")}</p>
+    </div>
   );
 }

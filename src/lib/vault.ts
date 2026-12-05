@@ -9,7 +9,7 @@ import type { Finding } from "./types";
 
 export interface VaultItem {
   id: string;
-  type: "finding" | "excerpt" | "note" | "link";
+  type: "finding" | "excerpt" | "note" | "link" | "media";
   title: string;
   incident: string; // user label, e.g. "Oct – messages from Y"
   event_date: string | null; // user-provided / from evidence
@@ -17,8 +17,20 @@ export interface VaultItem {
   body: string; // human-readable content
   finding?: Finding;
   source: string | null; // e.g. "WhatsApp export (synthetic)"
-  sha256: string; // integrity checksum of body+finding at save time
+  sha256: string; // integrity checksum of body+finding (or of the file bytes) at save time
+  media?: MediaInfo;
 }
+
+export type MediaKind = "image" | "audio" | "video" | "document";
+export interface MediaInfo { name: string; mime: string; size: number; kind: MediaKind }
+export const MAX_MEDIA_BYTES = 25 * 1024 * 1024;
+export const mediaKind = (mime: string, name = ""): MediaKind =>
+  mime.startsWith("image/") ? "image" : mime.startsWith("audio/") ? "audio" : mime.startsWith("video/") ? "video" : /\.(jpe?g|png|webp|gif|heic)$/i.test(name) ? "image" : "document";
+
+// File contents live outside the item list: in memory as Blobs, and (device mode) each one
+// encrypted separately in IndexedDB, so a big video doesn't get re-encrypted on every change.
+const blobs = new Map<string, Blob>();
+export const mediaBlob = (itemId: string) => blobs.get(itemId) ?? null;
 
 export interface ReferralRecord {
   id: string;
@@ -96,6 +108,14 @@ async function kv<T>(mode: "get" | "put" | "delete", k: string, v?: unknown): Pr
 
 interface Blob_ { salt: string; iv: string; data: string; v: 1 }
 
+async function persistMedia(itemId: string) {
+  const b = blobs.get(itemId);
+  if (!key || !b) return;
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, await b.arrayBuffer());
+  await kv("put", `m:${itemId}`, { iv: b64(iv), data: new Uint8Array(data), type: b.type });
+}
+
 async function persist() {
   if (!key) return;
   const salt = (await kv<Blob_>("get", "v"))?.salt;
@@ -116,6 +136,7 @@ export async function enableDeviceVault(pass: string) {
   await kv("put", "v", { salt: b64(salt), iv: "", data: "", v: 1 });
   state = { ...state, mode: "device", locked: false };
   await persist();
+  for (const i of state.items) if (i.media) await persistMedia(i.id);
   emit();
 }
 
@@ -126,6 +147,12 @@ export async function unlockDeviceVault(pass: string): Promise<boolean> {
   try {
     const plain = blob.data ? JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(blob.iv) }, k, unb64(blob.data)))) : { items: [], referrals: [] };
     key = k;
+    for (const i of plain.items as VaultItem[]) {
+      if (!i.media) continue;
+      const m = await kv<{ iv: string; data: Uint8Array; type: string }>("get", `m:${i.id}`);
+      if (m) blobs.set(i.id, new Blob([await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(m.iv) }, k, m.data as BufferSource)], { type: m.type }));
+    }
+    for (const i of state.items) if (i.media) await persistMedia(i.id);
     const ids = new Set(plain.items.map((i: VaultItem) => i.id));
     set({ items: [...plain.items, ...state.items.filter((i) => !ids.has(i.id))], referrals: plain.referrals ?? [], mode: "device", locked: false });
     return true;
@@ -137,12 +164,14 @@ export async function unlockDeviceVault(pass: string): Promise<boolean> {
 export async function destroyDeviceVault() {
   key = null;
   await kv("delete", "v");
+  for (const i of state.items) if (i.media) await kv("delete", `m:${i.id}`);
   set({ mode: "session", locked: false });
 }
 
 /** Quick exit: drop the key and everything in memory. The encrypted blob (if any) stays locked at rest. */
 export function lockAndClear() {
   key = null;
+  blobs.clear();
   state = { items: [], referrals: [], mode: "session", locked: false };
   emit();
 }
@@ -166,19 +195,48 @@ export function updateItem(itemId: string, patch: Partial<Pick<VaultItem, "title
 }
 
 export function removeItem(itemId: string) {
+  blobs.delete(itemId);
+  if (state.mode === "device") void kv("delete", `m:${itemId}`);
   set({ items: state.items.filter((i) => i.id !== itemId) });
 }
 
 export function clearAll() {
+  for (const i of state.items) if (i.media) removeItem(i.id);
   set({ items: [], referrals: [] });
+}
+
+/** Save a screenshot, voice note, video or document into the vault. */
+export async function addMedia(file: Blob & { name?: string }, meta: { title?: string; incident?: string; event_date?: string | null; body?: string; source?: string }) {
+  if (file.size > MAX_MEDIA_BYTES) throw new Error("too_large");
+  const name = file.name || "recording";
+  const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  const full: VaultItem = {
+    id: id(),
+    type: "media",
+    title: meta.title || name,
+    incident: meta.incident ?? "",
+    event_date: meta.event_date ?? null,
+    saved_at: new Date().toISOString(),
+    body: meta.body ?? "",
+    source: meta.source ?? null,
+    sha256: [...new Uint8Array(digest)].map((x) => x.toString(16).padStart(2, "0")).join(""),
+    media: { name, mime: file.type || "application/octet-stream", size: file.size, kind: mediaKind(file.type, name) },
+  };
+  blobs.set(full.id, file);
+  set({ items: [...state.items, full] });
+  if (state.mode === "device") await persistMedia(full.id);
+  return full;
 }
 
 export function recordReferral(r: Omit<ReferralRecord, "id" | "at" | "status">) {
   set({ referrals: [...state.referrals, { ...r, id: id(), at: new Date().toISOString(), status: "prepared_not_sent" }] });
 }
 
+export const getItems = (ids?: string[]) => (ids ? state.items.filter((i) => ids.includes(i.id)) : state.items);
+
+/** Machine-readable copy (JSON). For people, the PDF and Word reports are friendlier (lib/report.ts). */
 export function exportItems(ids?: string[]) {
-  const items = ids ? state.items.filter((i) => ids.includes(i.id)) : state.items;
+  const items = getItems(ids);
   const payload = {
     exported_at: new Date().toISOString(),
     notice: "Exported from a private evidence workspace. Checksums are SHA-256 of the content at save time. They show the item hasn't changed since saving, NOT that it is legally authentic.",
