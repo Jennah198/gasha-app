@@ -1,7 +1,9 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { findPii, redactPii, type PiiHit, type PiiKind, type PublicPost, type Topic } from "@/lib/community/moderation";
-import { useTx } from "@/lib/i18n";
+import { useI18n, useTx } from "@/lib/i18n";
+import { detectLang } from "@/lib/langdetect";
+import { translate } from "@/lib/translate-client";
 import { useNav } from "../nav";
 import { Icon, PageHead } from "../ui";
 
@@ -10,11 +12,45 @@ import { Icon, PageHead } from "../ui";
 const ADJ = ["Blue", "Quiet", "Morning", "Rainy", "Golden", "Gentle", "Brave", "Silver", "Green", "Calm"];
 const NOUN = ["Nile", "Acacia", "Star", "Coffee", "Entoto", "Meskel", "Birbirsa", "Adey", "Sunrise", "River"];
 const newAlias = () => `${ADJ[Math.floor(Math.random() * ADJ.length)]}_${NOUN[Math.floor(Math.random() * NOUN.length)]}_${Math.floor(Math.random() * 90 + 10)}`;
-const COLORS = ["#e8336d", "#7c6cff", "#19b38a", "#f5a524", "#16133a", "#0ea5e9", "#d946ef"];
+const COLORS = ["#b8325e", "#7c6cff", "#11785d", "#b26a00", "#1f1a2e", "#0e7aa8", "#a23bb5"];
 const colorOf = (s: string) => COLORS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 const ago = (t: number) => { const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 1 ? "•" : m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
 
 interface Mine { token: string; post: PublicPost }
+
+const LANG_NAME: Record<string, { en: string; am: string; om: string }> = {
+  am: { en: "Amharic", am: "አማርኛ", om: "Afaan Amaaraa" },
+  om: { en: "Afaan Oromo", am: "ኦሮምኛ", om: "Afaan Oromoo" },
+  en: { en: "English", am: "እንግሊዝኛ", om: "Afaan Ingiliffaa" },
+};
+
+/** Shows a post in the reader's language: translated automatically, with the original one tap away. */
+function PostText({ text, className }: { text: string; className: string }) {
+  const { lang } = useI18n();
+  const tx = useTx();
+  const from = useMemo(() => detectLang(text), [text]);
+  const [out, setOut] = useState<{ text: string | null; provider: string } | null>(null);
+  const [orig, setOrig] = useState(false);
+  const needs = from !== lang;
+  useEffect(() => {
+    if (!needs) return;
+    let live = true;
+    void translate(text, lang).then((r) => { if (live) setOut(r); });
+    return () => { live = false; };
+  }, [text, lang, needs]);
+  if (!needs) return <p className={className}>{text}</p>;
+  const shown = !orig && out?.text ? out.text : text;
+  return (
+    <div>
+      <p className={className} lang={!orig && out?.text ? lang : from}>{shown}</p>
+      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-ink/50">
+        <Icon name="translate" className="size-3.5" />
+        {out === null ? tx("Translating…", "እየተረጎመ…") : !out.text ? tx("Translation unavailable right now", "ትርጉም አሁን አይገኝም") : orig ? { en: `Original (${LANG_NAME[from].en})`, am: `ዋናው (${LANG_NAME[from].am})`, om: `Isa jalqabaa (${LANG_NAME[from].om})` }[lang] : { en: `Translated from ${LANG_NAME[from].en} (automatic, may be imperfect)`, am: `ከ${LANG_NAME[from].am} የተተረጎመ (አውቶማቲክ፣ ፍጹም ላይሆን ይችላል)`, om: `${LANG_NAME[from].om} irraa kan hiikame (ofumaan, guutuu dhiisuu danda'a)` }[lang]}
+        {out?.text && <button className="font-semibold text-rose underline" onClick={() => setOrig(!orig)}>{orig ? tx("Show translation", "ትርጉሙን አሳይ") : tx("Show original", "ዋናውን አሳይ")}</button>}
+      </div>
+    </div>
+  );
+}
 
 export default function Community() {
   const tx = useTx();
@@ -90,7 +126,7 @@ export default function Community() {
 
   return (
     <>
-      <PageHead tag="working" title={tx("Community", "ማኅበረሰብ")} sub={tx("A pseudonymous, moderated space to share and support each other. No real names, no direct messages, no images.", "በብዕር ስም፣ ቁጥጥር ያለበት የመደጋገፊያ ቦታ። እውነተኛ ስም፣ ቀጥተኛ መልዕክት ወይም ምስል የለም።")} />
+      <PageHead tag="working" bg img="/img/women.webp" imgAlt="" eyebrow={tx("You are not alone", "ብቻዎን አይደሉም")} title={tx("Community", "ማኅበረሰብ")} sub={tx("A pseudonymous, moderated space to share and support each other. No real names, no direct messages, no images.", "በብዕር ስም፣ ቁጥጥር ያለበት የመደጋገፊያ ቦታ። እውነተኛ ስም፣ ቀጥተኛ መልዕክት ወይም ምስል የለም።")} />
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-[1fr_320px] gap-6 items-start">
         <div className="space-y-4 min-w-0">
           {crisis && (
@@ -277,7 +313,7 @@ function PostCard({ p, topicLabel, isMine, supported, open, onToggle, onSupport,
         <span className="ml-auto chip bg-lilac">{topicLabel}</span>
       </div>
       {reveal ? (
-        <p className="mt-3 whitespace-pre-wrap break-words text-[15px] leading-relaxed">{p.body}</p>
+        <div className="mt-3"><PostText text={p.body} className="whitespace-pre-wrap break-words text-[15px] leading-relaxed" /></div>
       ) : (
         <button onClick={() => setReveal(true)} className="mt-3 w-full rounded-xl bg-ink/5 border border-line p-4 text-sm text-ink/70 text-left">
           <Icon name="eye" className="size-4 inline mr-1.5" />{tx("Content warning: this post describes a difficult experience. Tap to read.", "የይዘት ማስጠንቀቂያ፦ ይህ ልጥፍ አስቸጋሪ ገጠመኝ ይገልጻል። ለማንበብ ይንኩ።")}
@@ -328,7 +364,7 @@ function Thread({ id, alias, piiLabels, mine, onReplied, onDeleteReply }: { id: 
           <span className="size-7 rounded-full grid place-items-center text-white text-xs font-bold shrink-0" style={{ background: colorOf(r.alias) }}>{r.alias[0]}</span>
           <div className="rounded-2xl bg-lilac px-3.5 py-2.5 text-sm min-w-0 flex-1">
             <div className="text-xs text-ink/50"><b className="text-ink/80">{r.alias}</b> · {ago(r.created)}{mine.has(r.id) && <> · <button className="hover:text-rose" onClick={() => del(r.id)}>{tx("Delete", "አጥፋ")}</button></>}</div>
-            <p className="mt-0.5 whitespace-pre-wrap break-words">{r.body}</p>
+            <div className="mt-0.5"><PostText text={r.body} className="whitespace-pre-wrap break-words" /></div>
           </div>
         </div>
       ))}

@@ -105,3 +105,16 @@ export async function ensureSeeded(seed: () => StoredPost[]) {
   const [isNew] = await redis<string | null>([["SET", K.seeded, "1", "NX"]]);
   if (isNew === "OK") for (const p of seed()) await savePost(p, true);
 }
+
+// ------------------------------------------------------------- cache ------
+// Small key/value cache (e.g. translations of public posts). Redis when configured, else memory.
+const memCache = new Map<string, string>();
+export async function cacheGet(k: string): Promise<string | null> {
+  if (storageKind === "memory") return memCache.get(k) ?? null;
+  const [v] = await redis<string | null>([["GET", `gc:c:${k}`]]);
+  return v ?? null;
+}
+export async function cacheSet(k: string, v: string, ttl = TTL) {
+  if (storageKind === "memory") { if (memCache.size > 2000) memCache.clear(); memCache.set(k, v); return; }
+  await redis([["SET", `gc:c:${k}`, v, "EX", ttl]]);
+}
