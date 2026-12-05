@@ -1,0 +1,15 @@
+{
+  "01": "This is Gasha. Right now it is a calculator, and that is all it is. It calculates.",
+  "02": "If someone else picks up her phone and types the wrong thing, there is nothing to find. It does the arithmetic, and that is all. No error, no prompt, no sign that this page is anything other than a calculator.",
+  "03": "The passcode is a sum she sets herself. It is stored on her phone as a salted hash, never sent anywhere. And the address has not changed. There is no app icon on her home screen, because there is nothing to install.",
+  "04": "The interface is Amharic first, with Afaan Oromoo and English. Her choice is remembered on this device.",
+  "05": "Everything in this step happens inside the browser. The text-reading models were downloaded once, on first use. Now the network is off before the file is even chosen, and the screenshot is read on the device, not uploaded. Reading text from images makes mistakes, so every line and every sender can be corrected before anything is analysed.",
+  "06": "Patterns are counted by code, so each one can be reproduced and explained. There is no percentage and no prediction. It reports signals, says what it cannot know, and leaves the judgement to her.",
+  "07": "Saved items are encrypted on her device, with a checksum for each one. Nothing is stored on a server, so nobody at Gasha can read it or hand it over. When she decides to act, it exports as a document she can give to a lawyer.",
+  "08": "The companion answers from a reviewed library and shows where each answer came from. When it has no reliable source, it says so instead of inventing one.",
+  "09": "The law is in the app word for word, in Amharic and English, from the official editions. Most women this is built for do not know these articles exist. And every screen can be read aloud, for users who cannot read long text.",
+  "10": "The directory is honest about what it does not know. Each listing carries its source, its date, and whether anyone has confirmed it. Nothing here is labelled a safe place.",
+  "11": "Posts are pseudonymous, and personal details are caught before anything is published. Posts expire after thirty days, and no IP addresses are stored.",
+  "12": "It reads the address itself and never opens the link. And a clean result says no known issue, never safe.",
+  "13": "The limits are stated in the product, not just in a pitch. Quick exit cannot erase her browser history or traces on a shared device, and the app tells her so."
+}
