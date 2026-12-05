@@ -1,13 +1,16 @@
 // Digital Safety Companion: retrieval-grounded answers with citations.
 // Stateless: the server keeps no chat history and logs no content.
 import Anthropic from "@anthropic-ai/sdk";
-import { isUrgent, retrieve, type KbEntry } from "@/lib/kb";
+import { isUrgent, type KbEntry } from "@/lib/kb";
+import { retrieveContextual } from "@/lib/kb-semantic";
 
 export const maxDuration = 60;
 
 const MODEL = process.env.GASHA_MODEL || "claude-opus-5-5";
 
-const SYSTEM = `You are "Gasha Companion", a calm, supportive digital-safety and GBV information assistant for women in Ethiopia.
+const SYSTEM = `You are "Gasha Companion", a warm, calm, supportive digital-safety and GBV information companion for women in Ethiopia. Talk like a kind, trusted older sister or friend who knows the facts: natural sentences, no bullet-point dumps unless steps are needed, no legalese.
+- If the person shares something painful or frightening, start by acknowledging it in one short, genuine sentence (e.g. that it sounds frightening, that it isn't their fault). Don't over-apologise or repeat the same comfort phrase every turn.
+- End with one gentle, optional next step or question (e.g. "Would you like me to explain how to save these messages safely?"). Never pressure.
 Answer ONLY from the numbered SOURCES provided. Cite them inline like [1], [2].
 - If the sources do not answer the question, say plainly that you don't have a reliable answer and suggest a verified service from the sources if one is present. Never invent laws, hotlines, addresses, opening hours or article numbers.
 - Reply in the user's language: the language they wrote in, else their preferred language (Amharic, Afaan Oromo or English). Plain words, short paragraphs, at most ~180 words.
@@ -29,7 +32,7 @@ export async function POST(req: Request) {
   const T = (e: KbEntry) => e[`title_${lang}`] ?? e.title_en;
   const Sm = (e: KbEntry) => e[`summary_${lang}`] ?? e.summary_en;
   const urgent = isUrgent(question);
-  let hits = retrieve(question);
+  let { hits } = await retrieveContextual(question);
   if (urgent && !hits.some((h) => h.entry.id === "et-emergency")) {
     const { KB } = await import("@/lib/kb");
     hits = [{ entry: KB.find((e) => e.id === "et-emergency")!, score: 99 }, ...hits].slice(0, 4);
@@ -59,12 +62,9 @@ export async function POST(req: Request) {
 
   const hasLLM = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
   if (!hasLLM) {
-    // Extractive mode: return the reviewed summaries themselves. Nothing is generated.
-    const answer = hits
-      .slice(0, 3)
-      .map((h, i) => `**${T(h.entry)}** [${i + 1}]\n${Sm(h.entry)}`)
-      .join("\n\n");
-    return Response.json({ answer, sources, urgent, mode: "extractive" });
+    // Extractive mode: the reviewed summaries themselves, framed in a warm, human way.
+    // The facts are never generated; only the fixed opening / linking / closing lines are ours.
+    return Response.json({ answer: humane(question, hits.slice(0, 3).map((h) => h.entry), lang, urgent, T, Sm), sources, urgent, mode: "extractive" });
   }
 
   const sourceBlock = hits
@@ -92,7 +92,31 @@ export async function POST(req: Request) {
     return Response.json({ answer, sources, urgent, mode: "generated", model: MODEL });
   } catch (err) {
     console.error("companion failed", err instanceof Error ? err.name : "unknown");
-    const answer = hits.slice(0, 3).map((h, i) => `**${T(h.entry)}** [${i + 1}]\n${Sm(h.entry)}`).join("\n\n");
-    return Response.json({ answer, sources, urgent, mode: "extractive" });
+    return Response.json({ answer: humane(question, hits.slice(0, 3).map((h) => h.entry), lang, urgent, T, Sm), sources, urgent, mode: "extractive" });
   }
+}
+
+// ---------------------------------------------------------------- tone ----
+type L3 = "am" | "en" | "om";
+const DISTRESS = /(scar|afraid|fear|worr|threat|hurt|cry|help me|alone|ashamed|blackmail|leak|share my (photo|pic)|ex |stalk|follow|ፈራ|ፍርሃት|ያስፈራራ|ዛቻ|አሰራጫለሁ|ተጨነቅ|ብቻዬን|እርዱኝ|sodaa|doorsis|gargaar|kophaa|yaadd)/i;
+const OPEN = {
+  distress: { en: "I'm really sorry you're going through this. It sounds frightening, and it is not your fault. Here is what I found in our verified sources that may help:", am: "ይህ እየደረሰብሽ ስለሆነ በጣም አዝናለሁ። በጣም የሚያስፈራ ይመስላል፤ ያንቺ ጥፋት አይደለም። ሊረዳሽ የሚችል ከተረጋገጡ ምንጮቻችን ያገኘሁት ይህ ነው፦", om: "Waan kana keessa darbaa jirtuuf baay'een gadda. Sodaachisaa fakkaata, balleessaa kee miti. Madda keenya mirkanaa'e keessaa waan si gargaaruu danda'u kana argadheera:" },
+  urgent: { en: "Your safety comes first. If you are in danger right now and it is safe to call, please reach out immediately:", am: "ደህንነትሽ ይቀድማል። አሁን አደጋ ላይ ከሆንሽና መደወል ደህንነቱ የተጠበቀ ከሆነ፣ እባክሽ አሁኑኑ ደውዪ፦", om: "Nageenyi kee dursa. Amma balaa keessa yoo jirte fi bilbiluun nageenya qabaate, maaloo amma bilbili:" },
+  info: { en: "Good question. Here's what our verified sources say:", am: "ጥሩ ጥያቄ ነው። የተረጋገጡ ምንጮቻችን የሚሉት ይህ ነው፦", om: "Gaaffii gaarii dha. Maddi keenya mirkanaa'e kana jedha:" },
+};
+const LINK = {
+  en: ["", "It may also help to know:", "And one more thing:"],
+  am: ["", "ይህንንም ማወቅ ሊረዳሽ ይችላል፦", "አንድ ተጨማሪ ነገር፦"],
+  om: ["", "Kana beekuunis si gargaaruu danda'a:", "Waan tokko dabalataa:"],
+};
+const CLOSE = {
+  legal: { en: "This is general information, not legal advice for your case. If you'd like, EWLA offers free legal support for women (toll-free 7711). Would you like me to explain how to keep your evidence safe?", am: "ይህ አጠቃላይ መረጃ እንጂ ለጉዳይሽ የሕግ ምክር አይደለም። ከፈለግሽ ኢሴሕባማ ለሴቶች ነጻ የሕግ ድጋፍ ይሰጣል (ነጻ መስመር 7711)። ማስረጃሽን በደህና እንዴት ማስቀመጥ እንደምትችዪ ላስረዳሽ?", om: "Kun odeeffannoo waliigalaa malee gorsa seeraa dhimma keetiif miti. Yoo barbaadde, EWLA dubartootaaf deeggarsa seeraa bilisaa kenna (sarara bilisaa 7711). Akkamitti ragaa kee nageenyaan kuusuu akka dandeessu siif ibsuu?" },
+  general: { en: "Take your time. You decide what feels safe for you. Is there anything here you'd like me to explain more?", am: "ጊዜሽን ውሰጂ። ለአንቺ ደህንነቱ የተጠበቀ የሚመስለውን አንቺ ትወስኛለሽ። ከዚህ ውስጥ በበለጠ እንዳስረዳሽ የምትፈልጊው ነገር አለ?", om: "Yeroo kee fudhadhu. Waan siif nageenya qabu ati murteessita. Kana keessaa waan caalaatti akka siif ibsu barbaaddu jiraa?" },
+};
+
+function humane(question: string, entries: KbEntry[], lang: L3, urgent: boolean, T: (e: KbEntry) => string, Sm: (e: KbEntry) => string) {
+  const tone = urgent ? "urgent" : DISTRESS.test(question) ? "distress" : "info";
+  const body = entries.map((e, i) => `${LINK[lang][Math.min(i, 2)] ? LINK[lang][Math.min(i, 2)] + "\n" : ""}**${T(e)}** [${i + 1}]\n${Sm(e)}`).join("\n\n");
+  const legal = entries.some((e) => e.domain === "legal");
+  return `${OPEN[tone][lang]}\n\n${body}\n\n${CLOSE[legal ? "legal" : "general"][lang]}`;
 }
