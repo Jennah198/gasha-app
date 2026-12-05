@@ -13,6 +13,7 @@ import Community from "./views/Community";
 import LinkCheck from "./views/LinkCheck";
 import Privacy from "./views/Privacy";
 import { Icon } from "./ui";
+import ReadAloud from "./ReadAloud";
 
 const NAV: { v: View; k: Key; icon: string }[] = [
   { v: "analyze", k: "nav_analyze", icon: "scan" },
@@ -26,37 +27,39 @@ const NAV: { v: View; k: Key; icon: string }[] = [
 
 export default function AppShell({ onExit }: { onExit: () => void }) {
   const [view, setView] = useState<View>("home");
+  const [intent, setIntent] = useState<string | null>(null);
   const { t, lang, setLang } = useI18n();
   const vault = useVault();
   const tx = useTx();
-  const go = (v: View) => { setView(v); window.scrollTo({ top: 0 }); };
+  const go = (v: View, i?: string) => { setView(v); setIntent(i ?? null); window.scrollTo({ top: 0 }); };
 
   return (
-    <NavCtx.Provider value={{ view, go, exit: onExit }}>
+    <NavCtx.Provider value={{ view, go, exit: onExit, intent }}>
       <div lang={lang} className={`min-h-dvh pb-24 lg:pb-0 ${lang === "am" ? "am" : ""}`}>
-        <header className="sticky top-0 z-40 bg-ink/95 backdrop-blur text-white">
+        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line text-ink">
           <div className="mx-auto max-w-6xl flex items-center gap-3 px-4 h-16">
             <button onClick={() => go("home")} className="flex items-center gap-2 font-extrabold text-lg" aria-label={t("nav_home")}>
-              <span className="grid place-items-center size-9 rounded-xl bg-rose"><Icon name="shield" className="size-5" /></span>
-              <span className="hidden sm:inline">{t("brand")}</span>
+              <span className="grid place-items-center size-9 rounded-xl bg-blush text-rose"><Icon name="shield" className="size-5" /></span>
+              <span className="hidden sm:inline font-display text-xl text-rose">{t("brand")}</span>
             </button>
             <nav className="hidden lg:flex items-center gap-0.5 ml-3 text-sm min-w-0 overflow-x-auto" aria-label="Main">
               {NAV.map((n) => (
-                <button key={n.v} onClick={() => go(n.v)} className={`px-2.5 py-2 rounded-full whitespace-nowrap transition ${view === n.v ? "bg-white/15" : "hover:bg-white/10 text-white/80"}`}>
+                <button key={n.v} onClick={() => go(n.v)} className={`px-2.5 py-2 rounded-full whitespace-nowrap font-semibold transition ${view === n.v ? "bg-lilac text-rose shadow-[inset_0_0_0_1px_var(--color-lilac-2)]" : "hover:bg-lilac text-ink/75"}`}>
                   {t(n.k)}{n.v === "vault" && vault.items.length > 0 && <span className="ml-1.5 chip bg-rose text-white px-1.5 py-0">{vault.items.length}</span>}
                 </button>
               ))}
             </nav>
             <div className="ml-auto flex items-center gap-2 shrink-0">
-              <div className="flex h-10 rounded-full border border-white/25 p-0.5" role="radiogroup" aria-label="Language / ቋንቋ / Afaan">
+              <ReadAloud />
+              <div className="flex h-10 rounded-full border border-line bg-white p-0.5" role="radiogroup" aria-label="Language / ቋንቋ / Afaan">
                 {LANGS.map((l) => (
                   <button key={l.id} role="radio" aria-checked={lang === l.id} title={l.name} onClick={() => setLang(l.id)}
-                    className={`px-2.5 sm:px-3 rounded-full text-xs sm:text-sm font-semibold transition ${lang === l.id ? "bg-white text-ink" : "text-white/75 hover:text-white"}`}>
+                    className={`px-2.5 sm:px-3 rounded-full text-xs sm:text-sm font-semibold transition ${lang === l.id ? "bg-blush text-ink" : "text-ink/60 hover:text-ink"}`}>
                     {l.label}
                   </button>
                 ))}
               </div>
-              <button onClick={onExit} className="h-10 px-3 sm:px-4 rounded-full bg-white text-ink text-sm font-extrabold whitespace-nowrap hover:bg-rose hover:text-white transition flex items-center gap-1.5" title={t("quickExitHint")}>
+              <button onClick={onExit} className="h-10 px-3 sm:px-4 rounded-full bg-rose text-white text-sm font-extrabold whitespace-nowrap hover:bg-ink transition flex items-center gap-1.5" title={t("quickExitHint")}>
                 <Icon name="x" className="size-4" /> {t("quickExit")}
               </button>
             </div>
@@ -94,6 +97,12 @@ export default function AppShell({ onExit }: { onExit: () => void }) {
               {lang === "om" && <span className="block mt-2 text-white/45">Hiikkaan Afaan Oromoo qophii jalqabaa ti; sakatta'iinsa afaan-dhalootaa eegaa jira.</span>}
             </p>
           </div>
+          <div className="border-t border-white/10">
+            <div className="mx-auto max-w-6xl px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-white/50">
+              <span>{tx("Photos: Unsplash (Unsplash License).", "ፎቶዎች፦ Unsplash (Unsplash License)።")}</span>
+              <span className="text-sm text-white/85 font-semibold">built by fameAura<span aria-label="love">❤️</span></span>
+            </div>
+          </div>
         </footer>
 
         {/* Mobile bottom nav */}
@@ -101,7 +110,7 @@ export default function AppShell({ onExit }: { onExit: () => void }) {
           {(["analyze", "vault", "companion", "support", "community"] as View[]).map((v) => {
             const n = NAV.find((x) => x.v === v)!;
             return (
-              <button key={v} onClick={() => go(v)} className={`flex flex-col items-center gap-0.5 py-2 px-0.5 text-[10.5px] leading-tight text-center font-semibold ${view === v ? "text-rose" : "text-ink/60"}`}>
+              <button key={v} onClick={() => go(v)} className={`flex flex-col items-center gap-0.5 py-2 px-0.5 text-[10.5px] leading-tight text-center font-semibold ${view === v ? "text-rose" : "text-ink/55"}`}>
                 <Icon name={n.icon} className="size-6" />
                 {t(n.k)}
               </button>

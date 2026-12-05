@@ -1,6 +1,8 @@
 "use client";
+import { useState } from "react";
 import { useTx } from "@/lib/i18n";
-import { PageHead } from "../ui";
+import { pinProblem, setPin } from "@/lib/lock";
+import { PageHead, SecretInput } from "../ui";
 
 export default function Privacy() {
   const tx = useTx();
@@ -13,11 +15,15 @@ export default function Privacy() {
     [tx("Companion questions", "የአጋዡ ጥያቄዎች"), tx("Sent to the server to retrieve sources (and to the AI provider, if configured)", "ምንጮችን ለማግኘት ወደ ሰርቨር ይላካሉ"), tx("Not stored; no chat history kept", "አይቀመጡም")],
     [tx("Location", "አካባቢ"), tx("Only if you tap “use my location”. Rounded, in memory", "“አካባቢዬን ተጠቀም” ሲነኩ ብቻ"), tx("Never sent to our server", "ወደ ሰርቨራችን አይላክም")],
     [tx("Links you check", "የሚፈትሹት ሊንክ"), tx("Analysed in the browser", "በብራውዘር ይተነተናል"), tx("Never fetched, never sent", "አይከፈትም፣ አይላክም")],
+    [tx("Calculator passcode", "የካልኩሌተር የይለፍ ኮድ"), tx("Salted PBKDF2 hash in this browser's storage", "በዚህ ብራውዘር ውስጥ እንደ ሃሽ ይቀመጣል"), tx("Never sent anywhere", "የትም አይላክም")],
+    [tx("Screenshots you analyse", "የሚተነትኗቸው ስክሪንሾቶች"), tx("Text recognised on this device (the reading model is downloaded from a public CDN)", "ጽሑፉ በዚህ መሣሪያ ይነበባል"), tx("Images never uploaded", "ምስሎቹ አይጫኑም")],
+    [tx("Community posts shown in your language", "በቋንቋዎ የሚታዩ የማኅበረሰብ ልጥፎች"), tx("Public post text is sent to a translation service (MyMemory, or Claude if configured)", "የሕዝብ ልጥፍ ጽሑፍ ወደ ትርጉም አገልግሎት ይላካል"), tx("Only already-public, PII-filtered posts", "ቀድሞውንም ይፋ የሆኑ፣ የግል መረጃ የተጣራባቸው ልጥፎች ብቻ")],
+    [tx("Read to me", "አንብብልኝ"), tx("Device voice first. Amharic falls back to an online voice for public page text only", "መጀመሪያ የመሣሪያው ድምፅ። ለአማርኛ የሕዝብ ገጽ ጽሑፍ ብቻ የኦንላይን ድምፅ"), tx("Vault items and chat messages are never sent", "የማስቀመጫ ንጥሎችና የቻት መልዕክቶች አይላኩም")],
     [tx("Accounts, analytics, ads", "አካውንት፣ ትንታኔ፣ ማስታወቂያ"), tx("None", "የለም"), "—"],
   ];
   return (
     <>
-      <PageHead title={tx("What happens to your data", "በመረጃዎ ላይ ምን ይሆናል")} sub={tx("Plain answers, including the limits.", "ግልጽ መልሶች፣ ገደቦችን ጨምሮ።")} />
+      <PageHead img="/img/privacy.webp" title={tx("What happens to your data", "በመረጃዎ ላይ ምን ይሆናል")} sub={tx("Plain answers, including the limits.", "ግልጽ መልሶች፣ ገደቦችን ጨምሮ።")} />
       <div className="mx-auto max-w-5xl px-4 py-8 space-y-6">
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
@@ -36,6 +42,36 @@ export default function Privacy() {
           </div>
         </div>
       </div>
+      <div className="mx-auto max-w-6xl px-4 pb-10"><PasscodeCard /></div>
     </>
+  );
+}
+
+function PasscodeCard() {
+  const tx = useTx();
+  const [a, setA] = useState("");
+  const [b, setB] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  // Calculator keys only: map keyboard symbols to the calculator's own characters.
+  const norm = (s: string) => s.replace(/-/g, "−").replace(/\*/g, "×").replace(/\//g, "÷").replace(/\s/g, "");
+  return (
+    <section className="card p-6 max-w-xl">
+      <h2 className="font-bold text-lg">{tx("Change passcode", "የይለፍ ኮድ ቀይር")}</h2>
+      <p className="mt-1 text-sm text-ink/65">{tx("The calculator opens this app only after your passcode and =. It is stored on this device as a salted hash, never sent anywhere. If you forget it, clearing this site's data in your browser resets it (and removes the encrypted vault on this device).", "ካልኩሌተሩ ይህን መተግበሪያ የሚከፍተው የይለፍ ኮድዎን ጽፈው = ሲጫኑ ብቻ ነው። በዚህ መሣሪያ እንደ ሃሽ ይቀመጣል፤ የትም አይላክም። ከረሱት የዚህን ድረ-ገጽ ዳታ በብራውዘርዎ ማጽዳት ያስጀምረዋል (በዚህ መሣሪያ ያለውን የተመሰጠረ ማስቀመጫም ያጠፋል)።")}</p>
+      <form className="mt-4 space-y-2" onSubmit={async (e) => {
+        e.preventDefault();
+        const p = norm(a);
+        if (pinProblem(p)) return setMsg({ ok: false, text: tx("Use 4–12 keys with at least one number and one symbol (+ − × ÷ . %).", "ቢያንስ አንድ ቁጥርና አንድ ምልክት (+ − × ÷ . %) ያለው 4–12 ቁልፍ ይጠቀሙ።") });
+        if (p !== norm(b)) return setMsg({ ok: false, text: tx("The two passcodes don't match.", "ሁለቱ ኮዶች አይመሳሰሉም።") });
+        await setPin(p); setA(""); setB("");
+        setMsg({ ok: true, text: tx("Passcode changed.", "የይለፍ ኮዱ ተቀይሯል።") });
+      }}>
+        <SecretInput value={a} onChange={setA} placeholder={tx("New passcode", "አዲስ የይለፍ ኮድ")} autoComplete="new-password" />
+        <SecretInput value={b} onChange={setB} placeholder={tx("Repeat new passcode", "አዲሱን ኮድ ይድገሙ")} autoComplete="new-password" />
+        <p className="text-xs text-ink/50">{tx("Numbers + at least one of + − × ÷ . %, 4–12 keys, e.g. 25+19", "ቁጥሮች + ቢያንስ አንድ ከ + − × ÷ . %፣ 4–12 ቁልፎች፣ ለምሳሌ 25+19")}</p>
+        <button className="btn btn-dark">{tx("Save passcode", "ኮዱን አስቀምጥ")}</button>
+        {msg && <p role="status" className={`text-sm font-semibold ${msg.ok ? "text-[#11785d]" : "text-rose"}`}>{msg.text}</p>}
+      </form>
+    </section>
   );
 }
