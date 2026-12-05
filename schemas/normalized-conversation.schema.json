@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gasha.local/schemas/normalized-conversation.schema.json",
+  "title": "NormalizedConversation",
+  "description": "Platform-neutral conversation produced by every parser (Telegram JSON, WhatsApp TXT, future adapters). It is the ONLY input the analysis engine accepts. It holds no phone numbers, account IDs, contact lists or IP data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "conversation_id", "source", "participants", "messages", "time_window", "warnings"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "conversation_id": { "type": "string", "description": "Temporary in-session id (random). Never a platform chat id." },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "format", "parser_version", "imported_at"],
+      "properties": {
+        "platform": { "enum": ["telegram", "whatsapp"] },
+        "format": { "enum": ["telegram_json", "whatsapp_txt"] },
+        "file_name": { "type": ["string", "null"] },
+        "chat_title": { "type": ["string", "null"], "description": "Display title of the chat, if the export has one." },
+        "parser_version": { "type": "string" },
+        "imported_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["participant_id", "display_alias", "is_self", "message_count"],
+        "properties": {
+          "participant_id": { "type": "string", "pattern": "^p[0-9]+$" },
+          "display_alias": { "type": "string", "description": "Name shown in the export, or an alias the user chose." },
+          "is_self": { "type": ["boolean", "null"], "description": "true if the user marked this participant as themselves; null = not stated." },
+          "message_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["message_id", "sender_id", "timestamp", "timestamp_confidence", "text", "language", "kind", "reply_to", "edited", "included"],
+        "properties": {
+          "message_id": { "type": "string", "pattern": "^m[0-9]{4,}$", "description": "Stable id used by findings to link evidence." },
+          "source_ref": { "type": ["string", "null"], "description": "Export-internal reference (e.g. Telegram message id or WhatsApp line number). Internal only." },
+          "sender_id": { "type": "string", "pattern": "^p[0-9]+$" },
+          "timestamp": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$", "description": "Local wall-clock time exactly as in the export, ISO-8601 WITHOUT offset. Exports do not reliably carry a timezone, so none is invented." },
+          "timestamp_confidence": { "enum": ["exact", "minute", "ambiguous_date_order", "unknown"] },
+          "text": { "type": "string" },
+          "language": { "enum": ["am", "en", "am-latn", "mixed", "unknown"], "description": "am = Ethiopic script, am-latn = romanized Amharic, mixed = code-switched." },
+          "kind": { "enum": ["text", "media_omitted", "service", "deleted"] },
+          "reply_to": { "type": ["string", "null"] },
+          "edited": { "type": "boolean" },
+          "included": { "type": "boolean", "description": "false if the user removed this message from analysis." }
+        }
+      }
+    },
+    "time_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": ["string", "null"] },
+        "end": { "type": ["string", "null"] }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" }, "description": "Parser notes, e.g. skipped lines, ambiguous date order." }
+  }
+}
