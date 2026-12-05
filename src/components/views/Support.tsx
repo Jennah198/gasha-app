@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { PLACES, type Place } from "@/data/places";
+import { mapsUrl, PLACES, type Place } from "@/data/places";
 import { useI18n, usePick, useTx } from "@/lib/i18n";
 import { Icon, PageHead } from "../ui";
+import { useNav } from "../nav";
 
 function distKm(a: [number, number], b: [number, number]) {
   const R = 6371, d2r = Math.PI / 180;
@@ -19,7 +20,10 @@ export default function Support() {
   const [cat, setCat] = useState<"all" | Place["category"]>("all");
   const [here, setHere] = useState<[number, number] | null>(null);
   const [locMsg, setLocMsg] = useState<string | null>(null);
-  const [mapOn, setMapOn] = useState(false);
+  const { intent } = useNav();
+  const focusId = intent?.startsWith("place:") ? intent.slice(6) : null;
+  const [mapOn, setMapOn] = useState(!!focusId);
+  const [mapErr, setMapErr] = useState(false);
 
   useEffect(() => {
     if (!mapOn || !mapEl.current) return;
@@ -27,17 +31,25 @@ export default function Support() {
     (async () => {
       const L = (await import("leaflet")).default;
       await import("leaflet/dist/leaflet.css");
-      map = L.map(mapEl.current!, { scrollWheelZoom: false }).setView([9.025, 38.78], 12);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap contributors" }).addTo(map);
+      if (!mapEl.current) return;
+      map = L.map(mapEl.current, { scrollWheelZoom: false }).setView([9.025, 38.78], 12);
+      // The page sends no referrer (privacy), but OpenStreetMap's tile servers refuse tile requests
+      // without one, which left the map blank. Tiles alone send just our origin as referrer.
+      const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors", referrerPolicy: "strict-origin-when-cross-origin" }).addTo(map);
+      let failed = 0;
+      tiles.on("tileerror", () => { if (++failed > 6) setMapErr(true); });
+      tiles.on("tileload", () => setMapErr(false));
       for (const p of PLACES) {
         if (p.lat == null || p.lon == null) continue;
-        L.circleMarker([p.lat, p.lon], { radius: 10, color: "#fff", weight: 3, fillColor: "#e8336d", fillOpacity: 1 })
-          .addTo(map).bindPopup(`<b>${pick(p, "name")}</b><br/>${pick(p, "services")}`);
+        const mk = L.circleMarker([p.lat, p.lon], { radius: 11, color: "#fff", weight: 3, fillColor: "#b8325e", fillOpacity: 1 })
+          .addTo(map).bindPopup(`<b>${pick(p, "name")}</b><br/>${pick(p, "services")}<br/><a href="${mapsUrl(p)}" target="_blank" rel="noreferrer noopener">${tx("Directions", "አቅጣጫ")} ↗</a>`);
+        if (p.id === focusId) { map.setView([p.lat, p.lon], 15); mk.openPopup(); }
       }
+      setTimeout(() => map?.invalidateSize(), 200);
       if (here) L.circleMarker(here, { radius: 8, color: "#fff", weight: 3, fillColor: "#16133a", fillOpacity: 1 }).addTo(map).bindPopup(tx("Your approximate search point (not saved)", "ግምታዊ የፍለጋ ነጥብዎ (አይቀመጥም)"));
     })();
     return () => { map?.remove(); };
-  }, [mapOn, here, lang, tx]);
+  }, [mapOn, here, lang, tx, focusId]);
 
   const locate = () => {
     setLocMsg(null);
@@ -57,7 +69,7 @@ export default function Support() {
 
   return (
     <>
-      <PageHead tag="prototype" title={tx("Find support", "ድጋፍ ያግኙ")} sub={tx("A directory, not a safety guarantee. Each listing shows where it came from and whether it has been verified locally.", "ማውጫ እንጂ የደህንነት ዋስትና አይደለም። እያንዳንዱ ዝርዝር ምንጩንና በአካባቢው መረጋገጡን ያሳያል።")} />
+      <PageHead tag="prototype" img="/img/support.webp" eyebrow={tx("One-stop centres · Legal aid · Emergency lines", "የአንድ ማዕከል አገልግሎት · የሕግ እርዳታ · የአደጋ ጊዜ")} title={tx("Find support", "ድጋፍ ያግኙ")} sub={tx("A directory, not a safety guarantee. Each listing shows where it came from and whether it has been verified locally.", "ማውጫ እንጂ የደህንነት ዋስትና አይደለም። እያንዳንዱ ዝርዝር ምንጩንና በአካባቢው መረጋገጡን ያሳያል።")} />
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-[1fr_1fr] gap-6 items-start">
         <div className="space-y-4">
           <div className="card p-5">
@@ -77,7 +89,7 @@ export default function Support() {
             </div>
           </div>
           {list.map(({ p, d }) => (
-            <article key={p.id} className="card p-5">
+            <article key={p.id} className={`card p-5 ${p.id === focusId ? "ring-4 ring-blush" : ""}`}>
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className="chip bg-lilac">{catLabel[p.category]}</span>
@@ -93,13 +105,15 @@ export default function Support() {
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 {p.phone && <a href={`tel:${p.phone}`} className="btn btn-primary min-h-10 text-sm"><Icon name="phone" className="size-4" />{p.phone}</a>}
-                {p.lat != null && <a href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=17/${p.lat}/${p.lon}`} target="_blank" rel="noreferrer noopener" className="btn btn-ghost min-h-10 text-sm"><Icon name="arrow" className="size-4" />{tx("Open in map", "በካርታ ክፈት")}</a>}
+                {p.category !== "emergency" && <a href={mapsUrl(p)} target="_blank" rel="noreferrer noopener" className="btn btn-ghost min-h-10 text-sm"><Icon name="map" className="size-4" />{p.lat != null ? tx("Directions", "አቅጣጫ") : tx("Search on map", "በካርታ ፈልግ")}</a>}
+                {p.lat != null && <a href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=17/${p.lat}/${p.lon}`} target="_blank" rel="noreferrer noopener" className="btn btn-ghost min-h-10 text-sm"><Icon name="pin" className="size-4" />OpenStreetMap</a>}
               </div>
             </article>
           ))}
         </div>
         <div className="lg:sticky lg:top-20">
-          {mapOn ? <div ref={mapEl} className="h-[520px] w-full card" role="application" aria-label={tx("Map of support locations", "የድጋፍ ቦታዎች ካርታ")} /> : (
+          {mapOn ? <div className="relative"><div ref={mapEl} className="h-[520px] w-full card" role="application" aria-label={tx("Map of support locations", "የድጋፍ ቦታዎች ካርታ")} />
+            {mapErr && <p className="absolute inset-x-3 bottom-3 rounded-xl bg-white/95 p-3 text-sm shadow" role="alert">{tx("Map images could not load (no internet or blocked). Use “Directions” on each place instead.", "የካርታ ምስሎች መጫን አልቻሉም (ኢንተርኔት የለም ወይም ታግዷል)። በምትኩ በእያንዳንዱ ቦታ “አቅጣጫ”ን ይጠቀሙ።")}</p>}</div> : (
             <div className="card h-[520px] grid place-items-center text-center p-8 bg-lilac">
               <div><Icon name="pin" className="size-10 mx-auto text-ink/40" /><p className="mt-3 text-ink/60 max-w-xs">{tx("The map loads only when you ask. Until then nothing is requested from map servers.", "ካርታው የሚጫነው ሲጠይቁ ብቻ ነው።")}</p></div>
             </div>

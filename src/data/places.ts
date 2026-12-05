@@ -35,3 +35,16 @@ export const PLACES: Place[] = [
   { id: "police-991", name_en: "Police emergency line", name_am: "የፖሊስ የአደጋ ጊዜ መስመር", category: "emergency", lat: null, lon: null, services_en: "991: press 1 for Federal Police (outside Addis), 2 for Addis Ababa Police.", services_am: "991፡ 1 ለፌዴራል ፖሊስ (ከአ.አ ውጭ)፣ 2 ለአዲስ አበባ ፖሊስ።", name_om: "Sarara balaa tasaa poolisii", services_om: "991: 1 Poolisii Federaalaa (Finfinneen ala), 2 Poolisii Finfinnee.", phone: "991", source: "UK Government, 16 Dec 2025", source_url: GOV, verification: "pending", coords_source: null },
   { id: "ambulance-907", name_en: "Ambulance (Addis Ababa)", name_am: "አምቡላንስ (አዲስ አበባ)", name_om: "Ambulaansii (Finfinnee)", category: "emergency", lat: null, lon: null, services_en: "907", services_am: "907", phone: "907", source: "UK Government travel advice, 30 Nov 2026", source_url: "https://www.gov.uk/foreign-travel-advice/ethiopia/getting-help", verification: "pending", coords_source: null },
 ];
+
+/** Directions link: exact pin when we have verified coordinates, otherwise a name search (never a guessed pin). */
+export function mapsUrl(p: Place) {
+  return p.lat != null && p.lon != null
+    ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name_en + ", Addis Ababa, Ethiopia")}`;
+}
+
+/** Which directory places belong to which knowledge-base service entry (Learn -> map). */
+export const PLACES_FOR_KB: Record<string, string[]> = {
+  "et-ocs": ["ocs-gandhi", "ocs-stpaul", "ocs-menelik", "ocs-abebech", "ocs-tirunesh"],
+  ewla: ["ewla"],
+};
