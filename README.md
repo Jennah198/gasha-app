@@ -13,15 +13,19 @@ npm run eval                 # score the pipeline on the labelled synthetic corp
 
 | Area | Status | Notes |
 |---|---|---|
-| Calculator disguise, quick exit (button / Esc×2), neutral title, URL never changes | **Working** | `NEXT_PUBLIC_UNLOCK_CODE` switches "any key" to a secret code |
+| Calculator disguise with a passcode created on the keypad (digits + a symbol, e.g. `25+19`), show/hide while typing; quick exit (button / Esc×2), neutral title, URL never changes | **Working** | Passcode stored only as a salted PBKDF2 hash in the browser; wrong codes just calculate. Change it under Privacy |
+| Screenshot analysis: on-device OCR (Tesseract, Amharic + English), bubble side → sender, times → timeline, editable before analysis | **Working** | Images never uploaded; OCR can misread, so text and senders are editable |
 | Telegram JSON + WhatsApp TXT (Android & iOS) parsers | **Working** | Run in the browser; the file is never uploaded |
 | Analysis: LLM structured output → deterministic temporal rules → evidence-linked findings | **Working** | Falls back to the on-device rules engine with no key / offline |
-| Vault: session memory, or AES-256-GCM in IndexedDB with a passphrase; timeline, SHA-256, export, delete | **Working** | Crypto not independently audited |
+| Vault: findings, notes, screenshots, photos, voice notes (record in-app), videos, documents; session memory or AES-256-GCM in IndexedDB; SHA-256 per item; export as PDF report, Word (.docx) or JSON | **Working** | Crypto not independently audited |
 | Referral with consent preview | **Prototype** | Records consent, sends nothing |
 | Safety companion (RAG over verified library, citations, urgent-help banner) | **Working** | Extractive mode without a key |
 | Link checker (client-side, never fetches the URL) | **Working** | Reputation feeds = future server integration |
-| Learn (verified legal/UN/service library, read-aloud) | **Working** | |
-| Find support (directory + OSM map) | **Prototype** | Real sourced listings, not locally verified |
+| Learn (verified legal/UN/service library). Criminal Code articles word-for-word in English **and Amharic** (official editions in `public/legal/`, linked to the page); services link to the map and directions; Ethiopia DHS 2016 attitudes chart from `data/sources/violence_data.csv` | **Working** | Amharic article text transcribed (OCR) from the official edition and proofread |
+| Find support (directory + OSM map + directions) | **Prototype** | Real sourced listings, not locally verified |
+| Read to me: reads each screen aloud piece by piece, tap to jump, speed control | **Working** | Device voice first; Amharic falls back to an online voice for public text only (never vault/chat content) |
+| Ethiopian calendar: dual E.C./G.C. dates, date pickers switch calendars | **Working** | `npx tsx scripts/ethdate-check.ts` |
+| Community posts auto-translated into the reader's language, original one tap away | **Working** | MyMemory (free) or Claude if configured; only public, PII-filtered posts |
 | Community: posts, threaded replies, "I hear you" support, reports, author delete | **Working** | Personal info blocked on client **and** server; threats/targeting/sexual/scam held for human review; 3 reports auto-hide; crisis language shows support; moderator queue (`MOD_KEY`); posts expire after 30 days; no IPs stored. Shared storage needs Upstash Redis (`KV_REST_API_URL`/`KV_REST_API_TOKEN`), otherwise in-memory |
 | Languages: አማርኛ / Afaan Oromoo / English | **Working** | Amharic and Oromo copy drafted for the prototype and pending native-speaker review. Check Oromo coverage: `npx tsx scripts/i18n-strings.ts --missing` |
 
@@ -53,3 +57,9 @@ Browser                                         Next.js API routes (stateless, l
 
 ## Production design: deferred
 Accounts, a server-side encrypted vault with key recovery, partner referral channels and moderation tooling are deferred until legal review (Proclamation 1321/2024), a privacy impact assessment and GBV-specialist review.
+
+## Credits
+
+Photos from [Unsplash](https://unsplash.com) under the Unsplash License (photographers listed in `public/img/CREDITS.json`).
+
+built by fameAura ❤️
