@@ -54,13 +54,13 @@ export default function Companion() {
 
   return (
     <>
-      <PageHead tag="working" title={tx("Safety companion", "የደህንነት አጋዥ")} sub={tx("Answers come only from verified sources and always show them. Not legal, medical or counselling advice.", "መልሶች ከተረጋገጡ ምንጮች ብቻ ይመጣሉ፣ ምንጮቹንም ያሳያሉ። የሕግ፣ የሕክምና ወይም የምክር አገልግሎት አይደለም።")} />
+      <PageHead tag="working" img="/img/companion.webp" title={tx("Safety companion", "የደህንነት አጋዥ")} sub={tx("Answers come only from verified sources and always show them. Not legal, medical or counselling advice.", "መልሶች ከተረጋገጡ ምንጮች ብቻ ይመጣሉ፣ ምንጮቹንም ያሳያሉ። የሕግ፣ የሕክምና ወይም የምክር አገልግሎት አይደለም።")} />
       <div className="mx-auto max-w-3xl px-4 py-8">
         <div className="card p-0 overflow-hidden">
           <div className="p-5 space-y-4 min-h-[340px] max-h-[60dvh] overflow-y-auto" aria-live="polite">
             {msgs.length === 0 && (
               <div className="text-center py-6">
-                <div className="mx-auto size-14 rounded-2xl bg-rose text-white grid place-items-center"><Icon name="chat" className="size-7" /></div>
+                <div className="mx-auto size-14 rounded-2xl bg-blush text-rose grid place-items-center"><Icon name="chat" className="size-7" /></div>
                 <p className="mt-3 text-ink/70">{tx("Ask anything about digital safety, keeping evidence, your rights, or where to find help.", "ስለ ዲጂታል ደህንነት፣ ማስረጃ ማስቀመጥ፣ መብቶችዎ ወይም እርዳታ የት እንደሚገኝ ይጠይቁ።")}</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">{suggestions.map((s) => <button key={s} onClick={() => ask(s)} className="rounded-full border border-line px-4 py-2 text-sm hover:border-rose hover:bg-rose/5">{s}</button>)}</div>
               </div>

@@ -20,46 +20,30 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="hero-bg text-white overflow-hidden">
-        <div className="mx-auto max-w-6xl px-4 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-[1.15fr_.85fr] gap-12 items-center">
+      <section className="hero-bg overflow-hidden">
+        <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 md:pt-16 md:pb-20 grid md:grid-cols-[1.05fr_.95fr] gap-10 items-center">
           <div>
-            <span className="chip bg-white/10 border border-white/20 text-white/90 mb-5"><Icon name="shield" className="size-3.5" /> {tx("Survivor-centred · Privacy-first · Amharic-first", "ተጎጂን ማዕከል ያደረገ · ግላዊነት ቅድሚያ · አማርኛ ቅድሚያ")}</span>
-            <h1 className="text-[2.1rem] leading-tight md:text-5xl md:leading-[1.1] font-extrabold tracking-tight">{t("hero_title")}</h1>
-            <p className="mt-5 text-white/75 text-lg max-w-xl">{t("hero_sub")}</p>
+            <div className="eyebrow">{tx("Survivor-centred · Privacy-first · Amharic-first", "ተጎጂን ማዕከል ያደረገ · ግላዊነት ቅድሚያ · አማርኛ ቅድሚያ")}</div>
+            <h1 className="mt-4 text-[2.2rem] leading-[1.12] md:text-[3.3rem] md:leading-[1.05] font-extrabold tracking-tight">{t("hero_title")}</h1>
+            <p className="mt-5 text-ink/70 text-lg max-w-xl">{t("hero_sub")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <button className="btn btn-primary text-base" onClick={() => go("analyze")}>{t("cta_analyze")} <Icon name="arrow" /></button>
-              <button className="btn bg-white/10 text-white border border-white/25 hover:bg-white/20" onClick={() => go("support")}><Icon name="phone" /> {t("cta_help")}</button>
+              <button className="btn btn-ghost text-base" onClick={() => go("support")}><Icon name="phone" /> {t("cta_help")}</button>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
-              <span className="flex items-center gap-1.5"><Icon name="check" className="size-4 text-mint" />{tx("No sign-up", "ምዝገባ የለም")}</span>
-              <span className="flex items-center gap-1.5"><Icon name="check" className="size-4 text-mint" />{tx("Opens as a calculator", "እንደ ካልኩሌተር ይከፈታል")}</span>
-              <span className="flex items-center gap-1.5"><Icon name="check" className="size-4 text-mint" />{tx("Nothing saved on servers", "በሰርቨር ምንም አይቀመጥም")}</span>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/60">
+              <span className="flex items-center gap-1.5"><Icon name="check" className="size-4 text-rose" />{tx("No sign-up", "ምዝገባ የለም")}</span>
+              <span className="flex items-center gap-1.5"><Icon name="check" className="size-4 text-rose" />{tx("Opens as a calculator", "እንደ ካልኩሌተር ይከፈታል")}</span>
+              <span className="flex items-center gap-1.5"><Icon name="check" className="size-4 text-rose" />{tx("Nothing saved on servers", "በሰርቨር ምንም አይቀመጥም")}</span>
             </div>
           </div>
-
-          {/* Phone mockup showing a finding card */}
-          <div className="relative mx-auto w-[280px] md:w-[300px]" aria-hidden="true">
-            <div className="absolute -inset-10 bg-rose/30 blur-3xl rounded-full" />
-            <div className="relative rounded-[42px] bg-[#0c0a24] p-3 shadow-2xl ring-1 ring-white/10">
-              <div className="rounded-[32px] bg-[#fbfaff] text-ink overflow-hidden">
-                <div className="bg-ink text-white px-4 pt-6 pb-4">
-                  <div className="text-[11px] text-white/60">{tx("Analysis · synthetic demo", "ትንተና · የማሳያ")}</div>
-                  <div className="font-bold">{tx("4 patterns found", "4 ስርዓተ-ጥለቶች ተገኝተዋል")}</div>
-                </div>
-                <div className="p-3 space-y-2.5">
-                  {[
-                    { c: "bg-rose", t: tx("Boundary ignored", "ገደብ ተጥሷል"), s: tx("3 messages after “please stop”", "“እባክህ አቁም” ከተባለ በኋላ 3 መልዕክቶች") },
-                    { c: "bg-amber", t: tx("Unanswered night messages", "ያልተመለሱ የሌሊት መልዕክቶች"), s: tx("7 messages in 30 min at 2am", "ከሌሊቱ 8 ሰዓት በ30 ደቂቃ 7 መልዕክቶች") },
-                    { c: "bg-[#7c6cff]", t: tx("Escalation over 24 days", "በ24 ቀናት መባባስ"), s: tx("Severity 2.0 → 3.5", "ክብደት 2.0 → 3.5") },
-                  ].map((x) => (
-                    <div key={x.t} className="rounded-2xl bg-white border border-line p-3 flex gap-3">
-                      <span className={`mt-1 size-2.5 rounded-full ${x.c} shrink-0`} />
-                      <div><div className="text-[13px] font-bold">{x.t}</div><div className="text-[11px] text-ink/60">{x.s}</div></div>
-                    </div>
-                  ))}
-                  <div className="rounded-2xl bg-ink text-white text-[12px] font-bold py-2.5 text-center">{t("save_vault")}</div>
-                </div>
-              </div>
+          <div className="relative">
+            <div className="photo aspect-[4/3.4] md:rotate-[1.5deg]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/hero.webp" alt={tx("A smiling woman holding her phone", "ስልኳን የያዘች ፈገግ ያለች ሴት")} className="size-full object-cover object-[50%_30%]" />
+            </div>
+            <div className="absolute -bottom-6 left-4 md:-left-8 card px-5 py-4 max-w-[260px]">
+              <div className="flex items-center gap-2 font-display font-bold text-lg"><span className="size-8 rounded-xl bg-blush text-rose grid place-items-center"><Icon name="shield" className="size-4" /></span>{tx("Stay safe. Stay private.", "ደህና ይሁኑ። ግላዊነትዎ ይጠበቅ።")}</div>
+              <p className="mt-1 text-sm text-ink/60">{tx("Your evidence stays on your phone, under your control.", "ማስረጃዎ በስልክዎ፣ በእርስዎ ቁጥጥር ስር ይቆያል።")}</p>
             </div>
           </div>
         </div>
@@ -67,7 +51,8 @@ export default function Home() {
 
       {/* HOW IT WORKS */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-center">{tx("How it works", "እንዴት ይሠራል")}</h2>
+        <div className="eyebrow text-center">{tx("Four steps", "አራት ደረጃዎች")}</div>
+        <h2 className="mt-2 text-2xl md:text-4xl font-extrabold tracking-tight text-center">{tx("How it works", "እንዴት ይሠራል")}</h2>
         <div className="mt-10 grid md:grid-cols-4 gap-4">
           {[
             ["1", tx("Export your chat", "ቻትዎን ኤክስፖርት ያድርጉ"), tx("Telegram Desktop → Export chat (JSON). WhatsApp → Export chat (without media).", "ቴሌግራም ዴስክቶፕ → Export chat (JSON)። ዋትስአፕ → Export chat (ያለ ሚዲያ)።")],
@@ -76,7 +61,7 @@ export default function Home() {
             ["4", tx("Keep what you choose", "የመረጡትን ያስቀምጡ"), tx("Save findings to your private vault, build a timeline, and decide if and when to share.", "ግኝቶችን በግል ማስቀመጫዎ ያስቀምጡ፣ የጊዜ መስመር ይገንቡ፣ መቼና ለማን እንደሚያጋሩ ይወስኑ።")],
           ].map(([n, h, b]) => (
             <div key={n} className="card p-6">
-              <div className="size-10 rounded-2xl bg-rose text-white grid place-items-center font-extrabold">{n}</div>
+              <div className="size-10 rounded-2xl bg-blush text-rose grid place-items-center font-extrabold font-display text-lg">{n}</div>
               <h3 className="mt-4 font-bold text-lg">{h}</h3>
               <p className="mt-2 text-ink/70 text-[15px]">{b}</p>
             </div>
@@ -93,7 +78,7 @@ export default function Home() {
             {features.map((f) => (
               <button key={f.v} onClick={() => go(f.v)} className="card p-6 text-left hover:-translate-y-0.5 hover:shadow-xl transition group">
                 <div className="flex items-start justify-between">
-                  <span className="size-12 rounded-2xl bg-ink text-white grid place-items-center group-hover:bg-rose transition"><Icon name={f.icon} className="size-6" /></span>
+                  <span className="size-12 rounded-2xl bg-blush text-rose grid place-items-center group-hover:bg-rose group-hover:text-white transition"><Icon name={f.icon} className="size-6" /></span>
                   <StatusTag kind={f.tag} />
                 </div>
                 <h3 className="mt-5 font-bold text-lg">{f.title}</h3>
@@ -101,6 +86,23 @@ export default function Home() {
               </button>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* PHOTO BAND */}
+      <section className="mx-auto max-w-6xl px-4 pt-16">
+        <div className="grid md:grid-cols-3 gap-4">
+          {[
+            { src: "/img/culture.webp", alt: tx("People in traditional white clothing celebrating", "ባህላዊ ነጭ ልብስ የለበሱ ሰዎች ሲያከብሩ"), cap: tx("Made with Ethiopian women in mind", "ኢትዮጵያውያን ሴቶችን ታሳቢ አድርጎ የተሰራ") },
+            { src: "/img/addis.webp", alt: tx("Addis Ababa skyline", "የአዲስ አበባ ገጽታ"), cap: tx("Starting in Addis Ababa", "ከአዲስ አበባ ጀምሮ") },
+            { src: "/img/window.webp", alt: tx("Two smiling women at a window", "በመስኮት ፈገግ ያሉ ሁለት ሴቶች"), cap: tx("Your pace, your choices", "በእርስዎ ፍጥነት፣ በእርስዎ ምርጫ") },
+          ].map((x) => (
+            <figure key={x.src} className="photo relative aspect-[4/3]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={x.src} alt={x.alt} className="size-full object-cover" loading="lazy" />
+              <figcaption className="absolute left-3 bottom-3 right-3 rounded-2xl bg-white/90 backdrop-blur px-4 py-2.5 text-sm font-semibold">{x.cap}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -115,7 +117,7 @@ export default function Home() {
               tx("No accounts. The address bar never changes, so history shows only the calculator.", "አካውንት የለም። የአድራሻ መስመሩ አይቀየርም፤ ታሪክ ካልኩሌተሩን ብቻ ያሳያል።"),
               tx("If AI is used, names, phone numbers and emails are removed first, and nothing is stored.", "AI ጥቅም ላይ ከዋለ ስሞች፣ ስልኮችና ኢሜይሎች አስቀድመው ይወገዳሉ፤ ምንም አይቀመጥም።"),
             ].map((s) => (
-              <li key={s} className="flex gap-3"><span className="mt-0.5 size-6 shrink-0 rounded-full bg-mint/15 text-mint grid place-items-center"><Icon name="check" className="size-4" /></span>{s}</li>
+              <li key={s} className="flex gap-3"><span className="mt-0.5 size-6 shrink-0 rounded-full bg-blush text-rose grid place-items-center"><Icon name="check" className="size-4" /></span>{s}</li>
             ))}
           </ul>
           <button className="btn btn-ghost mt-6" onClick={() => go("privacy")}>{tx("Read exactly what happens to your data", "በመረጃዎ ላይ በትክክል ምን እንደሚሆን ያንብቡ")}</button>
@@ -125,7 +127,7 @@ export default function Home() {
           <div className="mt-3 grid grid-cols-2 gap-3">
             <a href="tel:991" className="rounded-2xl bg-white/10 p-4 hover:bg-white/15"><div className="text-3xl font-extrabold">991</div><div className="text-sm text-white/70">{tx("Police", "ፖሊስ")}</div></a>
             <a href="tel:907" className="rounded-2xl bg-white/10 p-4 hover:bg-white/15"><div className="text-3xl font-extrabold">907</div><div className="text-sm text-white/70">{tx("Ambulance (Addis)", "አምቡላንስ (አ.አ)")}</div></a>
-            <a href="tel:7711" className="col-span-2 rounded-2xl bg-rose p-4 hover:brightness-110"><div className="text-2xl font-extrabold">7711</div><div className="text-sm text-white/85">{tx("EWLA: free legal support for women", "ኢሴሕባማ፡ ለሴቶች ነጻ የሕግ ድጋፍ")}</div></a>
+            <a href="tel:7711" className="col-span-2 rounded-2xl bg-blush text-ink p-4 hover:brightness-105"><div className="text-2xl font-extrabold">7711</div><div className="text-sm text-ink/75">{tx("EWLA: free legal support for women", "ኢሴሕባማ፡ ለሴቶች ነጻ የሕግ ድጋፍ")}</div></a>
           </div>
           <p className="mt-4 text-xs text-white/55">{tx("Sources: UK Government survivor guidance (16 Dec 2025) & travel advice; ewla-et.org. Numbers pending local re-verification. Call only if it is safe for you.", "ምንጮች፡ የእንግሊዝ መንግሥት መመሪያ (ታኅሣሥ 2025) እና ewla-et.org። ቁጥሮቹ በአካባቢው እንደገና እየተረጋገጡ ነው።")}</p>
         </div>

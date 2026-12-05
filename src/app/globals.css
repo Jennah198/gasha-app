@@ -1,23 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #16133a;        /* deep night navy */
-  --color-ink-2: #2a2560;
-  --color-rose: #e8336d;       /* primary action */
-  --color-rose-2: #ff6b93;
-  --color-lilac: #f3effe;      /* soft section background */
-  --color-lilac-2: #e6defd;
+  --color-ink: #1f1a2e;        /* deep plum ink (text, dark surfaces) */
+  --color-ink-2: #3a3150;
+  /* Brand: #FFC5D3 and its shades (replaces the reference site's maroon) */
+  --color-blush: #ffc5d3;      /* primary surface / buttons */
+  --color-blush-2: #ffb1c4;    /* hover */
+  --color-blush-3: #ffe3ea;    /* tints */
+  --color-rose: #b8325e;       /* deep shade of #FFC5D3: text, icons, accents (AA on white) */
+  --color-rose-2: #e0688d;
+  --color-lilac: #fff3f6;      /* soft section background (pink tint) */
+  --color-lilac-2: #ffd9e2;
   --color-mint: #19b38a;       /* "working" / safe states */
   --color-amber: #f5a524;
-  --color-line: #e7e4f2;
-  --font-sans: var(--font-jakarta), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
+  --color-line: #f0e3e8;
+  --font-sans: var(--font-inter), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-baloo), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
   --font-ethiopic: var(--font-noto-ethiopic);
 }
 
 html { -webkit-text-size-adjust: 100%; }
-body { background: #fbfaff; color: var(--color-ink); font-family: var(--font-sans); }
+body { background: #ffffff; color: var(--color-ink); font-family: var(--font-sans); }
 :lang(am), .am { line-height: 1.75; letter-spacing: 0.005em; }
 .am h1, .am h2, .am h3 { line-height: 1.35; }
+h1, h2, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+.am h1, .am h2 { font-family: var(--font-ethiopic), var(--font-display); }
 
 :focus-visible { outline: 3px solid var(--color-rose); outline-offset: 2px; border-radius: 8px; }
 
@@ -26,17 +33,21 @@ body { background: #fbfaff; color: var(--color-ink); font-family: var(--font-san
 }
 
 @layer components {
-.card { background: white; border: 1px solid var(--color-line); border-radius: 22px; box-shadow: 0 1px 0 rgba(22,19,58,.03), 0 12px 32px -18px rgba(22,19,58,.25); }
+.card { background: white; border: 1px solid var(--color-line); border-radius: 22px; box-shadow: 0 1px 0 rgba(31,26,46,.03), 0 14px 34px -22px rgba(184,50,94,.28); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.25rem; border-radius: 999px; font-weight: 700; transition: transform .12s, background .2s, box-shadow .2s; }
 .btn:active { transform: scale(.98); }
-.btn-primary { background: var(--color-rose); color: white; box-shadow: 0 10px 24px -10px rgba(232,51,109,.7); }
-.btn-primary:hover { background: #d42660; }
-.btn-ghost { background: white; color: var(--color-ink); border: 1.5px solid var(--color-line); }
-.btn-ghost:hover { border-color: var(--color-ink); }
+.btn-primary { background: var(--color-blush); color: var(--color-ink); box-shadow: 0 10px 24px -12px rgba(184,50,94,.55); }
+.btn-primary:hover { background: var(--color-blush-2); }
+.btn-primary:disabled, .btn-dark:disabled, .btn-ghost:disabled { opacity: .5; cursor: not-allowed; }
+.btn-ghost { background: white; color: var(--color-rose); border: 1.5px solid var(--color-blush-2); }
+.btn-ghost:hover { border-color: var(--color-rose); }
 .btn-dark { background: var(--color-ink); color: white; }
+.eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-rose); }
+.photo { border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(184,50,94,.45); }
 .chip { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .2rem .65rem; font-size: .75rem; font-weight: 700; }
 }
-.hero-bg { background: radial-gradient(1200px 500px at 85% -10%, #ff6b9340, transparent 60%), radial-gradient(900px 500px at -10% 10%, #7c6cff40, transparent 60%), linear-gradient(180deg, #16133a 0%, #221d58 100%); }
+.hero-bg { background: radial-gradient(900px 420px at 90% 0%, #ffc5d366, transparent 60%), linear-gradient(180deg, #ffffff 0%, #fff6f8 100%); }
+.reading { outline: 3px solid var(--color-blush-2) !important; outline-offset: 4px; border-radius: 10px; background: #fff3f6; }
 .fade-in { animation: fade .35s ease both; }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .leaflet-container { font-family: inherit; border-radius: 18px; }

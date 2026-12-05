@@ -1,5 +1,5 @@
 "use client";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
 
 const PATHS: Record<string, string> = {
@@ -23,6 +23,15 @@ const PATHS: Record<string, string> = {
   sparkle: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z",
   phone: "M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z",
   info: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v6M12 7.5v.5",
+  eyeOff: "M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A10 10 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6A17 17 0 002 12s3.5 7 10 7a9.7 9.7 0 005.4-1.6",
+  image: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z",
+  mic: "M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3",
+  video: "M3 6h12v12H3zM15 10l6-3v10l-6-3",
+  upload: "M12 20V9M7 14l5-5 5 5M5 4h14",
+  translate: "M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.8 3.5-3.2 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5",
+  calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  map: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
+  volume: "M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7",
 };
 
 export function Icon({ name, className = "size-5" }: { name: string; className?: string }) {
@@ -36,21 +45,65 @@ export function Icon({ name, className = "size-5" }: { name: string; className?:
 export function StatusTag({ kind }: { kind: "working" | "prototype" }) {
   const { t } = useI18n();
   return kind === "working" ? (
-    <span className="chip bg-mint/12 text-mint border border-mint/30"><span className="size-1.5 rounded-full bg-mint" />{t("working")}</span>
+    <span className="chip bg-white text-[#11785d] border border-mint/40"><span className="size-1.5 rounded-full bg-mint" />{t("working")}</span>
   ) : (
-    <span className="chip bg-amber/15 text-[#9a6200] border border-amber/40"><span className="size-1.5 rounded-full bg-amber" />{t("prototype")}</span>
+    <span className="chip bg-white text-[#8a5800] border border-amber/50"><span className="size-1.5 rounded-full bg-amber" />{t("prototype")}</span>
   );
 }
 
-export function PageHead({ title, sub, tag, children }: { title: string; sub?: string; tag?: "working" | "prototype"; children?: ReactNode }) {
+export function PageHead({ title, sub, tag, children, img, imgAlt = "", bg = false, eyebrow }: { title: string; sub?: string; tag?: "working" | "prototype"; children?: ReactNode; img?: string; imgAlt?: string; bg?: boolean; eyebrow?: string }) {
+  if (img && bg) {
+    // Full-bleed photo background with a soft pink veil so text stays readable.
+    return (
+      <section className="relative overflow-hidden border-b border-line">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={img} alt={imgAlt} className="absolute inset-0 size-full object-cover object-[50%_35%]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/40 md:to-transparent" />
+        <div className="relative mx-auto max-w-6xl px-4 py-12 md:py-20">
+          <div className="max-w-xl">
+            {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
+            {tag && <div className="mb-3"><StatusTag kind={tag} /></div>}
+            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">{title}</h1>
+            {sub && <p className="mt-3 text-ink/75 text-lg">{sub}</p>}
+            {children}
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
-    <section className="bg-lilac border-b border-line">
-      <div className="mx-auto max-w-6xl px-4 py-10 md:py-14">
-        {tag && <div className="mb-3"><StatusTag kind={tag} /></div>}
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">{title}</h1>
-        {sub && <p className="mt-3 max-w-2xl text-ink/70 text-lg">{sub}</p>}
-        {children}
+    <section className="hero-bg border-b border-line">
+      <div className={`mx-auto max-w-6xl px-4 py-10 md:py-14 ${img ? "grid md:grid-cols-[1.25fr_.75fr] gap-8 items-center" : ""}`}>
+        <div>
+          {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
+          {tag && <div className="mb-3"><StatusTag kind={tag} /></div>}
+          <h1 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-extrabold tracking-tight">{title}</h1>
+          {sub && <p className="mt-3 max-w-2xl text-ink/70 text-lg">{sub}</p>}
+          {children}
+        </div>
+        {img && (
+          <div className="photo hidden md:block aspect-[4/3]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={img} alt={imgAlt} className="size-full object-cover" />
+          </div>
+        )}
       </div>
     </section>
+  );
+}
+
+/** Password input with a show/hide toggle, so people can check what they typed. */
+export function SecretInput({ value, onChange, placeholder, autoComplete = "off", className = "" }: { value: string; onChange: (v: string) => void; placeholder?: string; autoComplete?: string; className?: string }) {
+  const [show, setShow] = useState(false);
+  const { lang } = useI18n();
+  const label = show ? (lang === "am" ? "ደብቅ" : lang === "om" ? "Dhoksi" : "Hide") : lang === "am" ? "አሳይ" : lang === "om" ? "Agarsiisi" : "Show";
+  return (
+    <div className={`relative ${className}`}>
+      <input type={show ? "text" : "password"} autoComplete={autoComplete} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
+        className="w-full rounded-xl border border-line px-3 pr-24 h-12 bg-white" spellCheck={false} autoCapitalize="off" />
+      <button type="button" onClick={() => setShow(!show)} aria-pressed={show} className="absolute right-1.5 top-1.5 h-9 px-3 rounded-lg text-sm font-semibold text-rose hover:bg-lilac flex items-center gap-1.5">
+        <Icon name={show ? "eyeOff" : "eye"} className="size-4" />{label}
+      </button>
+    </div>
   );
 }
