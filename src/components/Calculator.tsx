@@ -20,17 +20,25 @@ const KEYS: { k: string; kind: "fn" | "op" | "num"; wide?: boolean }[] = [
 // Setup copy is shown before the person has picked a language, in all three.
 const COPY = {
   create: { am: "የይለፍ ኮድ ይፍጠሩ", om: "Koodii iccitii uumi", en: "Create your passcode" },
-  rule: { am: "ቁጥሮች + ቢያንስ አንድ ምልክት (+ − × ÷ . %)፣ 4–12። ሲጨርሱ = ይጫኑ።", om: "Lakkoofsota + yoo xiqqaate mallattoo tokko (+ − × ÷ . %), 4–12. Xumuraaf = tuqi.", en: "Numbers + at least one symbol (+ − × ÷ . %), 4–12 keys. Press = when done." },
   confirm: { am: "ለማረጋገጥ ኮዱን እንደገና ይጻፉ፣ ከዚያ =", om: "Mirkaneessuuf koodii irra deebi'ii barreessi, achi =", en: "Type it again to confirm, then =" },
   mismatch: { am: "አልተመሳሰሉም። እንደገና ይጀምሩ።", om: "Wal hin simne. Irra deebi'ii jalqabi.", en: "They didn't match. Start again." },
   short: { am: "ቢያንስ 4 ቁልፎች ያስፈልጋሉ።", om: "Yoo xiqqaate furtuu 4 barbaachisa.", en: "Use at least 4 keys." },
   long: { am: "ከ12 ቁልፎች አይበልጥ።", om: "Furtuu 12 hin caalin.", en: "Use at most 12 keys." },
   digit: { am: "ቢያንስ አንድ ቁጥር ይጨምሩ።", om: "Yoo xiqqaate lakkoofsa tokko dabali.", en: "Add at least one number." },
   symbol: { am: "ቢያንስ አንድ ምልክት ይጨምሩ (+ − × ÷ . %)።", om: "Yoo xiqqaate mallattoo tokko dabali (+ − × ÷ . %).", en: "Add at least one symbol (+ − × ÷ . %)." },
-  remember: { am: "ይህን ኮድ ያስታውሱ። ካልኩሌተሩን ለማለፍ ኮዱን ጽፈው = ይጫኑ። ልንመልሰው አንችልም።", om: "Koodii kana yaadadhu. Kaalkuleetara darbuuf koodii barreessii = tuqi. Deebisuu hin dandeenyu.", en: "Remember it. To get past the calculator, type the code and press =. We can't recover it." },
+  recover: { am: "ኮዱን ከረሱ ልንመልሰው አንችልም። የተሳሳተ ኮድ ዝም ብሎ ያሰላል።", om: "Koodii yoo irraanfatte deebisuu hin dandeenyu. Koodiin dogoggoraa herrega qofa hojjeta.", en: "We can't recover a forgotten code. A wrong code just calculates." },
   show: { am: "አሳይ", om: "Agarsiisi", en: "Show" },
   hide: { am: "ደብቅ", om: "Dhoksi", en: "Hide" },
 };
+
+// How to get in, shown on first load in the language currently picked on the switch.
+const HOW: Record<Lang, string> = {
+  am: "ቁጥሮችና አንድ ምልክት ያለው ኮድ ፈጥረው = ይጫኑ። ከዚያ በኋላ ሁልጊዜ ኮድዎን ጽፈው = ሲጫኑ ጋሻ ይከፈታል።",
+  om: "Koodii lakkoofsaa fi mallattoo tokko qabu uumiitii = tuqi. Booda yeroo hunda koodii kee barreessiitii yommuu = tuqxu Gaashaan ni banama.",
+  en: "Create a code with numbers and a symbol, then press =. After that, type your code and press = to open Gasha.",
+};
+const BRAND: Record<Lang, string> = { am: "ጋሻ", om: "Gaashaa", en: "Gasha" };
+const EXAMPLE = ["1", "2", "+", "3", "4", "="];
 
 function fmt(n: number) {
   if (!isFinite(n)) return "Error";
@@ -136,9 +144,15 @@ export default function Calculator({ onUnlock }: { onUnlock: (lang: Lang) => voi
                 ))}
               </div>
             </div>
-            {mode === "setup" && <p className="mt-1.5 text-white/65">{COPY.rule[lang]}</p>}
-            <p className="mt-1.5 text-white/45 text-[12px]">{COPY.remember[lang]}</p>
-            {note && <p role="alert" className="mt-2 font-semibold text-[#FFC5D3]">{COPY[note][lang]}</p>}
+            <div className="mt-2 flex items-center gap-1" aria-label="Example: 1 2 + 3 4 =">
+              {EXAMPLE.map((k, i) => (
+                <span key={i} aria-hidden="true" className={`grid place-items-center size-7 rounded-full text-[14px] ${k === "=" || k === "+" ? "bg-[#ff9f0a] text-white" : "bg-[#333333] text-white"}`}>{k}</span>
+              ))}
+              <span aria-hidden="true" className="ml-1 whitespace-nowrap text-white/70 text-[12px]">→ {BRAND[lang]}</span>
+            </div>
+            <p lang={lang} className="mt-2 text-[13px] text-white/85">{HOW[lang]}</p>
+            <p className="mt-2 text-white/45 text-[12px]">{COPY.recover[lang]}</p>
+            {note &&<p role="alert" className="mt-2 font-semibold text-[#FFC5D3]">{COPY[note][lang]}</p>}
           </div>
         )}
         <div className="flex items-center justify-end gap-2 px-3 min-h-6 text-white/45 text-xl tabular-nums truncate">

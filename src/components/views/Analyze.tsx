@@ -108,7 +108,7 @@ export default function Analyze() {
 
   return (
     <>
-      <PageHead tag="working" img="/img/analyze.webp" eyebrow={tx("Telegram · WhatsApp · Screenshots", "ቴሌግራም · ዋትስአፕ · ስክሪንሾት")} title={tx("Analyse a conversation", "ውይይት ይተንትኑ")} sub={tx("Signals, not verdicts. You decide what matters and what to keep.", "ምልክቶች እንጂ ፍርድ አይደሉም። ምን አስፈላጊ እንደሆነና ምን እንደሚያስቀምጡ እርስዎ ይወስናሉ።")}>
+      <PageHead guide="analyze" tag="working" img="/img/analyze.webp" eyebrow={tx("Telegram · WhatsApp · Screenshots", "ቴሌግራም · ዋትስአፕ · ስክሪንሾት")} title={tx("Analyse a conversation", "ውይይት ይተንትኑ")} sub={tx("Signals, not verdicts. You decide what matters and what to keep.", "ምልክቶች እንጂ ፍርድ አይደሉም። ምን አስፈላጊ እንደሆነና ምን እንደሚያስቀምጡ እርስዎ ይወስናሉ።")}>
         <ol className="mt-6 flex items-center gap-2 text-sm font-semibold" aria-label="Progress">
           {(["import", "review", "findings"] as Step[]).map((s, i) => (
             <li key={s} className="flex items-center gap-2">
@@ -157,7 +157,7 @@ export default function Analyze() {
               <ol className="mt-3 space-y-2 text-[15px] text-ink/80 list-decimal pl-5">
                 {platform === "telegram" ? (
                   <>
-                    <li>{tx("Open Telegram Desktop (computer app) and the chat.", "ቴሌግራም ዴስክቶፕን (የኮምፒውተር መተግበሪያ) እና ቻቱን ይክፈቱ።")}</li>
+                    <li>{tx("Open the chat in Telegram.", "ቻቱን በቴሌግራም ይክፈቱ።")}</li>
                     <li>{tx("⋮ menu → Export chat history.", "⋮ ሜኑ → Export chat history።")}</li>
                     <li>{tx("Untick photos/videos. Format: Machine-readable JSON.", "ፎቶ/ቪዲዮን ያንሱ። Format: Machine-readable JSON።")}</li>
                     <li>{tx("Choose the result.json file below.", "result.json ፋይሉን ከታች ይምረጡ።")}</li>
@@ -171,6 +171,12 @@ export default function Analyze() {
                   </>
                 )}
               </ol>
+              {platform === "telegram" && (
+                <p className="mt-3 rounded-xl bg-lilac p-3 text-sm text-ink/80">
+                  {tx("Export works from Telegram on a computer; on a phone, use screenshots.", "ኤክስፖርት የሚሠራው በኮምፒውተር ላይ ካለው ቴሌግራም ነው፤ በስልክ ላይ ስክሪንሾት ይጠቀሙ።")}{" "}
+                  <button className="font-semibold text-rose underline" onClick={() => setPlatform("screenshot")}>{tx("Use screenshots", "ስክሪንሾት ተጠቀም")}</button>
+                </p>
+              )}
               <input ref={fileRef} type="file" accept=".json,.txt,application/json,text/plain" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) void load(() => readExportFile(f)); e.target.value = ""; }} />
               <button className="btn btn-primary mt-6 w-full sm:w-auto" onClick={() => fileRef.current?.click()}><Icon name="file" /> {t("choose_file")}</button>
               </>)}

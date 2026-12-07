@@ -19,7 +19,7 @@ export default function LinkCheck() {
 
   return (
     <>
-      <PageHead tag="working" title={tx("Check a link before you tap it", "ከመንካትዎ በፊት ሊንኩን ይፈትሹ")} sub={tx("Checked on your device. We never open the link or send it anywhere.", "በመሣሪያዎ ላይ ይፈተሻል። ሊንኩን አንከፍተውም፣ ወደ የትም አንልከውም።")} />
+      <PageHead guide="link" tag="working" title={tx("Check a link before you tap it", "ከመንካትዎ በፊት ሊንኩን ይፈትሹ")} sub={tx("Checked on your device. We never open the link or send it anywhere.", "በመሣሪያዎ ላይ ይፈተሻል። ሊንኩን አንከፍተውም፣ ወደ የትም አንልከውም።")} />
       <div className="mx-auto max-w-3xl px-4 py-8">
         <form className="card p-5 flex flex-col sm:flex-row gap-2" onSubmit={(e) => { e.preventDefault(); setRes(checkLink(url)); }}>
           <input value={url} onChange={(e) => setUrl(e.target.value)} className="flex-1 rounded-full border border-line px-4 h-12 font-mono text-sm" placeholder="https://…" aria-label={tx("Link to check", "የሚፈተሸው ሊንክ")} inputMode="url" autoCapitalize="off" spellCheck={false} />

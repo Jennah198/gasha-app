@@ -4,7 +4,7 @@ import { PLACES } from "@/data/places";
 import { useI18n, usePick, useTx } from "@/lib/i18n";
 import { addItem, addMedia, clearAll, destroyDeviceVault, enableDeviceVault, exportItems, hasDeviceVault, MAX_MEDIA_BYTES, mediaBlob, recordReferral, removeItem, unlockDeviceVault, updateItem, useVault, type VaultItem } from "@/lib/vault";
 import { exportDocx, exportPdf } from "@/lib/report";
-import { Icon, PageHead, SecretInput } from "../ui";
+import { Icon, PageGuide, PageHead, SecretInput } from "../ui";
 import { DateInput, DualDate } from "../DateBits";
 import { useNav } from "../nav";
 
@@ -46,7 +46,51 @@ export default function VaultView() {
 
   return (
     <>
-      <PageHead tag="working" eyebrow={tx("Private · encrypted · yours", "የግል · የተመሰጠረ · የእርስዎ")} title={tx("My private vault", "የግል ማስቀመጫዬ")} sub={tx("Keep screenshots, voice messages, videos, documents, notes and findings. Only what you choose to save. Nobody else, including us, can see it.", "ስክሪንሾቶችን፣ የድምፅ መልዕክቶችን፣ ቪዲዮዎችን፣ ሰነዶችን፣ ማስታወሻዎችንና ግኝቶችን ያስቀምጡ። እርስዎ የመረጡት ብቻ። እኛን ጨምሮ ማንም ሊያየው አይችልም።")} />
+      <PageHead tag="working" eyebrow={tx("Private · encrypted · yours", "የግል · የተመሰጠረ · የእርስዎ")} title={tx("My private vault", "የግል ማስቀመጫዬ")} sub={tx("Keep screenshots, voice messages, videos, documents, notes and findings. Only what you choose to save. Nobody else, including us, can see it.", "ስክሪንሾቶችን፣ የድምፅ መልዕክቶችን፣ ቪዲዮዎችን፣ ሰነዶችን፣ ማስታወሻዎችንና ግኝቶችን ያስቀምጡ። እርስዎ የመረጡት ብቻ። እኛን ጨምሮ ማንም ሊያየው አይችልም።")}>
+        <div className="mt-6 grid lg:grid-cols-[1fr_360px] gap-6 items-start">
+          <div>
+            <div className="rounded-2xl border-2 border-rose bg-rose/10 p-4 md:p-5 flex items-start gap-3" role="note">
+              <span className="size-10 shrink-0 rounded-xl bg-rose text-white grid place-items-center"><Icon name="lock" className="size-5" /></span>
+              <div>
+                <p className="font-extrabold text-lg">{tx("Your vault has its own second lock.", "ማስቀመጫዎ የራሱ ሁለተኛ መቆለፊያ አለው።")}</p>
+                <p className="mt-1 font-semibold text-ink/80">{tx("Set a separate passphrase for this part only. Even if someone gets past the calculator, they can't open the evidence you saved on this device without it.", "ለዚህ ክፍል ብቻ የተለየ የይለፍ ሐረግ ያዘጋጁ። አንድ ሰው ካልኩሌተሩን ቢያልፍም፣ ያለ እሱ በዚህ መሣሪያ ያስቀመጡትን ማስረጃ መክፈት አይችልም።")}</p>
+                <button className="mt-2 text-sm font-bold text-rose underline" onClick={() => document.getElementById("vault-lock")?.scrollIntoView({ behavior: "smooth", block: "center" })}>{tx("Set or use the vault lock", "የማስቀመጫ መቆለፊያውን ያዘጋጁ ወይም ይጠቀሙ")}</button>
+              </div>
+            </div>
+            <PageGuide view="vault" className="" />
+          </div>
+          <div id="vault-lock" className="card p-5 scroll-mt-24 bg-white">
+            <h2 className="font-bold flex items-center gap-2"><Icon name="shield" className="size-4" />{tx("Where this is stored", "የት እንደሚቀመጥ")}</h2>
+            {v.mode === "session" ? (
+              <>
+                <p className="mt-2 text-sm text-ink/70">{tx("Session only: in this tab's memory. Quick exit or closing the tab erases it.", "ለዚህ ክፍለ ጊዜ ብቻ፦ በዚህ ትር ማህደረ ትውስታ። ፈጥኖ መውጣት ወይም ትሩን መዝጋት ያጠፋዋል።")}</p>
+                {deviceExists ? (
+                  <form className="mt-4 space-y-2" onSubmit={async (e) => { e.preventDefault(); const ok = await unlockDeviceVault(pass); setMsg(ok ? null : tx("Wrong passphrase.", "የተሳሳተ የይለፍ ሐረግ።")); setPass(""); }}>
+                    <div className="text-sm font-semibold">{tx("Unlock saved vault on this device", "በዚህ መሣሪያ የተቀመጠውን ማስቀመጫ ክፈት")}</div>
+                    <SecretInput value={pass} onChange={setPass} placeholder={tx("Passphrase", "የይለፍ ሐረግ")} />
+                    <button className="btn btn-dark w-full">{tx("Unlock", "ክፈት")}</button>
+                  </form>
+                ) : (
+                  <form className="mt-4 space-y-2" onSubmit={async (e) => { e.preventDefault(); if (pass.length < 8) return setMsg(tx("Use at least 8 characters.", "ቢያንስ 8 ፊደላት ይጠቀሙ።")); if (pass !== pass2) return setMsg(tx("Passphrases don't match.", "አይመሳሰሉም።")); await enableDeviceVault(pass); setPass(""); setPass2(""); setMsg(null); }}>
+                    <div className="text-sm font-semibold">{tx("Keep it on this device, encrypted", "በዚህ መሣሪያ ተመስጥሮ ያቆዩ")}</div>
+                    <SecretInput autoComplete="new-password" value={pass} onChange={setPass} placeholder={tx("New passphrase (8+ characters)", "አዲስ የይለፍ ሐረግ (8+)")} />
+                    <SecretInput autoComplete="new-password" value={pass2} onChange={setPass2} placeholder={tx("Repeat passphrase", "ይድገሙ")} />
+                    {pass2 && <p className={`text-xs font-semibold ${pass === pass2 ? "text-[#11785d]" : "text-rose"}`}>{pass === pass2 ? tx("✓ They match", "✓ ይመሳሰላሉ") : tx("They don't match yet", "ገና አይመሳሰሉም")}</p>}
+                    <button className="btn btn-dark w-full">{tx("Encrypt & keep", "አመስጥር እና አቆይ")}</button>
+                    <p className="text-xs text-ink/55">{tx("AES-256-GCM, key derived from your passphrase (PBKDF2, 310k rounds). We can't recover a forgotten passphrase. Consider whether someone could see you using this device.", "የይለፍ ሐረግ ቢረሱ ማስመለስ አንችልም። ሌላ ሰው ይህን መሣሪያ ሲጠቀሙ ሊያይ ይችል እንደሆነ ያስቡ።")}</p>
+                  </form>
+                )}
+              </>
+            ) : (
+              <>
+                <p className="mt-2 text-sm text-ink/70">{tx("Encrypted on this device. Quick exit locks it. You'll need your passphrase to open it again.", "በዚህ መሣሪያ ተመስጥሯል። ፈጥኖ መውጣት ይቆልፈዋል።")}</p>
+                <button className="btn btn-ghost w-full mt-3 text-sm" onClick={async () => { if (confirm(tx("Remove the encrypted copy from this device? Items stay in this session until you exit.", "የተመሰጠረውን ቅጂ ከዚህ መሣሪያ ላስወግድ?"))) await destroyDeviceVault(); }}>{tx("Stop keeping on this device", "በዚህ መሣሪያ ማቆየት አቁም")}</button>
+              </>
+            )}
+            {msg && <p role="alert" className="mt-2 text-sm text-rose font-semibold">{msg}</p>}
+          </div>
+        </div>
+      </PageHead>
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-[1fr_340px] gap-6 items-start">
         <div className="space-y-5">
           <div className="flex flex-wrap gap-2">
@@ -160,36 +204,6 @@ export default function VaultView() {
 
         {/* STORAGE PANEL */}
         <aside className="space-y-4 lg:sticky lg:top-20">
-          <div className="card p-5">
-            <h2 className="font-bold flex items-center gap-2"><Icon name="shield" className="size-4" />{tx("Where this is stored", "የት እንደሚቀመጥ")}</h2>
-            {v.mode === "session" ? (
-              <>
-                <p className="mt-2 text-sm text-ink/70">{tx("Session only: in this tab's memory. Quick exit or closing the tab erases it.", "ለዚህ ክፍለ ጊዜ ብቻ፦ በዚህ ትር ማህደረ ትውስታ። ፈጥኖ መውጣት ወይም ትሩን መዝጋት ያጠፋዋል።")}</p>
-                {deviceExists ? (
-                  <form className="mt-4 space-y-2" onSubmit={async (e) => { e.preventDefault(); const ok = await unlockDeviceVault(pass); setMsg(ok ? null : tx("Wrong passphrase.", "የተሳሳተ የይለፍ ሐረግ።")); setPass(""); }}>
-                    <div className="text-sm font-semibold">{tx("Unlock saved vault on this device", "በዚህ መሣሪያ የተቀመጠውን ማስቀመጫ ክፈት")}</div>
-                    <SecretInput value={pass} onChange={setPass} placeholder={tx("Passphrase", "የይለፍ ሐረግ")} />
-                    <button className="btn btn-dark w-full">{tx("Unlock", "ክፈት")}</button>
-                  </form>
-                ) : (
-                  <form className="mt-4 space-y-2" onSubmit={async (e) => { e.preventDefault(); if (pass.length < 8) return setMsg(tx("Use at least 8 characters.", "ቢያንስ 8 ፊደላት ይጠቀሙ።")); if (pass !== pass2) return setMsg(tx("Passphrases don't match.", "አይመሳሰሉም።")); await enableDeviceVault(pass); setPass(""); setPass2(""); setMsg(null); }}>
-                    <div className="text-sm font-semibold">{tx("Keep it on this device, encrypted", "በዚህ መሣሪያ ተመስጥሮ ያቆዩ")}</div>
-                    <SecretInput autoComplete="new-password" value={pass} onChange={setPass} placeholder={tx("New passphrase (8+ characters)", "አዲስ የይለፍ ሐረግ (8+)")} />
-                    <SecretInput autoComplete="new-password" value={pass2} onChange={setPass2} placeholder={tx("Repeat passphrase", "ይድገሙ")} />
-                    {pass2 && <p className={`text-xs font-semibold ${pass === pass2 ? "text-[#11785d]" : "text-rose"}`}>{pass === pass2 ? tx("✓ They match", "✓ ይመሳሰላሉ") : tx("They don't match yet", "ገና አይመሳሰሉም")}</p>}
-                    <button className="btn btn-dark w-full">{tx("Encrypt & keep", "አመስጥር እና አቆይ")}</button>
-                    <p className="text-xs text-ink/55">{tx("AES-256-GCM, key derived from your passphrase (PBKDF2, 310k rounds). We can't recover a forgotten passphrase. Consider whether someone could see you using this device.", "የይለፍ ሐረግ ቢረሱ ማስመለስ አንችልም። ሌላ ሰው ይህን መሣሪያ ሲጠቀሙ ሊያይ ይችል እንደሆነ ያስቡ።")}</p>
-                  </form>
-                )}
-              </>
-            ) : (
-              <>
-                <p className="mt-2 text-sm text-ink/70">{tx("Encrypted on this device. Quick exit locks it. You'll need your passphrase to open it again.", "በዚህ መሣሪያ ተመስጥሯል። ፈጥኖ መውጣት ይቆልፈዋል።")}</p>
-                <button className="btn btn-ghost w-full mt-3 text-sm" onClick={async () => { if (confirm(tx("Remove the encrypted copy from this device? Items stay in this session until you exit.", "የተመሰጠረውን ቅጂ ከዚህ መሣሪያ ላስወግድ?"))) await destroyDeviceVault(); }}>{tx("Stop keeping on this device", "በዚህ መሣሪያ ማቆየት አቁም")}</button>
-              </>
-            )}
-            {msg && <p role="alert" className="mt-2 text-sm text-rose font-semibold">{msg}</p>}
-          </div>
           <div className="card p-5 text-sm">
             <h3 className="font-bold">{tx("Honest limits", "ግልጽ ገደቦች")}</h3>
             <ul className="mt-2 space-y-1.5 text-ink/65 list-disc pl-4">

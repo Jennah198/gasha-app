@@ -92,15 +92,12 @@ export default function AppShell({ onExit }: { onExit: () => void }) {
               <button className="block hover:text-white" onClick={() => go("link")}>{t("nav_link")}</button>
               <button className="block hover:text-white" onClick={() => go("community")}>{t("nav_community")}</button>
             </div>
-            <p className="text-xs leading-relaxed">
-              {tx("This tool does not replace legal, medical or counselling services. Quick exit cannot erase all browser history, downloads or device traces.", "ይህ መሣሪያ የሕግ፣ የሕክምና ወይም የምክር አገልግሎትን አይተካም። ፈጥኖ ውጣ የብራውዘር ታሪክን ሙሉ በሙሉ አያጠፋም።")}
-              {lang === "om" && <span className="block mt-2 text-white/45">Hiikkaan Afaan Oromoo qophii jalqabaa ti; sakatta'iinsa afaan-dhalootaa eegaa jira.</span>}
-            </p>
-          </div>
-          <div className="border-t border-white/10">
-            <div className="mx-auto max-w-6xl px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-white/50">
-              <span>{tx("Photos: Unsplash (Unsplash License).", "ፎቶዎች፦ Unsplash (Unsplash License)።")}</span>
-              <span className="text-sm text-white/85 font-semibold">built by fameAura<span aria-label="love">❤️</span></span>
+            <div>
+              <p className="text-xs leading-relaxed">
+                {tx("This tool does not replace legal, medical or counselling services. Quick exit cannot erase all browser history, downloads or device traces.", "ይህ መሣሪያ የሕግ፣ የሕክምና ወይም የምክር አገልግሎትን አይተካም። ፈጥኖ ውጣ የብራውዘር ታሪክን ሙሉ በሙሉ አያጠፋም።")}
+                {lang === "om" && <span className="block mt-2 text-white/45">Hiikkaan Afaan Oromoo qophii jalqabaa ti; sakatta&apos;iinsa afaan-dhalootaa eegaa jira.</span>}
+              </p>
+              <div className="mt-10 text-base text-white/85 font-semibold">built by femAura<span aria-label="love"> ❤️</span></div>
             </div>
           </div>
         </footer>

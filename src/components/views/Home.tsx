@@ -1,27 +1,30 @@
 "use client";
 import { useI18n, useTx } from "@/lib/i18n";
 import { useNav, type View } from "../nav";
-import { Icon, StatusTag } from "../ui";
+import { Icon, PageGuide } from "../ui";
+import { GUIDES } from "@/lib/guides";
+
+const HOW_ORDER: { v: Exclude<View, "home">; icon: string; label: "nav_analyze" | "nav_vault" | "nav_companion" | "nav_support" | "nav_learn" | "nav_community" | "nav_link" | "nav_privacy" }[] = [
+  { v: "analyze", icon: "scan", label: "nav_analyze" },
+  { v: "vault", icon: "lock", label: "nav_vault" },
+  { v: "community", icon: "people", label: "nav_community" },
+  { v: "link", icon: "link", label: "nav_link" },
+  { v: "companion", icon: "chat", label: "nav_companion" },
+  { v: "support", icon: "pin", label: "nav_support" },
+  { v: "learn", icon: "book", label: "nav_learn" },
+  { v: "privacy", icon: "shield", label: "nav_privacy" },
+];
 
 export default function Home() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const tx = useTx();
   const { go } = useNav();
-
-  const features: { v: View; icon: string; title: string; body: string; tag: "working" | "prototype" }[] = [
-    { v: "analyze", icon: "scan", tag: "working", title: tx("Chat analysis", "የቻት ትንተና"), body: tx("Import a Telegram or WhatsApp export. See evidence-linked signals and patterns over time, in Amharic or English.", "የቴሌግራም ወይም የዋትስአፕ ኤክስፖርት ያስገቡ። ከማስረጃ ጋር የተያያዙ ምልክቶችንና በጊዜ ሂደት ያሉ ስርዓተ-ጥለቶችን ይመልከቱ።") },
-    { v: "vault", icon: "lock", tag: "working", title: tx("Private evidence vault", "የግል የማስረጃ ማስቀመጫ"), body: tx("Save only what you choose. Session-only by default, or encrypted on this device with your passphrase.", "የመረጡትን ብቻ ያስቀምጡ። በነባሪ ለዚህ ጊዜ ብቻ፣ ወይም በይለፍ ቃልዎ ተመስጥሮ በዚህ መሣሪያ።") },
-    { v: "companion", icon: "chat", tag: "working", title: tx("Safety companion", "የደህንነት አጋዥ"), body: tx("Ask questions. Answers come only from verified sources (Ethiopian law, UN guidance, service lists) with citations.", "ይጠይቁ። መልሶች ከተረጋገጡ ምንጮች ብቻ (የኢትዮጵያ ሕግ፣ የተ.መ.ድ መመሪያ፣ የአገልግሎት ዝርዝር) ከማጣቀሻ ጋር ይመጣሉ።") },
-    { v: "link", icon: "link", tag: "working", title: tx("Suspicious link check", "አጠራጣሪ ሊንክ ፍተሻ"), body: tx("Paste a link before you tap it. Checked on your device. We never open it.", "ከመንካትዎ በፊት ሊንኩን ይለጥፉ። በመሣሪያዎ ላይ ይፈተሻል፤ እኛ አንከፍተውም።") },
-    { v: "support", icon: "pin", tag: "prototype", title: tx("Find support", "ድጋፍ ያግኙ"), body: tx("One-stop centres, legal aid and emergency lines, each with its source and verification status.", "የተቀናጀ አገልግሎት ማዕከላት፣ የሕግ እርዳታና የአደጋ ጊዜ መስመሮች ከምንጫቸውና ከማረጋገጫ ሁኔታቸው ጋር።") },
-    { v: "community", icon: "people", tag: "working", title: tx("Moderated community", "ቁጥጥር ያለው ማኅበረሰብ"), body: tx("Pseudonymous peer support with a privacy filter that catches names and phone numbers before you post.", "በብዕር ስም የአቻ ድጋፍ፤ ከመለጠፍዎ በፊት ስምና ስልክ ቁጥርን የሚይዝ የግላዊነት ማጣሪያ።") },
-  ];
 
   return (
     <>
       {/* HERO */}
       <section className="hero-bg overflow-hidden">
-        <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 md:pt-16 md:pb-20 grid md:grid-cols-[1.05fr_.95fr] gap-10 items-center">
+        <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 md:pt-16 md:pb-20 grid md:grid-cols-[1.05fr_.95fr] gap-10 items-start">
           <div>
             <div className="eyebrow">{tx("Survivor-centred · Privacy-first · Amharic-first", "ተጎጂን ማዕከል ያደረገ · ግላዊነት ቅድሚያ · አማርኛ ቅድሚያ")}</div>
             <h1 className="mt-4 text-[2.2rem] leading-[1.12] md:text-[3.3rem] md:leading-[1.05] font-extrabold tracking-tight">{t("hero_title")}</h1>
@@ -36,63 +39,36 @@ export default function Home() {
               <span className="flex items-center gap-1.5"><Icon name="check" className="size-4 text-rose" />{tx("Nothing saved on servers", "በሰርቨር ምንም አይቀመጥም")}</span>
             </div>
           </div>
-          <div className="relative">
-            <div className="rounded-[2rem] bg-gradient-to-br from-blush via-blush-3 to-lilac aspect-[4/3.4] md:rotate-[1.5deg] p-6 md:p-8 pb-28 md:pb-32 grid content-center gap-3" aria-hidden="true">
-              {[
-                ["scan", tx("Read on your device", "በመሣሪያዎ ይነበባል")],
-                ["lock", tx("Encrypted, in your vault", "የተመሰጠረ፣ በማስቀመጫዎ")],
-                ["book", tx("The law, word for word", "ሕጉ ቃል በቃል")],
-              ].map(([ic, label]) => (
-                <div key={ic} className="card px-4 py-3 flex items-center gap-3 font-semibold">
-                  <span className="size-9 rounded-xl bg-blush text-rose grid place-items-center"><Icon name={ic} className="size-4" /></span>{label}
-                </div>
-              ))}
-            </div>
-            <div className="absolute -bottom-6 left-4 md:-left-8 card px-5 py-4 max-w-[260px]">
-              <div className="flex items-center gap-2 font-display font-bold text-lg"><span className="size-8 rounded-xl bg-blush text-rose grid place-items-center"><Icon name="shield" className="size-4" /></span>{tx("Stay safe. Stay private.", "ደህና ይሁኑ። ግላዊነትዎ ይጠበቅ።")}</div>
-              <p className="mt-1 text-sm text-ink/60">{tx("Your evidence stays on your phone, under your control.", "ማስረጃዎ በስልክዎ፣ በእርስዎ ቁጥጥር ስር ይቆያል።")}</p>
-            </div>
+          <div>
+            <p className="rounded-2xl border-l-4 border-rose bg-white/80 px-5 py-4 text-lg font-bold text-ink">{tx("Gasha is built for women who already have a mobile phone and internet access, because that is where online gender-based violence happens, and where we are fighting it.", "ጋሻ የተሠራው ሞባይል ስልክና የኢንተርኔት አገልግሎት ላላቸው ሴቶች ነው፤ ምክንያቱም በኦንላይን የሚፈጸም ጾታዊ ጥቃት የሚከሰተው እዚያ ነው፣ እኛም የምንታገለው እዚያው ነው።")}</p>
+            <PageGuide view="home" />
           </div>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
+      {/* HOW IT WORKS: one card per feature, with numbered steps */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="eyebrow text-center">{tx("Four steps", "አራት ደረጃዎች")}</div>
+        <div className="eyebrow text-center">{tx("Every feature, step by step", "እያንዳንዱ አገልግሎት፣ ደረጃ በደረጃ")}</div>
         <h2 className="mt-2 text-2xl md:text-4xl font-extrabold tracking-tight text-center">{tx("How it works", "እንዴት ይሠራል")}</h2>
-        <div className="mt-10 grid md:grid-cols-4 gap-4">
-          {[
-            ["1", tx("Export your chat", "ቻትዎን ኤክስፖርት ያድርጉ"), tx("Telegram Desktop → Export chat (JSON). WhatsApp → Export chat (without media).", "ቴሌግራም ዴስክቶፕ → Export chat (JSON)። ዋትስአፕ → Export chat (ያለ ሚዲያ)።")],
-            ["2", tx("Read on your device", "በመሣሪያዎ ይነበባል"), tx("The file is parsed in this browser. You choose who you are and which messages to include.", "ፋይሉ በዚህ ብራውዘር ውስጥ ይተነተናል። እርስዎ ማን እንደሆኑና የትኞቹ መልዕክቶች እንደሚካተቱ ይመርጣሉ።")],
-            ["3", tx("See explained findings", "የተብራሩ ግኝቶችን ይመልከቱ"), tx("Each finding links to the exact messages, shows confidence, and says what it can't know.", "እያንዳንዱ ግኝት ከትክክለኛዎቹ መልዕክቶች ጋር ይያያዛል፤ እርግጠኝነትንና የማያውቀውን ይገልጻል።")],
-            ["4", tx("Keep what you choose", "የመረጡትን ያስቀምጡ"), tx("Save findings to your private vault, build a timeline, and decide if and when to share.", "ግኝቶችን በግል ማስቀመጫዎ ያስቀምጡ፣ የጊዜ መስመር ይገንቡ፣ መቼና ለማን እንደሚያጋሩ ይወስኑ።")],
-          ].map(([n, h, b]) => (
-            <div key={n} className="card p-6">
-              <div className="size-10 rounded-2xl bg-blush text-rose grid place-items-center font-extrabold font-display text-lg">{n}</div>
-              <h3 className="mt-4 font-bold text-lg">{h}</h3>
-              <p className="mt-2 text-ink/70 text-[15px]">{b}</p>
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {HOW_ORDER.map(({ v, icon, label }) => (
+            <div key={v} className="card p-6 flex flex-col">
+              <div className="flex items-center gap-3">
+                <span className="size-10 shrink-0 rounded-2xl bg-blush text-rose grid place-items-center"><Icon name={icon} className="size-5" /></span>
+                <h3 className="font-bold text-lg leading-tight">{t(label)}</h3>
+              </div>
+              <p className="mt-3 text-[15px] font-semibold text-ink/85">{GUIDES[v].purpose[lang]}</p>
+              <ol className="mt-4 space-y-2.5 flex-1">
+                {GUIDES[v].steps.map((st, i) => (
+                  <li key={i} className="flex gap-2.5 text-[14px] text-ink/70">
+                    <span className="size-6 shrink-0 rounded-full bg-blush text-rose grid place-items-center text-xs font-extrabold">{i + 1}</span>
+                    <span>{st[lang]}</span>
+                  </li>
+                ))}
+              </ol>
+              <button className="mt-5 self-start text-sm font-bold text-rose flex items-center gap-1 hover:underline" onClick={() => go(v)}>{tx("Open", "ክፈት")} <Icon name="arrow" className="size-4" /></button>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* FEATURES */}
-      <section className="bg-lilac border-y border-line">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">{tx("Everything in one quiet place", "ሁሉም በአንድ ጸጥ ያለ ቦታ")}</h2>
-          <p className="mt-2 text-ink/70 max-w-2xl">{tx("Working features are labelled. Screens built on curated demo data are labelled as prototypes. We don't over-claim.", "የሚሰሩ ተግባራት ተለይተው ተጠቁመዋል። በማሳያ መረጃ የተሰሩ ገጾች ፕሮቶታይፕ ተብለው ተለይተዋል።")}</p>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {features.map((f) => (
-              <button key={f.v} onClick={() => go(f.v)} className="card p-6 text-left hover:-translate-y-0.5 hover:shadow-xl transition group">
-                <div className="flex items-start justify-between">
-                  <span className="size-12 rounded-2xl bg-blush text-rose grid place-items-center group-hover:bg-rose group-hover:text-white transition"><Icon name={f.icon} className="size-6" /></span>
-                  <StatusTag kind={f.tag} />
-                </div>
-                <h3 className="mt-5 font-bold text-lg">{f.title}</h3>
-                <p className="mt-2 text-ink/70 text-[15px]">{f.body}</p>
-              </button>
-            ))}
-          </div>
         </div>
       </section>
 

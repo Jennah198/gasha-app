@@ -1,6 +1,8 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
+import { GUIDES } from "@/lib/guides";
+import type { View } from "./nav";
 
 const PATHS: Record<string, string> = {
   shield: "M12 3l7 3v6c0 4.5-3 8.2-7 9-4-0.8-7-4.5-7-9V6l7-3z",
@@ -51,7 +53,32 @@ export function StatusTag({ kind }: { kind: "working" | "prototype" }) {
   );
 }
 
-export function PageHead({ title, sub, tag, children, img, imgAlt = "", bg = false, eyebrow }: { title: string; sub?: string; tag?: "working" | "prototype"; children?: ReactNode; img?: string; imgAlt?: string; bg?: boolean; eyebrow?: string }) {
+/** Short "what this page is for / how to use it" box, in the current language. */
+export function PageGuide({ view, className = "max-w-2xl" }: { view: View; className?: string }) {
+  const { lang } = useI18n();
+  const g = GUIDES[view];
+  const L = {
+    purpose: { en: "What this page is for", am: "ይህ ገጽ ለምንድን ነው", om: "Fuulli kun maaliif" },
+    how: { en: "How to use it", am: "እንዴት እንደሚጠቀሙበት", om: "Akkamitti itti fayyadamta" },
+  };
+  return (
+    <aside className={`mt-6 rounded-2xl border-2 border-rose bg-rose/10 p-4 md:p-5 text-[15px] shadow-[0_6px_20px_-8px_rgba(232,51,109,.45)] ${className}`} aria-label={L.how[lang]}>
+      <div className="flex items-start gap-2.5">
+        <span className="size-9 shrink-0 rounded-xl bg-rose text-white grid place-items-center"><Icon name="info" className="size-5" /></span>
+        <div>
+          <div className="text-sm font-extrabold uppercase tracking-wide text-rose">{L.purpose[lang]}</div>
+          <p className="mt-1 font-bold text-ink">{g.purpose[lang]}</p>
+          <div className="mt-3 text-sm font-extrabold uppercase tracking-wide text-rose">{L.how[lang]}</div>
+          <ol className="mt-1 space-y-1 list-decimal pl-5 text-ink/80">
+            {g.steps.map((s, i) => <li key={i}>{s[lang]}</li>)}
+          </ol>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+export function PageHead({ title, sub, tag, children, img, imgAlt = "", bg = false, eyebrow, guide }: { title: string; sub?: string; tag?: "working" | "prototype"; children?: ReactNode; img?: string; imgAlt?: string; bg?: boolean; eyebrow?: string; guide?: View }) {
   if (img && bg) {
     // Full-bleed photo background with a soft pink veil so text stays readable.
     return (
@@ -66,6 +93,7 @@ export function PageHead({ title, sub, tag, children, img, imgAlt = "", bg = fal
             <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">{title}</h1>
             {sub && <p className="mt-3 text-ink/75 text-lg">{sub}</p>}
             {children}
+            {guide && <PageGuide view={guide} />}
           </div>
         </div>
       </section>
@@ -80,6 +108,7 @@ export function PageHead({ title, sub, tag, children, img, imgAlt = "", bg = fal
           <h1 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-extrabold tracking-tight">{title}</h1>
           {sub && <p className="mt-3 max-w-2xl text-ink/70 text-lg">{sub}</p>}
           {children}
+          {guide && <PageGuide view={guide} />}
         </div>
         {img && (
           <div className="photo hidden md:block aspect-[4/3]">

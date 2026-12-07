@@ -23,7 +23,7 @@ export default function Privacy() {
   ];
   return (
     <>
-      <PageHead title={tx("What happens to your data", "በመረጃዎ ላይ ምን ይሆናል")} sub={tx("Plain answers, including the limits.", "ግልጽ መልሶች፣ ገደቦችን ጨምሮ።")} />
+      <PageHead guide="privacy" title={tx("What happens to your data", "በመረጃዎ ላይ ምን ይሆናል")} sub={tx("Plain answers, including the limits.", "ግልጽ መልሶች፣ ገደቦችን ጨምሮ።")} />
       <div className="mx-auto max-w-5xl px-4 py-8 space-y-6">
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">

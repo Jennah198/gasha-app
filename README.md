@@ -5,9 +5,21 @@ BRUH-Enat Women's Tech Innovation Hackathon 2026 prototype. Amharic-first, with 
 ```bash
 npm install
 cp .env.example .env.local   # optional: add ANTHROPIC_API_KEY
-npm run dev                  # http://localhost:3000 → calculator → press any key
+npm run dev                  # http://localhost:3000 → calculator → create a passcode (e.g. 12+34), then type it and press =
 npm run eval                 # score the pipeline on the labelled synthetic corpus
 ```
+
+## Screenshots
+
+| Opens as a calculator | Landing page |
+| --- | --- |
+| <img src="docs/screenshots/calculator-setup.png" width="260" alt="Calculator disguise asking the person to create a passcode, with how-to-open instructions"> | <img src="docs/screenshots/home.png" alt="Landing page with who Gasha is for and a how-to-use guide"> |
+
+| Every feature, step by step | Analyse a conversation | Private vault with its own second lock |
+| --- | --- | --- |
+| <img src="docs/screenshots/how-it-works.png" alt="How it works: one card per feature with numbered steps"> | <img src="docs/screenshots/analyse.png" alt="Analyse page with its how-to-use guide"> | <img src="docs/screenshots/vault.png" alt="Vault page with the second-lock note and passphrase panel"> |
+
+The interface is available in Amharic, Afaan Oromo and English; screenshots show English.
 
 ## What's real vs prototype
 

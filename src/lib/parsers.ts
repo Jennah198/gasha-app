@@ -117,7 +117,7 @@ export function parseTelegram(raw: string, fileName: string | null = null): Norm
     chat = withMsgs[0];
     warnings.push(`Full-account export detected: only the first chat ("${chat.name ?? "untitled"}") was imported. Export a single chat for best results.`);
   }
-  if (!Array.isArray(chat.messages)) throw new ImportError("No `messages` array found. Export a chat from Telegram Desktop as JSON.");
+  if (!Array.isArray(chat.messages)) throw new ImportError("No `messages` array found. Export your chat as JSON, or upload screenshots instead.");
 
   const people = new ParticipantTable();
   const idMap = new Map<number, string>();
@@ -242,7 +242,7 @@ export function parseExport(raw: string, fileName: string): NormalizedConversati
   const head = raw.trimStart().slice(0, 1);
   if (lower.endsWith(".json") || head === "{") return parseTelegram(raw, fileName);
   if (lower.endsWith(".txt")) return parseWhatsApp(raw, fileName);
-  throw new ImportError("Unsupported file. Use a Telegram Desktop .json export or a WhatsApp .txt export.");
+  throw new ImportError("Unsupported file. Export your chat (Telegram .json or WhatsApp .txt), or upload screenshots instead.");
 }
 
 export async function readExportFile(file: File): Promise<NormalizedConversation> {

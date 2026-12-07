@@ -69,7 +69,7 @@ export default function Support() {
 
   return (
     <>
-      <PageHead tag="prototype" eyebrow={tx("One-stop centres · Legal aid · Emergency lines", "የአንድ ማዕከል አገልግሎት · የሕግ እርዳታ · የአደጋ ጊዜ")} title={tx("Find support", "ድጋፍ ያግኙ")} sub={tx("A directory, not a safety guarantee. Each listing shows where it came from and whether it has been verified locally.", "ማውጫ እንጂ የደህንነት ዋስትና አይደለም። እያንዳንዱ ዝርዝር ምንጩንና በአካባቢው መረጋገጡን ያሳያል።")} />
+      <PageHead guide="support" tag="prototype" eyebrow={tx("One-stop centres · Legal aid · Emergency lines", "የአንድ ማዕከል አገልግሎት · የሕግ እርዳታ · የአደጋ ጊዜ")} title={tx("Find support", "ድጋፍ ያግኙ")} sub={tx("A directory, not a safety guarantee. Each listing shows where it came from and whether it has been verified locally.", "ማውጫ እንጂ የደህንነት ዋስትና አይደለም። እያንዳንዱ ዝርዝር ምንጩንና በአካባቢው መረጋገጡን ያሳያል።")} />
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-[1fr_1fr] gap-6 items-start">
         <div className="space-y-4">
           <div className="card p-5">

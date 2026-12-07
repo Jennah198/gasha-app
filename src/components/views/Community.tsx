@@ -126,7 +126,7 @@ export default function Community() {
 
   return (
     <>
-      <PageHead tag="working" eyebrow={tx("You are not alone", "ብቻዎን አይደሉም")} title={tx("Community", "ማኅበረሰብ")} sub={tx("A pseudonymous, moderated space to share and support each other. No real names, no direct messages, no images.", "በብዕር ስም፣ ቁጥጥር ያለበት የመደጋገፊያ ቦታ። እውነተኛ ስም፣ ቀጥተኛ መልዕክት ወይም ምስል የለም።")} />
+      <PageHead guide="community" tag="working" eyebrow={tx("You are not alone", "ብቻዎን አይደሉም")} title={tx("Community", "ማኅበረሰብ")} sub={tx("A pseudonymous, moderated space to share and support each other. No real names, no direct messages, no images.", "በብዕር ስም፣ ቁጥጥር ያለበት የመደጋገፊያ ቦታ። እውነተኛ ስም፣ ቀጥተኛ መልዕክት ወይም ምስል የለም።")} />
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-[1fr_320px] gap-6 items-start">
         <div className="space-y-4 min-w-0">
           {crisis && (
