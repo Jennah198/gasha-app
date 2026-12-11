@@ -33,6 +33,7 @@ const PATHS: Record<string, string> = {
   translate: "M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.8 3.5-3.2 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   map: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
+  menu: "M4 7h16M4 12h16M4 17h16",
   volume: "M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7",
 };
 

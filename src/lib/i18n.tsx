@@ -25,6 +25,7 @@ const D = {
   nav_learn: { en: "Learn", am: "ግንዛቤ" , om: "Baradhu" },
   nav_community: { en: "Community", am: "ማኅበረሰብ" , om: "Hawaasa" },
   nav_link: { en: "Link check", am: "ሊንክ ፈትሽ" , om: "Liinkii qori" },
+  nav_more: { en: "More", am: "ተጨማሪ" , om: "Dabalata" },
   nav_privacy: { en: "Privacy", am: "ግላዊነት" , om: "Dhuunfaa" },
   hero_title: { en: "Understand what's happening in your messages. Keep what matters. Get help when you choose.", am: "በመልዕክቶችዎ ውስጥ ምን እየሆነ እንዳለ ይረዱ። አስፈላጊውን ያስቀምጡ። በፈለጉ ጊዜ እርዳታ ያግኙ።" , om: "Ergaa keessan keessatti maaltu akka raawwatamaa jiru hubadhaa. Waan barbaachisu olkaa'aa. Yeroo barbaaddanitti gargaarsa argadhaa." },
   hero_sub: { en: "Amharic-first. No account. Nothing stored on our servers. Your chat file is read inside this browser.", am: "በአማርኛ ቅድሚያ። አካውንት አያስፈልግም። በእኛ ሰርቨር ላይ ምንም አይቀመጥም። የቻት ፋይልዎ የሚነበበው በዚህ ብራውዘር ውስጥ ብቻ ነው።" , om: "Afaan biyyaa dursa. Akkaawuntiin hin barbaachisu. Sarvarii keenya irratti homtuu hin kuufamu. Faayilii chaatii keessanii biraawuzara kana keessatti qofa dubbifama." },

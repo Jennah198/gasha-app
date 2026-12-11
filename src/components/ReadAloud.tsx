@@ -145,7 +145,7 @@ export default function ReadAloud() {
       </button>
       {/* Portalled to <body>: the header's backdrop blur would otherwise make "fixed" relative to the header. */}
       {on && createPortal(
-        <div className="fixed z-50 bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 w-[min(94vw,520px)] rounded-3xl bg-ink text-white shadow-2xl p-3" data-noread role="region" aria-label={tx("Reading controls", "የንባብ መቆጣጠሪያ")}>
+        <div className="fixed z-50 bottom-24 xl:bottom-6 left-1/2 -translate-x-1/2 w-[min(94vw,520px)] rounded-3xl bg-ink text-white shadow-2xl p-3" data-noread role="region" aria-label={tx("Reading controls", "የንባብ መቆጣጠሪያ")}>
           <div className="flex items-center gap-2">
             <button className="size-11 rounded-full bg-white/10 grid place-items-center" onClick={() => void run(Math.max(0, idx.current - 1))} aria-label={tx("Previous", "ቀዳሚ")}>⏮</button>
             <button className="size-12 rounded-full bg-blush text-ink grid place-items-center text-lg" onClick={toggle} aria-label={paused ? tx("Resume", "ቀጥል") : tx("Pause", "ለአፍታ አቁም")}>{paused ? "▶" : "⏸"}</button>

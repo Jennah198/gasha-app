@@ -109,12 +109,12 @@ export default function Analyze() {
   return (
     <>
       <PageHead guide="analyze" tag="working" img="/img/analyze.webp" eyebrow={tx("Telegram · WhatsApp · Screenshots", "ቴሌግራም · ዋትስአፕ · ስክሪንሾት")} title={tx("Analyse a conversation", "ውይይት ይተንትኑ")} sub={tx("Signals, not verdicts. You decide what matters and what to keep.", "ምልክቶች እንጂ ፍርድ አይደሉም። ምን አስፈላጊ እንደሆነና ምን እንደሚያስቀምጡ እርስዎ ይወስናሉ።")}>
-        <ol className="mt-6 flex items-center gap-2 text-sm font-semibold" aria-label="Progress">
+        <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-semibold" aria-label="Progress">
           {(["import", "review", "findings"] as Step[]).map((s, i) => (
             <li key={s} className="flex items-center gap-2">
-              <span className={`size-7 rounded-full grid place-items-center ${step === s ? "bg-rose text-white" : (["import", "review", "findings"].indexOf(step) > i ? "bg-ink text-white" : "bg-white border border-line text-ink/50")}`}>{i + 1}</span>
+              <span className={`size-7 shrink-0 rounded-full grid place-items-center ${step === s ? "bg-rose text-white" : (["import", "review", "findings"].indexOf(step) > i ? "bg-ink text-white" : "bg-white border border-line text-ink/50")}`}>{i + 1}</span>
               <span className={step === s ? "" : "text-ink/50"}>{t(s === "import" ? "step_import" : s === "review" ? "step_review" : "step_findings")}</span>
-              {i < 2 && <span className="w-6 h-px bg-ink/20" />}
+              {i < 2 && <span className="w-3 sm:w-6 h-px bg-ink/20" />}
             </li>
           ))}
         </ol>
@@ -124,10 +124,10 @@ export default function Analyze() {
         {/* ------------------------------------------------------------ IMPORT */}
         {step === "import" && (
           <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-6">
-            <div className="card p-6">
-              <div className="inline-flex rounded-full bg-lilac p-1" role="tablist">
+            <div className="card p-5 sm:p-6 min-w-0">
+              <div className="grid grid-cols-3 w-full sm:inline-flex sm:w-auto rounded-full bg-lilac p-1" role="tablist">
                 {(["telegram", "whatsapp", "screenshot"] as const).map((p) => (
-                  <button key={p} role="tab" aria-selected={platform === p} onClick={() => setPlatform(p)} className={`px-4 sm:px-5 h-10 rounded-full font-bold text-sm ${platform === p ? "bg-white shadow" : "text-ink/60"}`}>
+                  <button key={p} role="tab" aria-selected={platform === p} onClick={() => setPlatform(p)} className={`px-2 sm:px-5 h-10 rounded-full font-bold text-sm truncate ${platform === p ? "bg-white shadow" : "text-ink/60"}`}>
                     {p === "telegram" ? "Telegram" : p === "whatsapp" ? "WhatsApp" : tx("Screenshots", "ስክሪንሾት")}
                   </button>
                 ))}
@@ -196,7 +196,7 @@ export default function Analyze() {
               </div>
             </div>
 
-            <aside className="card p-6 bg-ink text-white border-0 h-fit">
+            <aside className="card p-5 sm:p-6 min-w-0 bg-ink text-white border-0 h-fit">
               <h3 className="font-bold flex items-center gap-2"><Icon name="lock" /> {tx("Before you start", "ከመጀመርዎ በፊት")}</h3>
               <ul className="mt-4 space-y-3 text-sm text-white/80">
                 <li>• {tx("The file is read inside this browser. It is never uploaded or stored on a server.", "ፋይሉ የሚነበበው በዚህ ብራውዘር ውስጥ ነው። ወደ ሰርቨር አይጫንም፣ አይቀመጥም።")}</li>
