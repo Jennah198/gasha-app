@@ -3,17 +3,23 @@ import { useState } from "react";
 import { LANGS, useI18n, useTx, type Key } from "@/lib/i18n";
 import { useVault } from "@/lib/vault";
 import { NavCtx, type View } from "./nav";
-import Home from "./views/Home";
-import Analyze from "./views/Analyze";
-import VaultView from "./views/Vault";
-import Companion from "./views/Companion";
-import Support from "./views/Support";
-import Learn from "./views/Learn";
-import Community from "./views/Community";
-import LinkCheck from "./views/LinkCheck";
-import Privacy from "./views/Privacy";
+import dynamic from "next/dynamic";
 import { Icon } from "./ui";
 import ReadAloud from "./ReadAloud";
+
+// Each view is its own chunk, fetched when first opened, so unlocking on a slow phone only
+// downloads the shell and Home.
+const loading = () => <div className="mx-auto max-w-6xl px-4 py-16 text-center text-ink/40" role="status" aria-label="…">…</div>;
+const Home = dynamic(() => import("./views/Home"), { loading });
+const Analyze = dynamic(() => import("./views/Analyze"), { loading });
+const VaultView = dynamic(() => import("./views/Vault"), { loading });
+const Companion = dynamic(() => import("./views/Companion"), { loading });
+const Support = dynamic(() => import("./views/Support"), { loading });
+const Learn = dynamic(() => import("./views/Learn"), { loading });
+const Community = dynamic(() => import("./views/Community"), { loading });
+const LinkCheck = dynamic(() => import("./views/LinkCheck"), { loading });
+const Privacy = dynamic(() => import("./views/Privacy"), { loading });
+import { OfflineBanner } from "./Offline";
 
 const NAV: { v: View; k: Key; icon: string }[] = [
   { v: "analyze", k: "nav_analyze", icon: "scan" },
@@ -65,6 +71,7 @@ export default function AppShell({ onExit }: { onExit: () => void }) {
             </div>
           </div>
         </header>
+        <OfflineBanner />
 
         <main className="fade-in" key={view}>
           {view === "home" && <Home />}
@@ -94,7 +101,7 @@ export default function AppShell({ onExit }: { onExit: () => void }) {
             </div>
             <div>
               <p className="text-xs leading-relaxed">
-                {tx("This tool does not replace legal, medical or counselling services. Quick exit cannot erase all browser history, downloads or device traces.", "ይህ መሣሪያ የሕግ፣ የሕክምና ወይም የምክር አገልግሎትን አይተካም። ፈጥኖ ውጣ የብራውዘር ታሪክን ሙሉ በሙሉ አያጠፋም።")}
+                {tx("Not a substitute for legal, medical or counselling services. Quick exit can't erase all browser history, downloads or device traces.", "ይህ መሣሪያ የሕግ፣ የሕክምና ወይም የምክር አገልግሎትን አይተካም። ፈጥኖ ውጣ የብራውዘር ታሪክን ሙሉ በሙሉ አያጠፋም።")}
                 {lang === "om" && <span className="block mt-2 text-white/45">Hiikkaan Afaan Oromoo qophii jalqabaa ti; sakatta&apos;iinsa afaan-dhalootaa eegaa jira.</span>}
               </p>
               <div className="mt-10 text-base text-white/85 font-semibold">built by femAura<span aria-label="love"> ❤️</span></div>
