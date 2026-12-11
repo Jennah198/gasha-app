@@ -136,9 +136,9 @@ export default function Analyze() {
                 <div className="mt-5">
                   <h2 className="font-bold text-lg">{tx("Analyse screenshots", "ስክሪንሾቶችን ይተንትኑ")}</h2>
                   <ol className="mt-3 space-y-2 text-[15px] text-ink/80 list-decimal pl-5">
-                    <li>{tx("Take screenshots of the chat (any app: Telegram, WhatsApp, Messenger, SMS, Instagram…).", "የቻቱን ስክሪንሾት ያንሱ (ማንኛውም መተግበሪያ፦ ቴሌግራም፣ ዋትስአፕ፣ ሜሴንጀር፣ SMS፣ ኢንስታግራም…)።")}</li>
-                    <li>{tx("Choose up to 12 screenshots, in order from oldest to newest.", "እስከ 12 ስክሪንሾቶችን ከቀድሞው ወደ አዲሱ በቅደም ተከተል ይምረጡ።")}</li>
-                    <li>{tx("Tell us the day the messages were sent (used when the screenshot shows only times).", "መልዕክቶቹ የተላኩበትን ቀን ይንገሩን (ስክሪንሾቱ ሰዓት ብቻ ሲያሳይ ጥቅም ላይ ይውላል)።")}</li>
+                    <li>{tx("Take screenshots of the chat, in any app.", "የቻቱን ስክሪንሾት ያንሱ (ማንኛውም መተግበሪያ)።")}</li>
+                    <li>{tx("Choose up to 12 screenshots, oldest first.", "እስከ 12 ስክሪንሾቶችን ከቀድሞው ወደ አዲሱ ይምረጡ።")}</li>
+                    <li>{tx("Set the day the messages were sent, for screenshots that show only times.", "መልዕክቶቹ የተላኩበትን ቀን ይንገሩን (ስክሪንሾቱ ሰዓት ብቻ ሲያሳይ ጥቅም ላይ ይውላል)።")}</li>
                     <li>{tx("Check the recognised text, fix mistakes, then analyse.", "የተነበበውን ጽሑፍ ይመልከቱ፣ ስህተቶችን ያርሙ፣ ከዚያ ይተንትኑ።")}</li>
                   </ol>
                   <div className="mt-4"><div className="text-sm font-semibold mb-1.5">{tx("Day of the messages", "የመልዕክቶቹ ቀን")}</div><DateInput value={shotDate} onChange={setShotDate} label={tx("Day of the messages", "የመልዕክቶቹ ቀን")} /></div>
@@ -202,12 +202,12 @@ export default function Analyze() {
                 <li>• {tx("The file is read inside this browser. It is never uploaded or stored on a server.", "ፋይሉ የሚነበበው በዚህ ብራውዘር ውስጥ ነው። ወደ ሰርቨር አይጫንም፣ አይቀመጥም።")}</li>
                 <li>• {tx("The chat contains other people's messages too. Use it only to understand your own situation.", "ቻቱ የሌሎች ሰዎችን መልዕክቶችም ይዟል። የራስዎን ሁኔታ ለመረዳት ብቻ ይጠቀሙበት።")}</li>
                 <li>• {tx("We never ask for passwords, login codes or account access.", "የይለፍ ቃል፣ የመግቢያ ኮድ ወይም የአካውንት መዳረሻ በፍጹም አንጠይቅም።")}</li>
-                <li>• {tx("Exports: .json (Telegram) and .txt (WhatsApp), up to 5 MB. Screenshots: text is read on this device; the images are not uploaded.", "ኤክስፖርት፦ .json (ቴሌግራም) እና .txt (ዋትስአፕ)፣ እስከ 5 MB። ስክሪንሾት፦ ጽሑፍ በዚህ መሣሪያ ይነበባል፤ ምስሎቹ አይጫኑም።")}</li>
+                <li>• {tx("Exports: .json (Telegram) or .txt (WhatsApp), up to 5 MB. Screenshots are read on this device, not uploaded.", "ኤክስፖርት፦ .json (ቴሌግራም) እና .txt (ዋትስአፕ)፣ እስከ 5 MB። ስክሪንሾት፦ ጽሑፍ በዚህ መሣሪያ ይነበባል፤ ምስሎቹ አይጫኑም።")}</li>
                 <li>• {tx("Quick exit clears everything from this session.", "ፈጥኖ ውጣ ከዚህ ክፍለ ጊዜ ሁሉንም ያጠፋል።")}</li>
               </ul>
               <div className="mt-6 rounded-2xl bg-white/10 p-4">
                 <div className="font-bold text-sm">{tx("Have photos, voice messages, videos or documents?", "ፎቶዎች፣ የድምፅ መልዕክቶች፣ ቪዲዮዎች ወይም ሰነዶች አሉዎት?")}</div>
-                <p className="text-xs text-white/70 mt-1">{tx("Keep them safely in your private vault, together with your findings.", "ከግኝቶችዎ ጋር በግል ማስቀመጫዎ በደህና ያስቀምጧቸው።")}</p>
+                <p className="text-xs text-white/70 mt-1">{tx("Keep them in your private vault with your findings.", "ከግኝቶችዎ ጋር በግል ማስቀመጫዎ ያስቀምጧቸው።")}</p>
                 <button className="btn btn-primary mt-3 min-h-10 text-sm" onClick={() => go("vault", "upload")}><Icon name="upload" className="size-4" /> {tx("Add to my vault", "ወደ ማስቀመጫዬ ጨምር")}</button>
               </div>
             </aside>
@@ -274,7 +274,7 @@ export default function Analyze() {
                 <h3 className="font-bold">{tx("Messages to include", "የሚካተቱ መልዕክቶች")}</h3>
                 <span className="text-xs text-ink/50">{conv.messages.filter((m) => m.included).length} {tx("selected", "ተመርጠዋል")}</span>
               </div>
-              {conv.source.platform === "screenshot" && <p className="px-4 pt-3 text-xs text-ink/60">{tx("Text read from your screenshots. Fix any mistakes, and tap a name to switch who sent it.", "ከስክሪንሾቶችዎ የተነበበ ጽሑፍ። ስህተቶችን ያርሙ፤ ማን እንደላከው ለመቀየር ስሙን ይንኩ።")}</p>}
+              {conv.source.platform === "screenshot" && <p className="px-4 pt-3 text-xs text-ink/60">{tx("Text read from your screenshots. Fix mistakes; tap a name to change the sender.", "ከስክሪንሾቶችዎ የተነበበ ጽሑፍ። ስህተቶችን ያርሙ፤ ማን እንደላከው ለመቀየር ስሙን ይንኩ።")}</p>}
               <div className="max-h-[640px] overflow-y-auto divide-y divide-line" data-private>
                 {conv.messages.filter((m) => m.kind !== "service").map((m) => {
                   const self = conv.participants.find((p) => p.participant_id === m.sender_id)?.is_self;

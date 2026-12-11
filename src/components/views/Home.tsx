@@ -40,7 +40,7 @@ export default function Home() {
             </div>
           </div>
           <div>
-            <p className="rounded-2xl border-l-4 border-rose bg-white/80 px-5 py-4 text-lg font-bold text-ink">{tx("Gasha is built for women who already have a mobile phone and internet access, because that is where online gender-based violence happens, and where we are fighting it.", "ጋሻ የተሠራው ሞባይል ስልክና የኢንተርኔት አገልግሎት ላላቸው ሴቶች ነው፤ ምክንያቱም በኦንላይን የሚፈጸም ጾታዊ ጥቃት የሚከሰተው እዚያ ነው፣ እኛም የምንታገለው እዚያው ነው።")}</p>
+            <p className="rounded-2xl border-l-4 border-rose bg-white/80 px-5 py-4 text-lg font-bold text-ink">{tx("Gasha is built for women with a mobile phone and internet access, because that is where online gender-based violence happens.", "ጋሻ የተሠራው ሞባይል ስልክና የኢንተርኔት አገልግሎት ላላቸው ሴቶች ነው፤ ምክንያቱም በኦንላይን የሚፈጸም ጾታዊ ጥቃት የሚከሰተው እዚያ ነው።")}</p>
             <PageGuide view="home" />
           </div>
         </div>

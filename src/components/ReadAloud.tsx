@@ -83,7 +83,7 @@ export default function ReadAloud() {
       });
       if (!ok) {
         // No online voice for this language: read it with the device's default voice instead.
-        setNote(tx("No voice for this language on this device. Reading with the default voice.", "በዚህ መሣሪያ ለዚህ ቋንቋ ድምፅ የለም። በነባሪው ድምፅ እያነበበ ነው።"));
+        setNote(tx("No voice for this language here. Using the default voice.", "ለዚህ ቋንቋ ድምፅ የለም። በነባሪው ድምፅ እያነበበ ነው።"));
         await new Promise<void>((res) => { const u = new SpeechSynthesisUtterance(part); u.rate = rate; u.onend = () => res(); u.onerror = () => res(); speechSynthesis.speak(u); });
       }
     }
