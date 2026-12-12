@@ -486,4 +486,13 @@ export const OM: Record<string, string> = {
   "Find help, Link check, Awareness and Privacy need no account. My space needs one. We store only a scrambled form of your phone number or email, never the number or address itself, and a scrambled password. Your vault stays on this device. Accounts still need legal review under Proclamation No. 1321/2024.": "Gargaarsa barbaadi, Liinkii qori, Hubannoo fi Dhuunfaan akkaawuntii hin barbaadan. Iddoo koo garuu barbaada. Lakkoofsa bilbilaa ykn imeelii kee bifa jijjiirameen qofa kuufna, lakkoofsa ykn teessoo sana mataa isaa gonkumaa; jecha icciitii kees akkasuma. Kuusaan kee meeshaa kana irra tura. Akkaawuntiiwwan Labsii Lak. 1321/2016 jalatti sakatta'iinsa seeraa eegu.",
   "Use 6–16 keys: numbers, with two symbols side by side (like −− or +×).": "Furtuu 6–16 fayyadami: lakkoofsota, mallattoo lama walitti aansuun (akka −− ykn +×).",
   "6–16 keys, two symbols side by side, e.g. 47÷×903": "Furtuu 6–16, mallattoo lama walitti aansee, fkn. 47÷×903",
+ "Learn how online abuse works, what the law says and where to find help.": "Miidhaan toora interneetii akkamitti akka raawwatamu, seerri maal akka jedhu fi gargaarsa eessatti akka argattan baradhaa.",
+ "Search": "Barbaadi",
+ "Search lessons and the library": "Barnootaa fi kitaabota barbaadi",
+ "Clear search": "Barbaacha haqi",
+ "Explore by topic": "Mata-dureedhaan qoradhu",
+ "No matches. Try another word.": "Homtuu hin argamne. Jecha biraa yaali.",
+ "Show all": "Hunda agarsiisi",
+ "Show fewer": "Muraasa agarsiisi",
+ "Lesson": "Barnoota",
 };
