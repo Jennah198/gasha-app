@@ -1,17 +1,45 @@
-// Moderator queue (prototype). Requires MOD_KEY. Without it, moderation is disabled.
+// Moderator queue (prototype). Requires MOD_KEY of 32+ characters. Without it, moderation is disabled.
+import { createHash, timingSafeEqual } from "node:crypto";
 import { deletePost, getPost, getPosts, reviewIds, savePost } from "@/lib/community/store";
-import { json } from "@/lib/community/server";
+import { failedTooOften, json, recordFailure } from "@/lib/community/server";
 
-const ok = (req: Request) => !!process.env.MOD_KEY && req.headers.get("x-mod-key") === process.env.MOD_KEY;
+const MIN_KEY = 32;
+const MAX_FAILS = 10;
+const FAIL_WINDOW = 15 * 60_000;
+let warned = false;
+
+function modKey() {
+  const key = process.env.MOD_KEY ?? "";
+  if (key && key.length < MIN_KEY && !warned) {
+    warned = true;
+    console.warn(`[community] MOD_KEY is shorter than ${MIN_KEY} characters; moderation stays disabled.`);
+  }
+  return key.length >= MIN_KEY ? key : null;
+}
+
+// Compare SHA-256 digests so the timing reveals neither the key's contents nor its length.
+const digest = (s: string) => createHash("sha256").update(s).digest();
+
+/** Null when the request may moderate, otherwise the response to send. */
+function deny(req: Request) {
+  const key = modKey();
+  if (!key) return json({ error: "forbidden" }, 403);
+  if (failedTooOften(req, MAX_FAILS, FAIL_WINDOW)) return json({ error: "rate_limited" }, 429);
+  if (timingSafeEqual(digest(req.headers.get("x-mod-key") ?? ""), digest(key))) return null;
+  recordFailure(req, FAIL_WINDOW);
+  return json({ error: "forbidden" }, 403);
+}
 
 export async function GET(req: Request) {
-  if (!ok(req)) return json({ error: "forbidden" }, 403);
+  const denied = deny(req);
+  if (denied) return denied;
   const posts = (await getPosts(await reviewIds())).map(({ tokenHash: _t, ...p }) => p);
   return json({ posts });
 }
 
 export async function POST(req: Request) {
-  if (!ok(req)) return json({ error: "forbidden" }, 403);
+  const denied = deny(req);
+  if (denied) return denied;
   const { id, decision } = (await req.json().catch(() => ({}))) as { id?: string; decision?: "approve" | "remove" };
   const p = id ? await getPost(id) : null;
   if (!p) return json({ error: "not_found" }, 404);

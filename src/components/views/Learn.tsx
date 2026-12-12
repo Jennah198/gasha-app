@@ -30,7 +30,7 @@ export default function Learn() {
 
   return (
     <>
-      <PageHead guide="learn" tag="working" eyebrow={tx("Ethiopian law · UN guidance · Digital safety", "የኢትዮጵያ ሕግ · የተ.መ.ድ መመሪያ · ዲጂታል ደህንነት")} title={tx("Learn & know your rights", "ይማሩ፣ መብትዎን ይወቁ")} sub={tx("The same verified library the companion uses. Legal text is shown word-for-word from the cited source.", "አጋዡ የሚጠቀምበት የተረጋገጠ ቤተ-መጽሐፍት። የሕግ ጽሑፍ ከምንጩ ቃል በቃል ይታያል።")} />
+      <PageHead guide="learn" tag="working" eyebrow={tx("Ethiopian law · UN guidance · Digital safety", "የኢትዮጵያ ሕግ · የተ.መ.ድ መመሪያ · ዲጂታል ደህንነት")} title={tx("Learn & know your rights", "ይማሩ፣ መብትዎን ይወቁ")} sub={tx("The same verified library the companion uses.", "አጋዡ የሚጠቀምበት የተረጋገጠ ቤተ-መጽሐፍት።")} />
       <div className="mx-auto max-w-6xl px-4 py-8">
         <div className="flex flex-wrap gap-2">
           {(["all", "digital_safety", "gbv", "legal", "services"] as const).map((d) => (
@@ -97,7 +97,7 @@ export default function Learn() {
           ))}
         </div>
         <Numbers />
-        <p className="mt-6 text-xs text-ink/50">{tx("“Listen” uses your device's built-in voice. Amharic voices aren't installed on every device; human-recorded audio is planned (and Addis AI's Amharic TTS is a candidate integration).", "“ያዳምጡ” የመሣሪያዎን ድምፅ ይጠቀማል። የአማርኛ ድምፅ በሁሉም መሣሪያ ላይኖር ይችላል፤ በሰው የተቀዳ ድምፅ እና የAddis AI የአማርኛ TTS ለወደፊት ታቅደዋል።")}</p>
+        <p className="mt-6 text-xs text-ink/50">{tx("“Listen” uses your device's voice. Amharic voices aren't on every device; human-recorded audio is planned.", "“ያዳምጡ” የመሣሪያዎን ድምፅ ይጠቀማል። የአማርኛ ድምፅ በሁሉም መሣሪያ ላይኖር ይችላል፤ በሰው የተቀዳ ድምፅ ለወደፊት ታቅዷል።")}</p>
       </div>
     </>
   );
@@ -124,7 +124,7 @@ function Numbers() {
     <section className="mt-12 card p-6 md:p-8" aria-labelledby="numbers-h">
       <div className="eyebrow">{tx("By the numbers · Ethiopia", "በቁጥር · ኢትዮጵያ")}</div>
       <h2 id="numbers-h" className="mt-2 text-2xl md:text-3xl font-extrabold">{tx("Harmful beliefs are common, and they can change", "ጎጂ አመለካከቶች የተለመዱ ናቸው፤ ሊቀየሩም ይችላሉ")}</h2>
-      <p className="mt-2 text-ink/70 max-w-3xl">{tx("Share of people aged 15–49 who said a husband is justified in hitting or beating his wife for at least one reason (Ethiopia, 2016). It is much lower where women have more education. These figures measure attitudes, not how often violence happens. Violence is never justified, and never your fault.", "ዕድሜያቸው 15–49 ከሆኑ ሰዎች ባል ሚስቱን ቢያንስ በአንድ ምክንያት መምታቱ ተገቢ ነው ያሉት (ኢትዮጵያ፣ 2016 እ.ኤ.አ.)። ሴቶች ብዙ በተማሩበት በጣም ያነሰ ነው። ይህ አመለካከትን ይለካል እንጂ የጥቃትን መጠን አይደለም። ጥቃት በፍጹም ተገቢ አይደለም፤ የእርስዎም ጥፋት አይደለም።")}</p>
+      <p className="mt-2 text-ink/70 max-w-3xl">{tx("Share of people aged 15–49 who said a husband is justified in hitting his wife for at least one reason (Ethiopia, 2016). These figures measure attitudes, not how often violence happens. Violence is never justified, and never your fault.", "ዕድሜያቸው 15–49 ከሆኑ ሰዎች ባል ሚስቱን ቢያንስ በአንድ ምክንያት መምታቱ ተገቢ ነው ያሉት (ኢትዮጵያ፣ 2016 እ.ኤ.አ.)። ይህ አመለካከትን ይለካል እንጂ የጥቃትን መጠን አይደለም። ጥቃት በፍጹም ተገቢ አይደለም፤ የእርስዎም ጥፋት አይደለም።")}</p>
       <div className="mt-6 grid lg:grid-cols-3 gap-8">
         <div className="space-y-2">
           <h3 className="font-bold">{tx("Where people live", "የመኖሪያ ቦታ")}</h3>
@@ -142,7 +142,7 @@ function Numbers() {
       <div className="mt-5 flex flex-wrap gap-4 text-xs text-ink/55">
         <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-rose" />{tx("Women", "ሴቶች")}</span>
         <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-ink/45" />{tx("Men", "ወንዶች")}</span>
-        <span>{tx("Source: Demographic and Health Surveys (DHS) Program, Ethiopia 2016, from the team's dataset (violence_data.csv).", "ምንጭ፦ የሥነ-ሕዝብና ጤና ጥናት (DHS)፣ ኢትዮጵያ 2016፣ ከቡድኑ የመረጃ ስብስብ (violence_data.csv)።")}</span>
+        <span>{tx("Source: Demographic and Health Surveys (DHS) Program, Ethiopia 2016.", "ምንጭ፦ የሥነ-ሕዝብና ጤና ጥናት (DHS)፣ ኢትዮጵያ 2016።")}</span>
       </div>
     </section>
   );
