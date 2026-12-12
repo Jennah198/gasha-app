@@ -33,12 +33,13 @@ const PATHS: Record<string, string> = {
   translate: "M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.8 3.5-3.2 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   map: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
+  menu: "M4 7h16M4 12h16M4 17h16",
   volume: "M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7",
 };
 
 export function Icon({ name, className = "size-5" }: { name: string; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
       <path d={PATHS[name] ?? PATHS.info} />
     </svg>
   );
@@ -62,14 +63,14 @@ export function PageGuide({ view, className = "max-w-2xl" }: { view: View; class
     how: { en: "How to use it", am: "እንዴት እንደሚጠቀሙበት", om: "Akkamitti itti fayyadamta" },
   };
   return (
-    <aside className={`mt-6 rounded-2xl border-2 border-rose bg-rose/10 p-4 md:p-5 text-[15px] shadow-[0_6px_20px_-8px_rgba(232,51,109,.45)] ${className}`} aria-label={L.how[lang]}>
-      <div className="flex items-start gap-2.5">
-        <span className="size-9 shrink-0 rounded-xl bg-rose text-white grid place-items-center"><Icon name="info" className="size-5" /></span>
+    <aside className={`mt-6 rounded-2xl border border-blush-2 bg-lilac p-5 text-[15px] ${className}`} aria-label={L.how[lang]}>
+      <div className="flex items-start gap-3">
+        <Icon name="info" className="size-5 shrink-0 mt-0.5 text-rose" />
         <div>
-          <div className="text-sm font-extrabold uppercase tracking-wide text-rose">{L.purpose[lang]}</div>
-          <p className="mt-1 font-bold text-ink">{g.purpose[lang]}</p>
-          <div className="mt-3 text-sm font-extrabold uppercase tracking-wide text-rose">{L.how[lang]}</div>
-          <ol className="mt-1 space-y-1 list-decimal pl-5 text-ink/80">
+          <div className="text-[13px] font-medium text-rose">{L.purpose[lang]}</div>
+          <p className="mt-1 font-medium text-ink">{g.purpose[lang]}</p>
+          <div className="mt-4 text-[13px] font-medium text-rose">{L.how[lang]}</div>
+          <ol className="mt-1 space-y-1 list-decimal pl-5 text-ink/75">
             {g.steps.map((s, i) => <li key={i}>{s[lang]}</li>)}
           </ol>
         </div>
@@ -90,7 +91,7 @@ export function PageHead({ title, sub, tag, children, img, imgAlt = "", bg = fal
           <div className="max-w-xl">
             {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
             {tag && <div className="mb-3"><StatusTag kind={tag} /></div>}
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">{title}</h1>
+            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">{title}</h1>
             {sub && <p className="mt-3 text-ink/75 text-lg">{sub}</p>}
             {children}
             {guide && <PageGuide view={guide} />}
@@ -105,7 +106,7 @@ export function PageHead({ title, sub, tag, children, img, imgAlt = "", bg = fal
         <div>
           {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
           {tag && <div className="mb-3"><StatusTag kind={tag} /></div>}
-          <h1 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-extrabold tracking-tight">{title}</h1>
+          <h1 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-semibold tracking-tight">{title}</h1>
           {sub && <p className="mt-3 max-w-2xl text-ink/70 text-lg">{sub}</p>}
           {children}
           {guide && <PageGuide view={guide} />}
@@ -130,7 +131,7 @@ export function SecretInput({ value, onChange, placeholder, autoComplete = "off"
     <div className={`relative ${className}`}>
       <input type={show ? "text" : "password"} autoComplete={autoComplete} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
         className="w-full rounded-xl border border-line px-3 pr-24 h-12 bg-white" spellCheck={false} autoCapitalize="off" />
-      <button type="button" onClick={() => setShow(!show)} aria-pressed={show} className="absolute right-1.5 top-1.5 h-9 px-3 rounded-lg text-sm font-semibold text-rose hover:bg-lilac flex items-center gap-1.5">
+      <button type="button" onClick={() => setShow(!show)} aria-pressed={show} className="absolute right-1.5 top-1.5 h-9 px-3 rounded-lg text-sm font-medium text-rose hover:bg-lilac flex items-center gap-1.5">
         <Icon name={show ? "eyeOff" : "eye"} className="size-4" />{label}
       </button>
     </div>

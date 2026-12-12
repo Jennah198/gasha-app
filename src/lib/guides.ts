@@ -28,21 +28,21 @@ export const GUIDES: Record<View, Guide> = {
     },
     steps: [
       { en: "Choose Telegram, WhatsApp or Screenshots.", am: "ቴሌግራም፣ ዋትስአፕ ወይም ስክሪንሾት ይምረጡ።", om: "Telegram, WhatsApp ykn Suuraa iskiriinii filadhu." },
-      { en: "Export your chat or upload screenshots, following the steps shown.", am: "የሚታዩትን ደረጃዎች በመከተል ቻትዎን ኤክስፖርት ያድርጉ ወይም ስክሪንሾት ይጫኑ።", om: "Tartiiba agarsiifame hordofuun chaatii kee baasi ykn suuraa iskiriinii olkaa'i." },
+      { en: "Follow the steps shown to export your chat or add screenshots.", am: "የሚታዩትን ደረጃዎች በመከተል ቻትዎን ኤክስፖርት ያድርጉ ወይም ስክሪንሾት ይጫኑ።", om: "Tartiiba agarsiifame hordofuun chaatii kee baasi ykn suuraa iskiriinii olkaa'i." },
       { en: "Choose which person is you, then tap Analyse.", am: "ከተሳታፊዎቹ እርስዎ የትኛው እንደሆኑ ይምረጡ፣ ከዚያ “ተንትን” ይንኩ።", om: "Hirmaattota keessaa ati kam akka taate filadhu, achi “Xiinxali” tuqi." },
       { en: "Read each finding and save the ones that matter to your vault.", am: "እያንዳንዱን ግኝት ያንብቡ፣ አስፈላጊዎቹን ወደ ማስቀመጫዎ ያስቀምጡ።", om: "Argannoo hunda dubbisi, kanneen barbaachisan kuusaa keetti olkaa'i." },
     ],
   },
   vault: {
     purpose: {
-      en: "A private place to keep your evidence: screenshots, voice, videos, documents, notes and findings.",
-      am: "ማስረጃዎን የሚያስቀምጡበት የግል ቦታ፦ ስክሪንሾት፣ ድምፅ፣ ቪዲዮ፣ ሰነድ፣ ማስታወሻና ግኝቶች።",
-      om: "Bakka dhuunfaa ragaa kee itti kuufattu: suuraa iskiriinii, sagalee, viidiyoo, sanadoota, yaadannoo fi argannoo.",
+      en: "A private place to keep your evidence, notes and findings.",
+      am: "ማስረጃዎን፣ ማስታወሻዎንና ግኝቶችዎን የሚያስቀምጡበት የግል ቦታ።",
+      om: "Bakka dhuunfaa ragaa, yaadannoo fi argannoo kee itti kuufattu.",
     },
     steps: [
       { en: "Tap “Add screenshots, voice, video or files”, or write a note about what happened.", am: "“ስክሪንሾት፣ ድምፅ፣ ቪዲዮ ወይም ፋይል ጨምር” ይንኩ፣ ወይም የሆነውን በማስታወሻ ይጻፉ።", om: "“Suuraa iskiriinii, sagalee, viidiyoo ykn faayilii dabali” tuqi, ykn waan raawwatame yaadannoon barreessi." },
       { en: "Add the date it happened and a label, so your items stay in order.", am: "ዕቃዎችዎ በቅደም ተከተል እንዲቆዩ የሆነበትን ቀንና መለያ ይጨምሩ።", om: "Wantoonni kee tartiibaan akka turaniif guyyaa itti raawwatame fi mallattoo dabali." },
-      { en: "When you need to share, tick items and export a PDF or Word report.", am: "ማጋራት ሲፈልጉ ዕቃዎቹን ምልክት አድርገው የPDF ወይም የWord ሪፖርት ኤክስፖርት ያድርጉ።", om: "Yeroo qooduu barbaaddu wantoota mallatteessiitii gabaasa PDF ykn Word baasi." },
+      { en: "To share, tick items and export a PDF or Word report.", am: "ማጋራት ሲፈልጉ ዕቃዎቹን ምልክት አድርገው የPDF ወይም የWord ሪፖርት ኤክስፖርት ያድርጉ።", om: "Yeroo qooduu barbaaddu wantoota mallatteessiitii gabaasa PDF ykn Word baasi." },
     ],
   },
   companion: {
@@ -65,7 +65,7 @@ export const GUIDES: Record<View, Guide> = {
     },
     steps: [
       { en: "Browse the list, or tap “Use my location” to sort by distance.", am: "ዝርዝሩን ይመልከቱ፣ ወይም በርቀት ለመደርደር “አካባቢዬን ተጠቀም” ይንኩ።", om: "Tarree ilaali, ykn fageenyaan tartiibessuuf “Bakka koo fayyadami” tuqi." },
-      { en: "Check each listing's source and whether it has been verified.", am: "የእያንዳንዱን ምንጭና የተረጋገጠ መሆኑን ይመልከቱ።", om: "Madda tokkoon tokkoo isaa fi mirkanaa'uu isaa ilaali." },
+      { en: "Check each listing's source and verification status.", am: "የእያንዳንዱን ምንጭና የተረጋገጠ መሆኑን ይመልከቱ።", om: "Madda tokkoon tokkoo isaa fi mirkanaa'uu isaa ilaali." },
       { en: "Tap “Directions”, and call ahead before you go if you can.", am: "“አቅጣጫ” ይንኩ፣ ከቻሉም ከመሄድዎ በፊት ይደውሉ።", om: "“Kallattii” tuqi, yoo dandeessee osoo hin deemin dura bilbili." },
     ],
   },
@@ -76,7 +76,7 @@ export const GUIDES: Record<View, Guide> = {
       om: "Waa'ee mirga kee, nageenya dijitaalaa fi miidhaa madda mirkanaa'e irraa baradhu.",
     },
     steps: [
-      { en: "Pick a topic: digital safety, your rights, understanding abuse or services.", am: "ርዕስ ይምረጡ፦ ዲጂታል ደህንነት፣ መብትዎ፣ ጥቃትን መረዳት ወይም አገልግሎቶች።", om: "Mata duree filadhu: nageenya dijitaalaa, mirga kee, miidhaa hubachuu ykn tajaajila." },
+      { en: "Pick a topic.", am: "ርዕስ ይምረጡ።", om: "Mata duree filadhu." },
       { en: "Open an item to read it. Legal text is shown word for word, with its source.", am: "ለማንበብ አንዱን ይክፈቱ። የሕግ ጽሑፍ ቃል በቃል ከምንጩ ጋር ይታያል።", om: "Dubbisuuf tokko bani. Barreeffamni seeraa jecha jechaan madda isaa waliin agarsiifama." },
       { en: "Tap “Listen” to hear it read aloud.", am: "ጮክ ብሎ እንዲነበብልዎ “ያዳምጡ” ይንኩ።", om: "Sagaleen akka siif dubbifamuuf “Dhaggeeffadhu” tuqi." },
     ],

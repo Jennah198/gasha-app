@@ -2,6 +2,18 @@
 // (updated 16 Dec 2025) and EWLA's own site. Coordinates are from OpenStreetMap
 // (Nominatim, queried 2026-12-05). A place with no OSM match has no pin rather than a guessed one.
 // Every entry still needs direct verification with the institution before a real pilot.
+// As of this file, no entry has been verified: none carries a `verified` record.
+// How to verify and record results: docs/directory-verification.md.
+
+/** One direct check with the institution. `by` is a role (e.g. "Gasha field officer"), never a personal name. */
+export interface Verification {
+  on: string; // ISO date, yyyy-mm-dd
+  method: "phone" | "in_person" | "email";
+  by: string;
+  hours?: string;
+  notes?: string;
+}
+
 export interface Place {
   id: string;
   name_en: string;
@@ -16,7 +28,8 @@ export interface Place {
   phone: string | null;
   source: string;
   source_url: string;
-  verification: "listed_by_source_unverified_locally" | "pending";
+  verification: "listed_by_source_unverified_locally" | "pending" | "verified_by_phone";
+  verified?: Verification;
   coords_source: string | null;
 }
 

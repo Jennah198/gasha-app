@@ -83,7 +83,7 @@ export default function ReadAloud() {
       });
       if (!ok) {
         // No online voice for this language: read it with the device's default voice instead.
-        setNote(tx("No voice for this language on this device. Reading with the default voice.", "በዚህ መሣሪያ ለዚህ ቋንቋ ድምፅ የለም። በነባሪው ድምፅ እያነበበ ነው።"));
+        setNote(tx("No voice for this language here. Using the default voice.", "ለዚህ ቋንቋ ድምፅ የለም። በነባሪው ድምፅ እያነበበ ነው።"));
         await new Promise<void>((res) => { const u = new SpeechSynthesisUtterance(part); u.rate = rate; u.onend = () => res(); u.onerror = () => res(); speechSynthesis.speak(u); });
       }
     }
@@ -139,13 +139,13 @@ export default function ReadAloud() {
 
   return (
     <>
-      <button onClick={on ? stop : start} className={`h-10 px-3 rounded-full text-sm font-bold flex items-center gap-1.5 border transition ${on ? "bg-rose text-white border-rose" : "border-blush-2 text-rose hover:bg-lilac"}`} aria-pressed={on} title={tx("Read this page aloud", "ይህን ገጽ አንብብልኝ")}>
-        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" /></svg>
+      <button onClick={on ? stop : start} className={`h-10 px-3 rounded-[10px] text-sm font-medium flex items-center gap-1.5 border transition-colors ${on ? "bg-ink text-white border-ink" : "border-line-2 text-ink/75 hover:bg-raised hover:text-ink"}`} aria-pressed={on} title={tx("Read this page aloud", "ይህን ገጽ አንብብልኝ")}>
+        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" /></svg>
         <span className="hidden xl:inline">{on ? tx("Stop", "አቁም") : tx("Read to me", "አንብብልኝ")}</span>
       </button>
       {/* Portalled to <body>: the header's backdrop blur would otherwise make "fixed" relative to the header. */}
       {on && createPortal(
-        <div className="fixed z-50 bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 w-[min(94vw,520px)] rounded-3xl bg-ink text-white shadow-2xl p-3" data-noread role="region" aria-label={tx("Reading controls", "የንባብ መቆጣጠሪያ")}>
+        <div className="fixed z-50 bottom-24 xl:bottom-6 left-1/2 -translate-x-1/2 w-[min(94vw,520px)] rounded-3xl bg-ink text-white shadow-2xl p-3" data-noread role="region" aria-label={tx("Reading controls", "የንባብ መቆጣጠሪያ")}>
           <div className="flex items-center gap-2">
             <button className="size-11 rounded-full bg-white/10 grid place-items-center" onClick={() => void run(Math.max(0, idx.current - 1))} aria-label={tx("Previous", "ቀዳሚ")}>⏮</button>
             <button className="size-12 rounded-full bg-blush text-ink grid place-items-center text-lg" onClick={toggle} aria-label={paused ? tx("Resume", "ቀጥል") : tx("Pause", "ለአፍታ አቁም")}>{paused ? "▶" : "⏸"}</button>

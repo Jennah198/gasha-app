@@ -13,15 +13,23 @@ export const seed = () => ensureSeeded(seedPosts);
 // Rate limit: salted hash of the client IP, kept in memory only, never stored or logged.
 const SALT = randomBytes(16).toString("hex");
 const hits = new Map<string, number[]>();
-export function rateLimited(req: Request, max = 6, windowMs = 60_000) {
+const fails = new Map<string, number[]>();
+function recent(map: Map<string, number[]>, req: Request, windowMs: number) {
   const ip = (req.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
   const k = sha(SALT + ip);
   const now = Date.now();
-  const list = (hits.get(k) ?? []).filter((t) => now - t < windowMs);
-  list.push(now);
-  hits.set(k, list);
-  if (hits.size > 5000) hits.clear();
+  const list = (map.get(k) ?? []).filter((t) => now - t < windowMs);
+  map.set(k, list);
+  if (map.size > 5000) { map.clear(); map.set(k, list); }
+  return list;
+}
+export function rateLimited(req: Request, max = 6, windowMs = 60_000) {
+  const list = recent(hits, req, windowMs);
+  list.push(Date.now());
   return list.length > max;
 }
+/** Failed-auth limiter: counts only what recordFailure records, so successful calls never use it up. */
+export const failedTooOften = (req: Request, max: number, windowMs: number) => recent(fails, req, windowMs).length >= max;
+export const recordFailure = (req: Request, windowMs: number) => recent(fails, req, windowMs).push(Date.now());
 
 export const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { "cache-control": "no-store" } });

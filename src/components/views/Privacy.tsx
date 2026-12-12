@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useTx } from "@/lib/i18n";
-import { pinProblem, setPin } from "@/lib/lock";
+import { needsStrongerPin, pinProblem, setPin } from "@/lib/lock";
 import { PageHead, SecretInput } from "../ui";
 
 export default function Privacy() {
@@ -34,11 +34,11 @@ export default function Privacy() {
         <div className="grid md:grid-cols-2 gap-4">
           <div className="card p-5">
             <h2 className="font-bold">{tx("What quick exit can't do", "ፈጥኖ ውጣ የማይችለው")}</h2>
-            <p className="mt-2 text-sm text-ink/70">{tx("It clears this session and shows the calculator. It can't erase browser history entries made elsewhere, downloads, screenshots, network logs, or anything on other devices. Use a private/incognito window for extra protection if that is safe for you.", "ይህን ክፍለ ጊዜ አጽድቶ ካልኩሌተሩን ያሳያል። በሌላ ቦታ የተሰራ የብራውዘር ታሪክን፣ ዳውንሎዶችን፣ ስክሪንሾቶችን ወይም የኔትወርክ መዝገቦችን ማጥፋት አይችልም።")}</p>
+            <p className="mt-2 text-sm text-ink/70">{tx("It clears this session and shows the calculator. It can't erase other browser history, downloads, screenshots, network logs or anything on other devices. If it is safe for you, also use a private/incognito window.", "ይህን ክፍለ ጊዜ አጽድቶ ካልኩሌተሩን ያሳያል። በሌላ ቦታ የተሰራ የብራውዘር ታሪክን፣ ዳውንሎዶችን፣ ስክሪንሾቶችን ወይም የኔትወርክ መዝገቦችን ማጥፋት አይችልም።")}</p>
           </div>
           <div className="card p-5">
             <h2 className="font-bold">{tx("Hackathon prototype status", "የሃካቶን ፕሮቶታይፕ ሁኔታ")}</h2>
-            <p className="mt-2 text-sm text-ink/70">{tx("No accounts by design. The production design (accounts, server-side encrypted vault, key recovery, partner referrals) is deferred until legal review against Ethiopia's Personal Data Protection Proclamation No. 1321/2024, a privacy impact assessment, and GBV-specialist review. All demo chats are synthetic.", "ሆን ተብሎ አካውንት የለም። የምርት ንድፉ (አካውንቶች፣ የተመሰጠረ ማስቀመጫ፣ ሪፈራሎች) በአዋጅ ቁ. 1321/2016 መሠረት የሕግ ግምገማ እስኪደረግ ተላልፏል።")}</p>
+            <p className="mt-2 text-sm text-ink/70">{tx("No accounts by design. Accounts, a server-side vault, key recovery and partner referrals wait for legal review under Ethiopia's Personal Data Protection Proclamation No. 1321/2024, a privacy impact assessment and GBV-specialist review. All demo chats are synthetic.", "ሆን ተብሎ አካውንት የለም። የምርት ንድፉ (አካውንቶች፣ የተመሰጠረ ማስቀመጫ፣ ሪፈራሎች) በአዋጅ ቁ. 1321/2016 መሠረት የሕግ ግምገማ እስኪደረግ ተላልፏል።")}</p>
           </div>
         </div>
       </div>
@@ -52,23 +52,27 @@ function PasscodeCard() {
   const [a, setA] = useState("");
   const [b, setB] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [nudge, setNudge] = useState(needsStrongerPin);
   // Calculator keys only: map keyboard symbols to the calculator's own characters.
   const norm = (s: string) => s.replace(/-/g, "−").replace(/\*/g, "×").replace(/\//g, "÷").replace(/\s/g, "");
   return (
     <section className="card p-6 max-w-xl">
       <h2 className="font-bold text-lg">{tx("Change passcode", "የይለፍ ኮድ ቀይር")}</h2>
       <p className="mt-1 text-sm text-ink/65">{tx("The calculator opens this app only after your passcode and =. It is stored on this device as a salted hash, never sent anywhere. If you forget it, clearing this site's data in your browser resets it (and removes the encrypted vault on this device).", "ካልኩሌተሩ ይህን መተግበሪያ የሚከፍተው የይለፍ ኮድዎን ጽፈው = ሲጫኑ ብቻ ነው። በዚህ መሣሪያ እንደ ሃሽ ይቀመጣል፤ የትም አይላክም። ከረሱት የዚህን ድረ-ገጽ ዳታ በብራውዘርዎ ማጽዳት ያስጀምረዋል (በዚህ መሣሪያ ያለውን የተመሰጠረ ማስቀመጫም ያጠፋል)።")}</p>
+      {nudge && <p role="note" className="mt-3 rounded-xl bg-amber/15 p-3 text-sm text-[#8a5800]">{tx("Your passcode is short or easy to guess. Consider changing it to a stronger one below.", "የይለፍ ኮድዎ አጭር ወይም በቀላሉ የሚገመት ነው። ከታች በጠንካራ ኮድ ቢቀይሩት ይመረጣል።")}</p>}
       <form className="mt-4 space-y-2" onSubmit={async (e) => {
         e.preventDefault();
         const p = norm(a);
-        if (pinProblem(p)) return setMsg({ ok: false, text: tx("Use 4–12 keys with at least one number and one symbol (+ − × ÷ . %).", "ቢያንስ አንድ ቁጥርና አንድ ምልክት (+ − × ÷ . %) ያለው 4–12 ቁልፍ ይጠቀሙ።") });
+        const problem = pinProblem(p);
+        if (problem === "weak") return setMsg({ ok: false, text: tx("Too easy to guess. Avoid the example, repeats and runs like 123456.", "በቀላሉ ሊገመት ይችላል። ምሳሌውን፣ ድግግሞሽንና እንደ 123456 ያሉ ተከታታይ ቁጥሮችን ያስወግዱ።") });
+        if (problem) return setMsg({ ok: false, text: tx("Use 6–12 keys with at least one number and one symbol (+ − × ÷ . %).", "ቢያንስ አንድ ቁጥርና አንድ ምልክት (+ − × ÷ . %) ያለው 6–12 ቁልፍ ይጠቀሙ።") });
         if (p !== norm(b)) return setMsg({ ok: false, text: tx("The two passcodes don't match.", "ሁለቱ ኮዶች አይመሳሰሉም።") });
-        await setPin(p); setA(""); setB("");
+        await setPin(p); setA(""); setB(""); setNudge(false);
         setMsg({ ok: true, text: tx("Passcode changed.", "የይለፍ ኮዱ ተቀይሯል።") });
       }}>
         <SecretInput value={a} onChange={setA} placeholder={tx("New passcode", "አዲስ የይለፍ ኮድ")} autoComplete="new-password" />
         <SecretInput value={b} onChange={setB} placeholder={tx("Repeat new passcode", "አዲሱን ኮድ ይድገሙ")} autoComplete="new-password" />
-        <p className="text-xs text-ink/50">{tx("Numbers + at least one of + − × ÷ . %, 4–12 keys, e.g. 25+19", "ቁጥሮች + ቢያንስ አንድ ከ + − × ÷ . %፣ 4–12 ቁልፎች፣ ለምሳሌ 25+19")}</p>
+        <p className="text-xs text-ink/50">{tx("Numbers + at least one of + − × ÷ . %, 6–12 keys, no repeats or runs, e.g. 25+19×7", "ቁጥሮች + ቢያንስ አንድ ከ + − × ÷ . %፣ 6–12 ቁልፎች፣ ድግግሞሽና ተከታታይ ቁጥር የሌለው፣ ለምሳሌ 25+19×7")}</p>
         <button className="btn btn-dark">{tx("Save passcode", "ኮዱን አስቀምጥ")}</button>
         {msg && <p role="status" className={`text-sm font-semibold ${msg.ok ? "text-[#11785d]" : "text-rose"}`}>{msg.text}</p>}
       </form>
