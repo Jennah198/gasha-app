@@ -175,9 +175,43 @@ export async function destroyDeviceVault() {
   set({ mode: "session", locked: false });
 }
 
+// ------------------------------------------------------ My space lock ----
+// The vault has no lock of its own: its key is derived from the secret that opens My space
+// (PIN, pattern or password). The secret is kept in memory only, and only while an older vault,
+// saved under a different secret, still needs reopening.
+let pending: string | null = null;
+
+/** Called when My space unlocks. Opens the saved vault, or starts one, with the lock secret. */
+export async function openWithLock(secret: string): Promise<"opened" | "created" | "older"> {
+  if (await hasDeviceVault()) {
+    if (await unlockDeviceVault(secret)) return "opened";
+    pending = secret;
+    set({ locked: true });
+    return "older";
+  }
+  await enableDeviceVault(secret);
+  return "created";
+}
+
+/** Reopens a vault saved under an older lock or passphrase, then moves it to the current lock. */
+export async function openOlderVault(oldSecret: string) {
+  if (!(await unlockDeviceVault(oldSecret))) return false;
+  if (pending) await enableDeviceVault(pending);
+  pending = null;
+  return true;
+}
+
+/** Gives up on an older vault: erases it and starts a fresh one under the current lock. */
+export async function eraseOlderVault() {
+  await destroyDeviceVault();
+  if (pending) await enableDeviceVault(pending);
+  pending = null;
+}
+
 /** Quick exit: drop the key and everything in memory. The encrypted blob (if any) stays locked at rest. */
 export function lockAndClear() {
   key = null;
+  pending = null;
   blobs.clear();
   state = { items: [], referrals: [], mode: "session", locked: false };
   emit();

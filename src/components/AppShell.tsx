@@ -1,7 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LANGS, useI18n, useTx, type Key } from "@/lib/i18n";
-import { useVault } from "@/lib/vault";
+import { openWithLock, useVault } from "@/lib/vault";
 import { NavCtx, PRIVATE, PUBLIC, type View } from "./nav";
 import PrivateGate from "./PrivateGate";
 import { removeLock } from "@/lib/applock";
@@ -24,6 +24,28 @@ const LinkCheck = dynamic(() => import("./views/LinkCheck"), { loading });
 const Privacy = dynamic(() => import("./views/Privacy"), { loading });
 import { OfflineBanner } from "./Offline";
 
+// Offline: once the shell is up, download every view (and the map library) in the background so the
+// service worker caches them. After that the whole app opens without internet; only things that
+// truly need it (chat with AI, community, maps, videos, sign-in) ask for a connection.
+const VIEWS = [() => import("./views/Home"), () => import("./views/Support"), () => import("./views/LinkCheck"), () => import("./views/Learn"), () => import("./views/Privacy"),
+  () => import("./views/Analyze"), () => import("./views/Vault"), () => import("./views/Companion"), () => import("./views/Community"), () => import("./views/SafeRoute"),
+  () => import("leaflet"), () => import("leaflet/dist/leaflet.css")];
+function useWarmOffline() {
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production" || !navigator.onLine) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 2000));
+    const id = idle(async () => {
+      for (const load of VIEWS) await load().catch(() => {});
+      // Files fetched before the worker took control on a first visit: hand their URLs over.
+      const reg = await navigator.serviceWorker?.ready;
+      reg?.active?.postMessage({ type: "cache-urls", urls: performance.getEntriesByType("resource").map((e) => e.name) });
+    });
+    return () => (window.cancelIdleCallback ?? clearTimeout)(id as number);
+  }, []);
+}
+
 const NAV: { v: View; k: Key; icon: string }[] = [
   { v: "support", k: "nav_support", icon: "phone" },
   { v: "link", k: "nav_link", icon: "link" },
@@ -37,6 +59,7 @@ const NAV: { v: View; k: Key; icon: string }[] = [
 const item = (v: View) => NAV.find((n) => n.v === v)!;
 
 export default function AppShell({ onExit }: { onExit: () => void }) {
+  useWarmOffline();
   const [view, setView] = useState<View>("home");
   const [intent, setIntent] = useState<string | null>(null);
   const { t, lang, setLang } = useI18n();
@@ -69,19 +92,12 @@ export default function AppShell({ onExit }: { onExit: () => void }) {
             </nav>
             <div className="ml-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
               <ReadAloud />
-              {/* Narrow phones: a compact native picker so the header never pushes Quick exit off screen. */}
-              <select value={lang} onChange={(e) => setLang(e.target.value as typeof lang)} aria-label="Language / ቋንቋ / Afaan"
-                className="min-[400px]:hidden h-10 rounded-[10px] border border-line-2 bg-white px-2.5 text-sm font-medium text-ink">
-                {LANGS.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
-              </select>
-              <div className="hidden min-[400px]:flex h-10 rounded-[10px] border border-line-2 bg-white p-1" role="radiogroup" aria-label="Language / ቋንቋ / Afaan">
-                {LANGS.map((l) => (
-                  <button key={l.id} role="radio" aria-checked={lang === l.id} title={l.name} onClick={() => setLang(l.id)}
-                    className={`px-2.5 sm:px-3 rounded-md text-xs sm:text-sm font-medium transition-colors ${lang === l.id ? "bg-blush text-ink" : "text-ink/55 hover:text-ink"}`}>
-                    {l.label}
-                  </button>
-                ))}
-              </div>
+              <label className="relative h-10 rounded-[10px] border border-line-2 bg-white flex items-center gap-1.5 ps-2.5 pe-2 text-sm font-medium text-ink">
+                <Icon name="globe" className="size-4 text-ink/50" />
+                <select value={lang} onChange={(e) => setLang(e.target.value as typeof lang)} aria-label="Language / ቋንቋ / Afaan / Luqadda" className="appearance-none bg-transparent pe-1 outline-none cursor-pointer">
+                  {LANGS.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+                </select>
+              </label>
               <button onClick={onExit} className="h-10 px-3 sm:px-4 rounded-[10px] bg-rose text-white text-sm font-semibold whitespace-nowrap hover:bg-ink transition-colors flex items-center gap-1.5" title={t("quickExitHint")}>
                 <Icon name="x" className="size-4" /> {t("quickExit")}
               </button>
@@ -108,7 +124,7 @@ export default function AppShell({ onExit }: { onExit: () => void }) {
         )}
 
         <main className="fade-in" key={inPrivate && !unlocked ? "gate" : view}>
-          {inPrivate && !unlocked ? <PrivateGate onUnlock={() => setUnlocked(true)} /> : (
+          {inPrivate && !unlocked ? <PrivateGate onUnlock={(secret) => { void openWithLock(secret); setUnlocked(true); }} /> : (
             <>
               {view === "home" && <Home />}
               {view === "analyze" && <Analyze />}

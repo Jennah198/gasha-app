@@ -1,18 +1,30 @@
 "use client";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { OM } from "./om";
+import { AA, SO, TI } from "./langs";
 import { savePrefLang } from "./lock";
 
-export type Lang = "am" | "en" | "om";
+export type Lang = "am" | "om" | "ti" | "so" | "aa" | "en";
+/** Languages with full copy. The others fall back: Tigrinya to Amharic (same script), Somali and Afar to English. */
+export type BaseLang = "am" | "om" | "en";
+export const FALLBACK: Record<Lang, BaseLang> = { am: "am", om: "om", en: "en", ti: "am", so: "en", aa: "en" };
 export const LANGS: { id: Lang; label: string; name: string }[] = [
   { id: "am", label: "አማ", name: "አማርኛ" },
   { id: "om", label: "OM", name: "Afaan Oromoo" },
+  { id: "ti", label: "ትግ", name: "ትግርኛ" },
+  { id: "so", label: "SO", name: "Soomaali" },
+  { id: "aa", label: "AA", name: "Qafaraf" },
   { id: "en", label: "EN", name: "English" },
 ];
+/** BCP 47 tags for speech and lang attributes. */
+export const BCP47: Record<Lang, string> = { am: "am-ET", om: "om-ET", ti: "ti-ET", so: "so-ET", aa: "aa-ET", en: "en-US" };
+export type Text = { en: string; am: string } & Partial<Record<Lang, string>>;
+/** Picks a language from a text object, following the fallback. */
+export const inLang = (o: Partial<Record<Lang, string>> & { en: string }, lang: Lang) => o[lang] ?? MAPS[lang]?.[o.en] ?? o[FALLBACK[lang]] ?? o.en;
 
 // Amharic and Afaan Oromo UI copy was drafted for the prototype. Both need native-speaker and
 // GBV-specialist review before any pilot.
-const D = {
+const D: Record<string, Text> = {
   brand: { en: "Gasha", am: "ጋሻ" , om: "Gaashaa" },
   tagline: { en: "Your private shield against digital abuse", am: "ከዲጂታል ጥቃት የግል ጋሻዎ" , om: "Gaachana dhuunfaa miidhaa dijitaalaa irraa" },
   quickExit: { en: "Quick exit", am: "ፈጥኖ ውጣ" , om: "Ariitiin ba'i" },
@@ -73,28 +85,35 @@ const D = {
   delete_all: { en: "Delete everything", am: "ሁሉንም አጥፋ" , om: "Hunda haqi" },
   refer: { en: "Prepare a referral", am: "ሪፈራል አዘጋጅ" , om: "Ergiinsa qopheessi" },
   check: { en: "Check link", am: "ሊንክ ፈትሽ" , om: "Liinkii qori" },
-} as const;
+};
 
 export type Key = keyof typeof D;
 
-const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: Key) => string }>({
+const Ctx = createContext<{ lang: Lang; base: BaseLang; setLang: (l: Lang) => void; t: (k: Key) => string }>({
   lang: "am",
+  base: "am",
   setLang: () => {},
-  t: (k) => D[k].en,
+  t: (k) => D[k]?.en ?? String(k),
 });
 
 export function I18nProvider({ children, initial = "am" }: { children: ReactNode; initial?: Lang }) {
   const [lang, setLangState] = useState<Lang>(initial);
   // The chosen language becomes the default the next time the passcode is entered.
   const setLang = (l: Lang) => { setLangState(l); savePrefLang(l); };
-  return <Ctx.Provider value={{ lang, setLang, t: (k) => D[k][lang] }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ lang, base: FALLBACK[lang], setLang, t: (k) => (!D[k] ? String(k) : lang === "om" ? (D[k].om ?? D[k].en) : txIn(lang, D[k].en, D[k].am)) }}>{children}</Ctx.Provider>;
 }
 
 export const useI18n = () => useContext(Ctx);
-/** Inline helper: tx(english, amharic). Afaan Oromo is looked up by the English string (src/lib/om.ts), falling back to English. */
+const MAPS: Partial<Record<Lang, Record<string, string>>> = { om: OM, ti: TI, so: SO, aa: AA };
+/** tx(english, amharic) for any language: other languages are looked up by the English string, then follow FALLBACK. */
+export function txIn(lang: Lang, en: string, am: string) {
+  if (lang === "am") return am;
+  if (lang === "en") return en;
+  return MAPS[lang]?.[en] ?? (FALLBACK[lang] === "am" ? am : FALLBACK[lang] === "om" ? (OM[en] ?? en) : en);
+}
 export const useTx = () => {
   const { lang } = useI18n();
-  return (en: string, am: string) => (lang === "am" ? am : lang === "om" ? (OM[en] ?? en) : en);
+  return (en: string, am: string) => txIn(lang, en, am);
 };
 
 /** Picks obj[`${field}_${lang}`], falling back to English, e.g. pick(entry, "title"). */
@@ -102,6 +121,6 @@ export function usePick() {
   const { lang } = useI18n();
   return <T extends object>(obj: T, field: string): string => {
     const o = obj as Record<string, unknown>;
-    return (o[`${field}_${lang}`] as string | undefined) ?? (o[`${field}_en`] as string);
+    return (o[`${field}_${lang}`] as string | undefined) ?? (o[`${field}_${FALLBACK[lang]}`] as string | undefined) ?? (o[`${field}_en`] as string);
   };
 }

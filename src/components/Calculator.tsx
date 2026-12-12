@@ -5,7 +5,7 @@
 //  - After that: a fully working calculator. Typing the passcode and pressing "=" opens the app.
 //    A wrong passcode just calculates, so nothing reveals that there is anything behind it.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LANGS, type Lang } from "@/lib/i18n";
+import { inLang, LANGS, type Lang } from "@/lib/i18n";
 import { checkPin, hasPin, PIN_MAX, pinProblem, pinStrength, prefLang, setPin } from "@/lib/lock";
 
 type Op = "+" | "−" | "×" | "÷" | null;
@@ -18,8 +18,8 @@ const KEYS: { k: string; kind: "fn" | "op" | "num"; wide?: boolean }[] = [
 ];
 
 // Setup copy is shown before the person has picked a language, in all three.
-const COPY = {
-  create: { am: "የይለፍ ኮድ ይፍጠሩ", om: "Koodii iccitii uumi", en: "Create your passcode" },
+const COPY: Record<string, { en: string } & Partial<Record<Lang, string>>> = {
+  create: { am: "የይለፍ ኮድ ይፍጠሩ", om: "Koodii iccitii uumi", en: "Create your passcode", ti: "ናይ ምሕላፍ ኮድ ፍጠሩ", so: "Samee koodkaaga sirta ah" },
   confirm: { am: "ለማረጋገጥ ኮዱን እንደገና ይጻፉ፣ ከዚያ =", om: "Mirkaneessuuf koodii irra deebi'ii barreessi, achi =", en: "Type it again to confirm, then =" },
   mismatch: { am: "አልተመሳሰሉም። እንደገና ይጀምሩ።", om: "Wal hin simne. Irra deebi'ii jalqabi.", en: "They didn't match. Start again." },
   short: { am: "ቢያንስ 6 ቁልፎች ያስፈልጋሉ።", om: "Yoo xiqqaate furtuu 6 barbaachisa.", en: "Use at least 6 keys." },
@@ -39,10 +39,13 @@ const STRENGTH = {
 };
 
 // First-run steps, in the language picked on the switch. The current step is highlighted.
-const STEPS: Record<Lang, string>[] = [
-  { am: "6–16 ቁልፎችን ይጻፉ። ሁለት ምልክቶችን ጎን ለጎን ያካትቱ።", om: "Furtuu 6–16 barreessi. Mallattoo lama walitti aansee galchi.", en: "Type 6–16 keys. Include two symbols side by side." },
-  { am: "= ይጫኑ፣ እንደገና ይጻፉት፣ ደግመው = ይጫኑ።", om: "= tuqi, irra deebi'ii barreessi, ammas = tuqi.", en: "Press =, type it again, then press = again." },
-  { am: "በሚቀጥለው ጊዜ፦ ኮድዎን ጽፈው = ሲጫኑ ይከፈታል።", om: "Yeroo itti aanu: koodii kee barreessiitii = tuqi, ni banama.", en: "Next time: type your passcode and press = to open." },
+const STEPS: ({ en: string } & Partial<Record<Lang, string>>)[] = [
+  { am: "6–16 ቁልፎችን ይጻፉ። ሁለት ምልክቶችን ጎን ለጎን ያካትቱ።", om: "Furtuu 6–16 barreessi. Mallattoo lama walitti aansee galchi.", en: "Type 6–16 keys. Include two symbols side by side.",
+    ti: "6–16 መፋትሕ ጽሓፉ። ክልተ ምልክታት ጎን ንጎን ኣእትዉ።", so: "Qor 6–16 fure. Ku dar laba calaamadood oo is ag yaal.", aa: "6–16 furtu uktub. Nammay astooti itta-garil culus." },
+  { am: "= ይጫኑ፣ እንደገና ይጻፉት፣ ደግመው = ይጫኑ።", om: "= tuqi, irra deebi'ii barreessi, ammas = tuqi.", en: "Press =, type it again, then press = again.",
+    ti: "= ጠውቑ፣ ደጊምኩም ጽሓፉዎ፣ ከምብሓድሽ = ጠውቑ።", so: "Riix =, mar kale qor, kadib riix = mar kale.", aa: "= qabis, qagis uktub, tokkel = qabis." },
+  { am: "በሚቀጥለው ጊዜ፦ ኮድዎን ጽፈው = ሲጫኑ ይከፈታል።", om: "Yeroo itti aanu: koodii kee barreessiitii = tuqi, ni banama.", en: "Next time: type your passcode and press = to open.",
+    ti: "ኣብ ዝቕጽል ግዜ፦ ኮድኩም ጽሒፍኩም = ምስ ጠወቕኩም ይኽፈት።", so: "Marka xigta: qor koodkaaga oo riix = si uu u furmo.", aa: "Tama gedda: kood uktub, = qabtek fakkimta." },
 ];
 // Shown as keycaps. pinProblem rejects it, so nobody can copy it as their passcode.
 const EXAMPLE = ["5", "8", "−", "−", "3", "0", "2", "+", "1", "7"];
@@ -138,12 +141,10 @@ export default function Calculator({ onUnlock }: { onUnlock: (lang: Lang) => voi
         {setup && (
           <div className="mb-3 rounded-3xl bg-[#1c1c1e] p-4" aria-live="polite">
             <div className="flex items-center justify-between gap-2">
-              <h1 className="font-semibold text-[17px]">{mode === "setup" ? COPY.create[lang] : COPY.confirm[lang]}</h1>
-              <div className="flex rounded-full bg-black/60 p-0.5" role="radiogroup" aria-label="Language">
-                {LANGS.map((l) => (
-                  <button key={l.id} role="radio" aria-checked={lang === l.id} onClick={() => setLang(l.id)} className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${lang === l.id ? "bg-[#FFC5D3] text-black" : "text-white/60"}`}>{l.label}</button>
-                ))}
-              </div>
+              <h1 className="font-semibold text-[17px]">{mode === "setup" ? inLang(COPY.create, lang) : inLang(COPY.confirm, lang)}</h1>
+              <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language" className="shrink-0 rounded-full bg-black/60 text-white text-[12px] font-semibold px-2.5 h-7 outline-none">
+                {LANGS.map((l) => <option key={l.id} value={l.id} className="text-black">{l.name}</option>)}
+              </select>
             </div>
             <ol lang={lang} className="mt-3 space-y-2 text-[14px] leading-snug">
               {STEPS.map((st, i) => {
@@ -151,7 +152,7 @@ export default function Calculator({ onUnlock }: { onUnlock: (lang: Lang) => voi
                 return (
                   <li key={i} className={`flex gap-2.5 ${now ? "text-white" : "text-white/45"}`}>
                     <span aria-hidden="true" className={`grid place-items-center size-5 shrink-0 rounded-full text-[11px] font-semibold tabular-nums ${now ? "bg-[#ff9f0a] text-white" : "bg-[#333333] text-white/60"}`}>{i + 1}</span>
-                    <span>{st[lang]}</span>
+                    <span>{inLang(st, lang)}</span>
                   </li>
                 );
               })}
@@ -162,19 +163,19 @@ export default function Calculator({ onUnlock }: { onUnlock: (lang: Lang) => voi
                 return <span key={i} aria-hidden="true" className={`grid place-items-center size-6 rounded-full text-[13px] ${pair ? "bg-[#ff9f0a] text-white" : "bg-[#333333] text-white/80"}`}>{k}</span>;
               })}
             </div>
-            <p className="mt-3 text-white/45 text-[12px]">{COPY.recover[lang]}</p>
+            <p className="mt-3 text-white/45 text-[12px]">{inLang(COPY.recover, lang)}</p>
             {mode === "setup" && entry && !note && (() => {
               const st = STRENGTH[pinStrength(entry)];
-              return <p className="mt-2 flex items-center gap-1.5 text-[12px] text-white/70"><span aria-hidden="true" className={`size-2 rounded-full ${st.color}`} />{st[lang]}</p>;
+              return <p className="mt-2 flex items-center gap-1.5 text-[12px] text-white/70"><span aria-hidden="true" className={`size-2 rounded-full ${st.color}`} />{inLang(st, lang)}</p>;
             })()}
-            {note && <p role="alert" className="mt-2 font-semibold text-[13px] text-[#FFC5D3]">{COPY[note][lang]}</p>}
+            {note && <p role="alert" className="mt-2 font-semibold text-[13px] text-[#FFC5D3]">{inLang(COPY[note], lang)}</p>}
           </div>
         )}
         <div className="flex items-center justify-end gap-2 px-3 min-h-6 text-white/45 text-xl tabular-nums truncate">
           {setup ? (
             <button onClick={() => setVisible(!visible)} className="text-[13px] flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-white/80" aria-pressed={visible}>
               <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.9} aria-hidden="true">{visible ? <path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A10 10 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6A17 17 0 002 12s3.5 7 10 7a9.7 9.7 0 005.4-1.6" /> : <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z" />}</svg>
-              {visible ? COPY.hide[lang] : COPY.show[lang]}
+              {visible ? inLang(COPY.hide, lang) : inLang(COPY.show, lang)}
             </button>
           ) : expr}
         </div>

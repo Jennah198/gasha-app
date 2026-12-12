@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import { analyzeConversation, type AnalysisResult, type EngineChoice } from "@/lib/analysis/pipeline";
 import { ImportError, parseExport, readExportFile } from "@/lib/parsers";
 import { useI18n, useTx } from "@/lib/i18n";
+import { FALLBACK } from "@/lib/i18n";
 import type { Finding, NormalizedConversation } from "@/lib/types";
 import { addItem, addMedia } from "@/lib/vault";
 import { screenshotsToConversation, type OcrProgress } from "@/lib/ocr";
@@ -187,7 +188,7 @@ export default function Analyze() {
                 <div className="mt-3 grid sm:grid-cols-2 gap-2">
                   {DEMOS.map((d) => (
                     <button key={d.file} className="text-left rounded-2xl border border-line p-3 hover:border-rose hover:bg-rose/5 transition" onClick={() => void load(async () => parseExport(await (await fetch(`/samples/${d.file}`)).text(), d.file), d.self)}>
-                      <div className="font-semibold text-sm">{d[lang]}</div>
+                      <div className="font-semibold text-sm">{d[FALLBACK[lang]]}</div>
                       <div className="text-xs text-ink/50 mt-0.5">{d.file}</div>
                     </button>
                   ))}

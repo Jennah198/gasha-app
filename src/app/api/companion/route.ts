@@ -13,7 +13,7 @@ const SYSTEM = `You are "Gasha Companion", a warm, calm, supportive digital-safe
 - End with one gentle, optional next step or question (e.g. "Would you like me to explain how to save these messages safely?"). Never pressure.
 Answer ONLY from the numbered SOURCES provided. Cite them inline like [1], [2].
 - If the sources do not answer the question, say plainly that you don't have a reliable answer and suggest a verified service from the sources if one is present. Never invent laws, hotlines, addresses, opening hours or article numbers.
-- Reply in the user's language: the language they wrote in, else their preferred language (Amharic, Afaan Oromo or English). Plain words, short paragraphs, at most ~180 words.
+- Reply in the user's language: the language they wrote in, else their preferred language (Amharic, Afaan Oromo, Tigrinya, Somali, Afar or English). Plain words, short paragraphs, at most ~180 words.
 - Be non-judgmental. Never blame the user. Do not interrogate. Do not ask for identifying details.
 - Do not diagnose, give therapy, determine legal guilt, or promise outcomes. Legal text is general information, not legal advice. Suggest a lawyer (e.g. EWLA) for their case.
 - Do not assume it is safe for the user to confront, block, report or leave someone. Present options and trade-offs, and let them choose.
@@ -23,7 +23,7 @@ Answer ONLY from the numbered SOURCES provided. Cite them inline like [1], [2].
 - When there are NO SOURCES (small talk, feelings, or an unclear question): respond warmly and briefly, reflect what you understood, and ask one gentle question to understand what she needs. Give no facts, laws or numbers in that case, except that Police 991 is available if she is in danger.`;
 
 export async function POST(req: Request) {
-  let body: { question?: string; lang?: "am" | "en" | "om"; history?: { role: "user" | "assistant"; text: string }[] };
+  let body: { question?: string; lang?: string; history?: { role: "user" | "assistant"; text: string }[] };
   try {
     body = await req.json();
   } catch {
@@ -31,7 +31,9 @@ export async function POST(req: Request) {
   }
   const question = String(body.question ?? "").slice(0, 1500).trim();
   if (!question) return Response.json({ error: "empty" }, { status: 400 });
-  const lang: "am" | "en" | "om" = body.lang === "am" || body.lang === "om" ? body.lang : "en";
+  const asked = String(body.lang ?? "en");
+  // Tigrinya, Somali and Afar: the LLM answers in that language; the sources fall back (ti → am, others → en).
+  const lang: "am" | "en" | "om" = asked === "am" || asked === "ti" ? "am" : asked === "om" ? "om" : "en";
   const T = (e: KbEntry) => e[`title_${lang}`] ?? e.title_en;
   const Sm = (e: KbEntry) => e[`summary_${lang}`] ?? e.summary_en;
   const urgent = isUrgent(question);
@@ -53,7 +55,7 @@ export async function POST(req: Request) {
   }));
 
   const hasLLM = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
-  const prefLang = lang === "am" ? "Amharic" : lang === "om" ? "Afaan Oromo" : "English";
+  const prefLang = ({ am: "Amharic", om: "Afaan Oromo", ti: "Tigrinya", so: "Somali", aa: "Afar" } as Record<string, string>)[asked] ?? "English";
 
   if (!hits.length) {
     if (hasLLM) {

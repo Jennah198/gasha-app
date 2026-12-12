@@ -15,9 +15,16 @@ const PII: { kind: PiiKind; re: RegExp }[] = [
   { kind: "name", re: /\b(?:my name is|i am called|his name is|her name is|maqaan koo|maqaan isaa|maqaan ishee)\s+\p{Lu}\p{L}+|(?:ስሜ|ስሙ|ስሟ)\s+\S+/giu },
 ];
 
-export function findPii(text: string): PiiHit[] {
+/** Mentions look like @Blue_Nile_23 or @Dr_Hana_Bekele. */
+export const MENTION = /@([\p{L}\p{N}_]{3,40})/gu;
+export const mentionsIn = (text: string) => [...new Set([...text.matchAll(MENTION)].map((m) => m[1]))];
+
+/** Personal details in text. `allowed` lists community handles that may be @mentioned. */
+export function findPii(text: string, allowed: string[] = []): PiiHit[] {
   const hits: PiiHit[] = [];
+  const ok = new Set(allowed.map((a) => a.toLowerCase()));
   for (const { kind, re } of PII) for (const m of text.matchAll(re)) {
+    if (kind === "handle" && ok.has(m[0].trim().slice(1).toLowerCase())) continue;
     const lead = m[0].length - m[0].trimStart().length;
     hits.push({ kind, match: m[0].trim(), start: (m.index ?? 0) + lead, end: (m.index ?? 0) + m[0].length });
   }
@@ -36,8 +43,13 @@ const HOLD: { reason: HoldReason; re: RegExp }[] = [
   { reason: "targeting", re: /\b(expose|name and shame|everyone should know|this is the guy|this is the girl|his number|her number|his address|her address)\b|ስሙን ተናገሩ|አጋልጡት|saaxilaa/i },
   { reason: "sexual_content", re: /\b(nude|nudes|porn|sex video|naked)\b|ራቁት|qullaa/i },
   { reason: "scam", re: /\b(send (me )?money|telebirr me|investment opportunity|dm me for|whatsapp me)\b/i },
+  { reason: "harassment", re: /\b(stupid|idiot|ugly|worthless|shut up|nobody cares|loser|whore|slut|bitch)\b|ደደብ|ሞኝ|ዋጋ ቢስ|ሸርሙጣ|gowwaa|hin barbaachiftu/i },
+  { reason: "victim_blaming", re: /\b(your (own )?fault|you deserved|you asked for it|why did you send|what did you expect|attention seeker)\b|ጥፋቱ ያንቺ|ይገባሻል|balleessaan kee/i },
+  { reason: "unethical", re: /\b(hack (his|her|their)|get revenge|post (his|her) (pics|photos|nudes)|leak (his|her)|find (his|her) address|track (his|her) phone)\b|ተበቀዪ|haaloo ba'i/i },
+  { reason: "hate", re: /\b(all (men|women|muslims|christians|amharas|oromos|tigrayans) are)\b/i },
 ];
-export type HoldReason = "threat" | "targeting" | "sexual_content" | "scam" | "reported";
+export type HoldReason = "threat" | "targeting" | "sexual_content" | "scam" | "harassment" | "victim_blaming" | "unethical" | "hate" | "ai_flag" | "reported";
+export const HOLD_REASONS: HoldReason[] = ["threat", "targeting", "sexual_content", "scam", "harassment", "victim_blaming", "unethical", "hate", "ai_flag", "reported"];
 
 export function holdReasons(text: string): HoldReason[] {
   return HOLD.filter((h) => h.re.test(text)).map((h) => h.reason);
@@ -64,4 +76,6 @@ export interface PublicPost {
   expert: boolean;
   demo: boolean;
   status: "published" | "held" | "hidden";
+  role?: string;   // professional role, shown as a verified badge
+  mine?: boolean;  // set per request for the signed-in author
 }
