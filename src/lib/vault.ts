@@ -32,22 +32,15 @@ export const mediaKind = (mime: string, name = ""): MediaKind =>
 const blobs = new Map<string, Blob>();
 export const mediaBlob = (itemId: string) => blobs.get(itemId) ?? null;
 
-// Gasha never sends a referral itself. The survivor delivers the package, and these statuses
-// are her own notes on what happened next. "withdrawn" can follow any other status.
-export type ReferralStatus = "prepared" | "shared" | "acknowledged" | "withdrawn";
 export interface ReferralRecord {
   id: string;
-  at: string; // when consent was given
+  at: string;
   service: string;
   item_ids: string[];
   purpose: string;
-  expires: string; // "please delete after" date asked of the service
-  events: { status: ReferralStatus; at: string }[]; // oldest first, never empty
+  expires: string;
+  status: "prepared_not_sent";
 }
-export const referralStatus = (r: ReferralRecord) => r.events[r.events.length - 1].status;
-// Records saved before status tracking had `status: "prepared_not_sent"` and no events.
-const readReferral = (r: ReferralRecord & { status?: string }): ReferralRecord =>
-  ({ id: r.id, at: r.at, service: r.service, item_ids: r.item_ids, purpose: r.purpose, expires: r.expires, events: r.events?.length ? r.events : [{ status: "prepared", at: r.at }] });
 
 interface State {
   items: VaultItem[];
@@ -161,7 +154,7 @@ export async function unlockDeviceVault(pass: string): Promise<boolean> {
     }
     for (const i of state.items) if (i.media) await persistMedia(i.id);
     const ids = new Set(plain.items.map((i: VaultItem) => i.id));
-    set({ items: [...plain.items, ...state.items.filter((i) => !ids.has(i.id))], referrals: (plain.referrals ?? []).map(readReferral), mode: "device", locked: false });
+    set({ items: [...plain.items, ...state.items.filter((i) => !ids.has(i.id))], referrals: plain.referrals ?? [], mode: "device", locked: false });
     return true;
   } catch {
     return false; // wrong passphrase -> AES-GCM auth tag fails
@@ -235,16 +228,8 @@ export async function addMedia(file: Blob & { name?: string }, meta: { title?: s
   return full;
 }
 
-export function recordReferral(r: Omit<ReferralRecord, "id" | "at" | "events">) {
-  const at = new Date().toISOString();
-  const rec: ReferralRecord = { ...r, id: id(), at, events: [{ status: "prepared", at }] };
-  set({ referrals: [...state.referrals, rec] });
-  return rec;
-}
-
-/** Appends a status the survivor reports. Repeating the current status is a no-op. */
-export function markReferral(refId: string, status: ReferralStatus) {
-  set({ referrals: state.referrals.map((r) => (r.id !== refId || referralStatus(r) === status ? r : { ...r, events: [...r.events, { status, at: new Date().toISOString() }] })) });
+export function recordReferral(r: Omit<ReferralRecord, "id" | "at" | "status">) {
+  set({ referrals: [...state.referrals, { ...r, id: id(), at: new Date().toISOString(), status: "prepared_not_sent" }] });
 }
 
 export const getItems = (ids?: string[]) => (ids ? state.items.filter((i) => ids.includes(i.id)) : state.items);

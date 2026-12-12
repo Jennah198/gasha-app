@@ -109,12 +109,12 @@ export default function Analyze() {
   return (
     <>
       <PageHead guide="analyze" tag="working" img="/img/analyze.webp" eyebrow={tx("Telegram · WhatsApp · Screenshots", "ቴሌግራም · ዋትስአፕ · ስክሪንሾት")} title={tx("Analyse a conversation", "ውይይት ይተንትኑ")} sub={tx("Signals, not verdicts. You decide what matters and what to keep.", "ምልክቶች እንጂ ፍርድ አይደሉም። ምን አስፈላጊ እንደሆነና ምን እንደሚያስቀምጡ እርስዎ ይወስናሉ።")}>
-        <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-semibold" aria-label="Progress">
+        <ol className="mt-6 flex items-center gap-2 text-sm font-semibold" aria-label="Progress">
           {(["import", "review", "findings"] as Step[]).map((s, i) => (
             <li key={s} className="flex items-center gap-2">
-              <span className={`size-7 shrink-0 rounded-full grid place-items-center ${step === s ? "bg-rose text-white" : (["import", "review", "findings"].indexOf(step) > i ? "bg-ink text-white" : "bg-white border border-line text-ink/50")}`}>{i + 1}</span>
+              <span className={`size-7 rounded-full grid place-items-center ${step === s ? "bg-rose text-white" : (["import", "review", "findings"].indexOf(step) > i ? "bg-ink text-white" : "bg-white border border-line text-ink/50")}`}>{i + 1}</span>
               <span className={step === s ? "" : "text-ink/50"}>{t(s === "import" ? "step_import" : s === "review" ? "step_review" : "step_findings")}</span>
-              {i < 2 && <span className="w-3 sm:w-6 h-px bg-ink/20" />}
+              {i < 2 && <span className="w-6 h-px bg-ink/20" />}
             </li>
           ))}
         </ol>
@@ -124,10 +124,10 @@ export default function Analyze() {
         {/* ------------------------------------------------------------ IMPORT */}
         {step === "import" && (
           <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-6">
-            <div className="card p-5 sm:p-6 min-w-0">
-              <div className="grid grid-cols-3 w-full sm:inline-flex sm:w-auto rounded-full bg-lilac p-1" role="tablist">
+            <div className="card p-6">
+              <div className="inline-flex rounded-full bg-lilac p-1" role="tablist">
                 {(["telegram", "whatsapp", "screenshot"] as const).map((p) => (
-                  <button key={p} role="tab" aria-selected={platform === p} onClick={() => setPlatform(p)} className={`px-2 sm:px-5 h-10 rounded-full font-bold text-sm truncate ${platform === p ? "bg-white shadow" : "text-ink/60"}`}>
+                  <button key={p} role="tab" aria-selected={platform === p} onClick={() => setPlatform(p)} className={`px-4 sm:px-5 h-10 rounded-full font-bold text-sm ${platform === p ? "bg-white shadow" : "text-ink/60"}`}>
                     {p === "telegram" ? "Telegram" : p === "whatsapp" ? "WhatsApp" : tx("Screenshots", "ስክሪንሾት")}
                   </button>
                 ))}
@@ -136,9 +136,9 @@ export default function Analyze() {
                 <div className="mt-5">
                   <h2 className="font-bold text-lg">{tx("Analyse screenshots", "ስክሪንሾቶችን ይተንትኑ")}</h2>
                   <ol className="mt-3 space-y-2 text-[15px] text-ink/80 list-decimal pl-5">
-                    <li>{tx("Take screenshots of the chat, in any app.", "የቻቱን ስክሪንሾት ያንሱ (ማንኛውም መተግበሪያ)።")}</li>
-                    <li>{tx("Choose up to 12 screenshots, oldest first.", "እስከ 12 ስክሪንሾቶችን ከቀድሞው ወደ አዲሱ ይምረጡ።")}</li>
-                    <li>{tx("Set the day the messages were sent, for screenshots that show only times.", "መልዕክቶቹ የተላኩበትን ቀን ይንገሩን (ስክሪንሾቱ ሰዓት ብቻ ሲያሳይ ጥቅም ላይ ይውላል)።")}</li>
+                    <li>{tx("Take screenshots of the chat (any app: Telegram, WhatsApp, Messenger, SMS, Instagram…).", "የቻቱን ስክሪንሾት ያንሱ (ማንኛውም መተግበሪያ፦ ቴሌግራም፣ ዋትስአፕ፣ ሜሴንጀር፣ SMS፣ ኢንስታግራም…)።")}</li>
+                    <li>{tx("Choose up to 12 screenshots, in order from oldest to newest.", "እስከ 12 ስክሪንሾቶችን ከቀድሞው ወደ አዲሱ በቅደም ተከተል ይምረጡ።")}</li>
+                    <li>{tx("Tell us the day the messages were sent (used when the screenshot shows only times).", "መልዕክቶቹ የተላኩበትን ቀን ይንገሩን (ስክሪንሾቱ ሰዓት ብቻ ሲያሳይ ጥቅም ላይ ይውላል)።")}</li>
                     <li>{tx("Check the recognised text, fix mistakes, then analyse.", "የተነበበውን ጽሑፍ ይመልከቱ፣ ስህተቶችን ያርሙ፣ ከዚያ ይተንትኑ።")}</li>
                   </ol>
                   <div className="mt-4"><div className="text-sm font-semibold mb-1.5">{tx("Day of the messages", "የመልዕክቶቹ ቀን")}</div><DateInput value={shotDate} onChange={setShotDate} label={tx("Day of the messages", "የመልዕክቶቹ ቀን")} /></div>
@@ -196,18 +196,18 @@ export default function Analyze() {
               </div>
             </div>
 
-            <aside className="card p-5 sm:p-6 min-w-0 bg-ink text-white border-0 h-fit">
+            <aside className="card p-6 bg-ink text-white border-0 h-fit">
               <h3 className="font-bold flex items-center gap-2"><Icon name="lock" /> {tx("Before you start", "ከመጀመርዎ በፊት")}</h3>
               <ul className="mt-4 space-y-3 text-sm text-white/80">
                 <li>• {tx("The file is read inside this browser. It is never uploaded or stored on a server.", "ፋይሉ የሚነበበው በዚህ ብራውዘር ውስጥ ነው። ወደ ሰርቨር አይጫንም፣ አይቀመጥም።")}</li>
                 <li>• {tx("The chat contains other people's messages too. Use it only to understand your own situation.", "ቻቱ የሌሎች ሰዎችን መልዕክቶችም ይዟል። የራስዎን ሁኔታ ለመረዳት ብቻ ይጠቀሙበት።")}</li>
                 <li>• {tx("We never ask for passwords, login codes or account access.", "የይለፍ ቃል፣ የመግቢያ ኮድ ወይም የአካውንት መዳረሻ በፍጹም አንጠይቅም።")}</li>
-                <li>• {tx("Exports: .json (Telegram) or .txt (WhatsApp), up to 5 MB. Screenshots are read on this device, not uploaded.", "ኤክስፖርት፦ .json (ቴሌግራም) እና .txt (ዋትስአፕ)፣ እስከ 5 MB። ስክሪንሾት፦ ጽሑፍ በዚህ መሣሪያ ይነበባል፤ ምስሎቹ አይጫኑም።")}</li>
+                <li>• {tx("Exports: .json (Telegram) and .txt (WhatsApp), up to 5 MB. Screenshots: text is read on this device; the images are not uploaded.", "ኤክስፖርት፦ .json (ቴሌግራም) እና .txt (ዋትስአፕ)፣ እስከ 5 MB። ስክሪንሾት፦ ጽሑፍ በዚህ መሣሪያ ይነበባል፤ ምስሎቹ አይጫኑም።")}</li>
                 <li>• {tx("Quick exit clears everything from this session.", "ፈጥኖ ውጣ ከዚህ ክፍለ ጊዜ ሁሉንም ያጠፋል።")}</li>
               </ul>
               <div className="mt-6 rounded-2xl bg-white/10 p-4">
                 <div className="font-bold text-sm">{tx("Have photos, voice messages, videos or documents?", "ፎቶዎች፣ የድምፅ መልዕክቶች፣ ቪዲዮዎች ወይም ሰነዶች አሉዎት?")}</div>
-                <p className="text-xs text-white/70 mt-1">{tx("Keep them in your private vault with your findings.", "ከግኝቶችዎ ጋር በግል ማስቀመጫዎ ያስቀምጧቸው።")}</p>
+                <p className="text-xs text-white/70 mt-1">{tx("Keep them safely in your private vault, together with your findings.", "ከግኝቶችዎ ጋር በግል ማስቀመጫዎ በደህና ያስቀምጧቸው።")}</p>
                 <button className="btn btn-primary mt-3 min-h-10 text-sm" onClick={() => go("vault", "upload")}><Icon name="upload" className="size-4" /> {tx("Add to my vault", "ወደ ማስቀመጫዬ ጨምር")}</button>
               </div>
             </aside>
@@ -274,7 +274,7 @@ export default function Analyze() {
                 <h3 className="font-bold">{tx("Messages to include", "የሚካተቱ መልዕክቶች")}</h3>
                 <span className="text-xs text-ink/50">{conv.messages.filter((m) => m.included).length} {tx("selected", "ተመርጠዋል")}</span>
               </div>
-              {conv.source.platform === "screenshot" && <p className="px-4 pt-3 text-xs text-ink/60">{tx("Text read from your screenshots. Fix mistakes; tap a name to change the sender.", "ከስክሪንሾቶችዎ የተነበበ ጽሑፍ። ስህተቶችን ያርሙ፤ ማን እንደላከው ለመቀየር ስሙን ይንኩ።")}</p>}
+              {conv.source.platform === "screenshot" && <p className="px-4 pt-3 text-xs text-ink/60">{tx("Text read from your screenshots. Fix any mistakes, and tap a name to switch who sent it.", "ከስክሪንሾቶችዎ የተነበበ ጽሑፍ። ስህተቶችን ያርሙ፤ ማን እንደላከው ለመቀየር ስሙን ይንኩ።")}</p>}
               <div className="max-h-[640px] overflow-y-auto divide-y divide-line" data-private>
                 {conv.messages.filter((m) => m.kind !== "service").map((m) => {
                   const self = conv.participants.find((p) => p.participant_id === m.sender_id)?.is_self;
