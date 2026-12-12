@@ -70,7 +70,12 @@ function SignIn({ onDone }: { onDone: () => void }) {
   const [pw, setPw] = useState("");
   const [err, setErr] = useState<string | null>(null);
   return (
-    <form className="mx-auto max-w-sm px-4 py-16" onSubmit={async (e) => { e.preventDefault(); const r = await authenticate("login", id, pw); if ("error" in r) return setErr("Wrong phone, email or password."); onDone(); }}>
+    <form className="mx-auto max-w-sm px-4 py-16" onSubmit={async (e) => { e.preventDefault(); const r = await authenticate("login", id, pw); if ("error" in r) return setErr(({
+        rate_limited: "Too many wrong tries from this network. Wait 15 minutes, then try again.",
+        offline: "You're offline.",
+        bad_id: "Enter a valid phone number or email.",
+        wrong: "Wrong phone, email or password. If you haven't created an account on this site yet, create one in the app first: unlock the calculator, open My space, then Create account.",
+      } as Record<string, string>)[r.error] ?? "Something went wrong. Try again."); onDone(); }}>
       <h1 className="text-2xl font-semibold">Staff sign in</h1>
       <label className="mt-6 block text-sm font-medium" htmlFor="admin-id">Phone or email</label>
       <input id="admin-id" value={id} onChange={(e) => setId(e.target.value)} autoComplete="username" className="mt-1.5 w-full rounded-xl border border-line px-3 h-12 bg-white" />
