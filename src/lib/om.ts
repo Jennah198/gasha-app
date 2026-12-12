@@ -495,4 +495,11 @@ export const OM: Record<string, string> = {
  "Show all": "Hunda agarsiisi",
  "Show fewer": "Muraasa agarsiisi",
  "Lesson": "Barnoota",
+"Copy": "Garagalchi",
+ "Copied": "Garagalfameera",
+ "Tap to call, or copy the number. Call only if it is safe": "Bilbiluuf tuqi, ykn lakkoofsa garagalchi. Yoo nageenya qabaate qofa bilbili",
+ "Find a safe place near you": "Bakka nageenya qabu dhihoo kee jiru argadhu",
+ "Services near you": "Tajaajila dhihoo kee jiru",
+ "Is this link safe?": "Liinkiin kun nageenya qabaa?",
+ "Your rights, explained": "Mirga kee, salphaatti",
 };
