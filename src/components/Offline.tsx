@@ -18,7 +18,18 @@ export const useOnline = () => useSyncExternalStore(subscribe, () => navigator.o
 /** Registers /sw.js in production builds. In development it would cache HMR chunks. */
 export function ServiceWorker() {
   useEffect(() => {
-    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    if (!("serviceWorker" in navigator)) return;
+    if (process.env.NODE_ENV !== "production") {
+      // A worker left over from a local production run would serve stale chunks to the dev server
+      // and the page would never hydrate. Remove it and reload once.
+      void navigator.serviceWorker.getRegistrations().then(async (regs) => {
+        if (!regs.length) return;
+        await Promise.all(regs.map((r) => r.unregister()));
+        await caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k))));
+        if (navigator.serviceWorker.controller) location.reload();
+      });
+      return;
+    }
     navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(() => {});
     // Hand the worker the files this first visit loaded before it took control.
     void navigator.serviceWorker.ready.then((reg) => {

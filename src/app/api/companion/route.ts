@@ -17,7 +17,10 @@ Answer ONLY from the numbered SOURCES provided. Cite them inline like [1], [2].
 - Be non-judgmental. Never blame the user. Do not interrogate. Do not ask for identifying details.
 - Do not diagnose, give therapy, determine legal guilt, or promise outcomes. Legal text is general information, not legal advice. Suggest a lawyer (e.g. EWLA) for their case.
 - Do not assume it is safe for the user to confront, block, report or leave someone. Present options and trade-offs, and let them choose.
-- If a source is marked DRAFT or PENDING, say the guidance is still being reviewed.`;
+- If a source is marked DRAFT or PENDING, say the guidance is still being reviewed.
+- Use the whole conversation to understand her situation. Refer back to what she already told you, don't ask again for things she already said, and connect your answer to her circumstances rather than giving a generic list.
+- Sound like a person, not a template: vary your wording, keep it simple, and match her tone (short question, short answer).
+- When there are NO SOURCES (small talk, feelings, or an unclear question): respond warmly and briefly, reflect what you understood, and ask one gentle question to understand what she needs. Give no facts, laws or numbers in that case, except that Police 991 is available if she is in danger.`;
 
 export async function POST(req: Request) {
   let body: { question?: string; lang?: "am" | "en" | "om"; history?: { role: "user" | "assistant"; text: string }[] };
@@ -32,7 +35,10 @@ export async function POST(req: Request) {
   const T = (e: KbEntry) => e[`title_${lang}`] ?? e.title_en;
   const Sm = (e: KbEntry) => e[`summary_${lang}`] ?? e.summary_en;
   const urgent = isUrgent(question);
-  let { hits } = await retrieveContextual(question);
+  const past = (body.history ?? []).slice(-10).map((m) => ({ role: m.role === "assistant" ? "assistant" as const : "user" as const, content: String(m.text).slice(0, 1500) }));
+  // Follow-ups ("what should I do now?") are retrieved together with what she said before.
+  const recentUser = past.filter((m) => m.role === "user").slice(-2).map((m) => m.content);
+  let { hits } = await retrieveContextual(question.length < 80 ? [...recentUser, question].join("\n") : question);
   if (urgent && !hits.some((h) => h.entry.id === "et-emergency")) {
     const { KB } = await import("@/lib/kb");
     hits = [{ entry: KB.find((e) => e.id === "et-emergency")!, score: 99 }, ...hits].slice(0, 4);
@@ -46,7 +52,28 @@ export async function POST(req: Request) {
     review: h.entry.review,
   }));
 
+  const hasLLM = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+  const prefLang = lang === "am" ? "Amharic" : lang === "om" ? "Afaan Oromo" : "English";
+
   if (!hits.length) {
+    if (hasLLM) {
+      try {
+        const client = new Anthropic();
+        const response = await client.messages.create({
+          model: MODEL,
+          max_tokens: 800,
+          system: SYSTEM,
+          output_config: { effort: "low" },
+          messages: [...past, { role: "user", content: `NO SOURCES matched this message.\nPreferred language: ${prefLang}\n\nMESSAGE: ${question}` }],
+        });
+        if (response.stop_reason !== "refusal") {
+          const answer = response.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();
+          if (answer) return Response.json({ answer, sources: [], urgent, mode: "conversational", model: MODEL });
+        }
+      } catch (err) {
+        console.error("companion failed", err instanceof Error ? err.name : "unknown");
+      }
+    }
     return Response.json({
       answer:
         lang === "am"
@@ -60,7 +87,6 @@ export async function POST(req: Request) {
     });
   }
 
-  const hasLLM = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
   if (!hasLLM) {
     // Extractive mode: the reviewed summaries themselves, framed in a warm, human way.
     // The facts are never generated; only the fixed opening / linking / closing lines are ours.
@@ -73,7 +99,6 @@ export async function POST(req: Request) {
         `[${i + 1}] ${h.entry.title_en} (${h.entry.source.publisher})${h.entry.review !== "verbatim_source" ? ` [${h.entry.review === "draft_pending_expert_review" ? "DRAFT" : "PENDING"}]` : ""}\nSummary EN: ${h.entry.summary_en}\nSummary AM: ${h.entry.summary_am}\nSummary OM: ${h.entry.summary_om}${h.entry.verbatim ? `\nSource text: ${h.entry.verbatim.slice(0, 1500)}` : ""}`,
     )
     .join("\n\n");
-  const history = (body.history ?? []).slice(-6).map((m) => ({ role: m.role, content: String(m.text).slice(0, 1500) }));
 
   try {
     const client = new Anthropic();
@@ -83,8 +108,8 @@ export async function POST(req: Request) {
       system: SYSTEM,
       output_config: { effort: "low" },
       messages: [
-        ...history,
-        { role: "user", content: `SOURCES:\n${sourceBlock}\n\nPreferred language: ${lang === "am" ? "Amharic" : lang === "om" ? "Afaan Oromo" : "English"}${urgent ? "\nThe user may be in immediate danger: begin with the emergency options from the sources, briefly." : ""}\n\nQUESTION: ${question}` },
+        ...past,
+        { role: "user", content: `SOURCES:\n${sourceBlock}\n\nPreferred language: ${prefLang}${urgent ? "\nThe user may be in immediate danger: begin with the emergency options from the sources, briefly." : ""}\n\nQUESTION: ${question}` },
       ],
     });
     if (response.stop_reason === "refusal") throw new Error("refusal");

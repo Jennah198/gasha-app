@@ -17,7 +17,7 @@ export function seedPosts(): StoredPost[] {
   const e = mk({ alias: "Birbirsa_Tree_27", topic: "workplace", support: 9, body: "Hoggansi koo halkan ergaa hin barbaachisne naaf erga, hojii koo dhabuun sodaadha. Namni haala walfakkaataa keessa darbe jiraa? Akkamitti ragaa kuufattan?" }, 6);
   const f = mk({ alias: "Verified psychosocial professional", topic: "expert", expert: true, support: 14, body: "Feeling shocked, numb, angry or unable to sleep after online threats are common reactions, not a weakness. Small steps help: talk to one person you trust, keep a routine, and take breaks from the phone when you can. You deserve support." }, 3);
   const r1 = mk({ alias: "Acacia_Leaf_63", topic: "account", parent: a.id, support: 4, body: "Yes! Same thing happened to me. I turned on two-step verification in Settings → Privacy and Security, and checked Active Sessions to log out devices I didn't know." }, 28);
-  const r2 = mk({ alias: "Quiet_Star_19", topic: "support", parent: b.id, support: 8, body: "አንቺ ብቻሽን አይደለሽም። እኔም ተመሳሳይ ነገር አጋጥሞኛል። መልዕክቶቹን አስቀምጫለሁ፣ ከዚያ ከእህቴ ጋር ተነጋገርኩ። በጣም ረድቶኛል። 🤍" }, 19);
+  const r2 = mk({ alias: "Quiet_Star_19", topic: "support", parent: b.id, support: 8, body: "አንቺ ብቻሽን አይደለሽም። እኔም ተመሳሳይ ነገር አጋጥሞኛል። መልዕክቶቹን አስቀምጫለሁ፣ ከዚያ ከእህቴ ጋር ተነጋገርኩ። በጣም ረድቶኛል።" }, 19);
   a.replies = 1; b.replies = 1;
   // oldest first so the newest ends up on top of the feed
   return [a, r1, b, r2, c, d, e, f].sort((x, y) => x.created - y.created);

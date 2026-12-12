@@ -6,6 +6,7 @@ import { mapsUrl, PLACES, PLACES_FOR_KB } from "@/data/places";
 import { DHS_ET_2016 } from "@/data/dhs";
 import { Icon, PageHead } from "../ui";
 import { useNav } from "../nav";
+import Lessons from "./Lessons";
 
 export default function Learn() {
   const { lang } = useI18n();
@@ -30,9 +31,11 @@ export default function Learn() {
 
   return (
     <>
-      <PageHead guide="learn" tag="working" eyebrow={tx("Ethiopian law · UN guidance · Digital safety", "የኢትዮጵያ ሕግ · የተ.መ.ድ መመሪያ · ዲጂታል ደህንነት")} title={tx("Learn & know your rights", "ይማሩ፣ መብትዎን ይወቁ")} sub={tx("The same verified library the companion uses.", "አጋዡ የሚጠቀምበት የተረጋገጠ ቤተ-መጽሐፍት።")} />
+      <PageHead title={tx("Awareness", "ግንዛቤ")} />
       <div className="mx-auto max-w-6xl px-4 py-8">
-        <div className="flex flex-wrap gap-2">
+        <Lessons />
+        <h2 className="mt-12 text-xl font-semibold">{tx("Library", "ቤተ-መጽሐፍት")}</h2>
+        <div className="mt-4 flex flex-wrap gap-2">
           {(["all", "digital_safety", "gbv", "legal", "services"] as const).map((d) => (
             <button key={d} onClick={() => setDomain(d)} className={`rounded-full px-4 h-10 text-sm font-semibold border ${domain === d ? "bg-ink text-white border-ink" : "border-line bg-white"}`}>{d === "all" ? tx("All", "ሁሉም") : labels[d]}</button>
           ))}

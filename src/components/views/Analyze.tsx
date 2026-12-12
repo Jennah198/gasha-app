@@ -108,7 +108,7 @@ export default function Analyze() {
 
   return (
     <>
-      <PageHead guide="analyze" tag="working" img="/img/analyze.webp" eyebrow={tx("Telegram · WhatsApp · Screenshots", "ቴሌግራም · ዋትስአፕ · ስክሪንሾት")} title={tx("Analyse a conversation", "ውይይት ይተንትኑ")} sub={tx("Signals, not verdicts. You decide what matters and what to keep.", "ምልክቶች እንጂ ፍርድ አይደሉም። ምን አስፈላጊ እንደሆነና ምን እንደሚያስቀምጡ እርስዎ ይወስናሉ።")}>
+      <PageHead img="/img/analyze.webp" title={tx("Analyse a conversation", "ውይይት ይተንትኑ")}>
         <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-semibold" aria-label="Progress">
           {(["import", "review", "findings"] as Step[]).map((s, i) => (
             <li key={s} className="flex items-center gap-2">

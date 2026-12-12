@@ -4,7 +4,7 @@ import { PLACES } from "@/data/places";
 import { useI18n, usePick, useTx } from "@/lib/i18n";
 import { addItem, addMedia, clearAll, destroyDeviceVault, enableDeviceVault, exportItems, getItems, hasDeviceVault, markReferral, MAX_MEDIA_BYTES, mediaBlob, recordReferral, referralStatus, removeItem, unlockDeviceVault, updateItem, useVault, type ReferralRecord, type ReferralStatus, type VaultItem } from "@/lib/vault";
 import { exportDocx, exportPdf, exportReferralDocx, exportReferralPdf, referralFiles, type ReferralCover } from "@/lib/report";
-import { Icon, PageGuide, PageHead, SecretInput } from "../ui";
+import { Icon, PageHead, SecretInput } from "../ui";
 import { DateInput, DualDate } from "../DateBits";
 import { useNav } from "../nav";
 
@@ -74,19 +74,8 @@ export default function VaultView() {
 
   return (
     <>
-      <PageHead tag="working" eyebrow={tx("Private · encrypted · yours", "የግል · የተመሰጠረ · የእርስዎ")} title={tx("My private vault", "የግል ማስቀመጫዬ")} sub={tx("Only what you choose to save. Nobody else, including us, can see it.", "እርስዎ የመረጡት ብቻ። እኛን ጨምሮ ማንም ሊያየው አይችልም።")}>
-        <div className="mt-6 grid lg:grid-cols-[1fr_360px] gap-6 items-start">
-          <div>
-            <div className="rounded-2xl border-2 border-rose bg-rose/10 p-4 md:p-5 flex items-start gap-3" role="note">
-              <span className="size-10 shrink-0 rounded-xl bg-rose text-white grid place-items-center"><Icon name="lock" className="size-5" /></span>
-              <div>
-                <p className="font-extrabold text-lg">{tx("Your vault has its own second lock.", "ማስቀመጫዎ የራሱ ሁለተኛ መቆለፊያ አለው።")}</p>
-                <p className="mt-1 font-semibold text-ink/80">{tx("Set a separate passphrase. Even if someone gets past the calculator, they can't open your saved evidence without it.", "የተለየ የይለፍ ሐረግ ያዘጋጁ። አንድ ሰው ካልኩሌተሩን ቢያልፍም፣ ያለ እሱ ያስቀመጡትን ማስረጃ መክፈት አይችልም።")}</p>
-                <button className="mt-2 text-sm font-bold text-rose underline" onClick={() => document.getElementById("vault-lock")?.scrollIntoView({ behavior: "smooth", block: "center" })}>{tx("Set or use the vault lock", "የማስቀመጫ መቆለፊያውን ያዘጋጁ ወይም ይጠቀሙ")}</button>
-              </div>
-            </div>
-            <PageGuide view="vault" className="" />
-          </div>
+      <PageHead title={tx("My private vault", "የግል ማስቀመጫዬ")}>
+        <div className="mt-6 max-w-md">
           <div id="vault-lock" className="card p-5 scroll-mt-24 bg-white">
             <h2 className="font-bold flex items-center gap-2"><Icon name="shield" className="size-4" />{tx("Where this is stored", "የት እንደሚቀመጥ")}</h2>
             {v.mode === "session" ? (
@@ -103,7 +92,7 @@ export default function VaultView() {
                     <div className="text-sm font-semibold">{tx("Keep it on this device, encrypted", "በዚህ መሣሪያ ተመስጥሮ ያቆዩ")}</div>
                     <SecretInput autoComplete="new-password" value={pass} onChange={setPass} placeholder={tx("New passphrase (8+ characters)", "አዲስ የይለፍ ሐረግ (8+)")} />
                     <SecretInput autoComplete="new-password" value={pass2} onChange={setPass2} placeholder={tx("Repeat passphrase", "ይድገሙ")} />
-                    {pass2 && <p className={`text-xs font-semibold ${pass === pass2 ? "text-[#11785d]" : "text-rose"}`}>{pass === pass2 ? tx("✓ They match", "✓ ይመሳሰላሉ") : tx("They don't match yet", "ገና አይመሳሰሉም")}</p>}
+                    {pass2 && <p className={`text-xs font-semibold ${pass === pass2 ? "text-[#11785d]" : "text-rose"}`}>{pass === pass2 ? <span className="inline-flex items-center gap-1"><Icon name="check" className="size-3.5" />{tx("They match", "ይመሳሰላሉ")}</span> : tx("They don't match yet", "ገና አይመሳሰሉም")}</p>}
                     <button className="btn btn-dark w-full">{tx("Encrypt & keep", "አመስጥር እና አቆይ")}</button>
                     <p className="text-xs text-ink/55">{tx("We can't recover a forgotten passphrase. Consider whether someone could see you using this device.", "የይለፍ ሐረግ ቢረሱ ማስመለስ አንችልም። ሌላ ሰው ይህን መሣሪያ ሲጠቀሙ ሊያይ ይችል እንደሆነ ያስቡ።")}</p>
                   </form>
@@ -312,7 +301,7 @@ export default function VaultView() {
                   <button className="btn btn-ghost w-full" onClick={() => go("support", `place:${rec.service}`)}><Icon name="pin" /> {tx("Show directions and details", "አቅጣጫና ዝርዝር አሳይ")}</button>
                   <p className="text-ink/60">{tx("Directory listings are not yet verified by phone. Call first to check the service can help.", "የማውጫው ዝርዝሮች ገና በስልክ አልተረጋገጡም። አገልግሎቱ ሊረዳ እንደሚችል መጀመሪያ ደውለው ያረጋግጡ።")}</p>
                   {shareMsg && <p role="alert" className="text-rose font-semibold">{shareMsg}</p>}
-                  {sent ? <p className="font-semibold text-[#11785d]">✓ {tx("Marked as sent", "እንደተላከ ተመዝግቧል")}</p> : <button className="btn btn-ghost w-full" onClick={() => markReferral(rec.id, "shared")}>{tx("I sent it", "ልኬዋለሁ")}</button>}
+                  {sent ? <p className="font-semibold text-[#11785d] flex items-center gap-1.5"><Icon name="check" className="size-4" />{tx("Marked as sent", "እንደተላከ ተመዝግቧል")}</p> : <button className="btn btn-ghost w-full" onClick={() => markReferral(rec.id, "shared")}>{tx("I sent it", "ልኬዋለሁ")}</button>}
                   <button className="btn btn-dark w-full" onClick={() => { setReferral(null); setSelected(new Set()); }}>{tx("Done", "ጨርሷል")}</button>
                 </div>
               );
@@ -373,7 +362,7 @@ function MediaAdder({ onDone }: { onDone: () => void }) {
       await addMedia(f, { incident, event_date: date || null, body: desc, source: tx("Added by me", "በእኔ የተጨመረ") });
       n++;
     }
-    if (n) { setMsg(`✓ ${tx("Saved to your vault", "ወደ ማስቀመጫዎ ተቀምጧል")}: ${n}`); setDesc(""); }
+    if (n) { setMsg(`${tx("Saved to your vault", "ወደ ማስቀመጫዎ ተቀምጧል")}: ${n}`); setDesc(""); }
   };
 
   const record = async () => {

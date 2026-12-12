@@ -1,8 +1,6 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
-import { GUIDES } from "@/lib/guides";
-import type { View } from "./nav";
 
 const PATHS: Record<string, string> = {
   shield: "M12 3l7 3v6c0 4.5-3 8.2-7 9-4-0.8-7-4.5-7-9V6l7-3z",
@@ -35,6 +33,16 @@ const PATHS: Record<string, string> = {
   map: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
   menu: "M4 7h16M4 12h16M4 17h16",
   volume: "M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 010 7",
+  siren: "M7 18v-6a5 5 0 0110 0v6M5 21h14M5 18h14M12 3v2M4.2 6.2l1.4 1.4M19.8 6.2l-1.4 1.4",
+  user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
+  key: "M15 4.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zM11.8 11.7L4 19.5M6.5 17l2.5 2.5M4 19.5l2 2",
+  grid: "M6 4.9a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM12 4.9a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM18 4.9a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM6 10.9a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM12 10.9a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM18 10.9a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM6 16.9a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM12 16.9a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2zM18 16.9a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2z",
+  hash: "M5 9h14M5 15h14M10 4L8 20M16 4l-2 16",
+  logout: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",
+  heart: "M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z",
+  moon: "M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z",
+  play: "M8 5v14l11-7z",
+  home: "M4 11l8-7 8 7M6 9.5V20h12V9.5",
 };
 
 export function Icon({ name, className = "size-5" }: { name: string; className?: string }) {
@@ -45,71 +53,14 @@ export function Icon({ name, className = "size-5" }: { name: string; className?:
   );
 }
 
-export function StatusTag({ kind }: { kind: "working" | "prototype" }) {
-  const { t } = useI18n();
-  return kind === "working" ? (
-    <span className="chip bg-white text-[#11785d] border border-mint/40"><span className="size-1.5 rounded-full bg-mint" />{t("working")}</span>
-  ) : (
-    <span className="chip bg-white text-[#8a5800] border border-amber/50"><span className="size-1.5 rounded-full bg-amber" />{t("prototype")}</span>
-  );
-}
-
-/** Short "what this page is for / how to use it" box, in the current language. */
-export function PageGuide({ view, className = "max-w-2xl" }: { view: View; className?: string }) {
-  const { lang } = useI18n();
-  const g = GUIDES[view];
-  const L = {
-    purpose: { en: "What this page is for", am: "ይህ ገጽ ለምንድን ነው", om: "Fuulli kun maaliif" },
-    how: { en: "How to use it", am: "እንዴት እንደሚጠቀሙበት", om: "Akkamitti itti fayyadamta" },
-  };
+/** Page title, with optional controls under it and an optional photo beside it. */
+export function PageHead({ title, children, img, imgAlt = "" }: { title: string; children?: ReactNode; img?: string; imgAlt?: string }) {
   return (
-    <aside className={`mt-6 rounded-2xl border border-blush-2 bg-lilac p-5 text-[15px] ${className}`} aria-label={L.how[lang]}>
-      <div className="flex items-start gap-3">
-        <Icon name="info" className="size-5 shrink-0 mt-0.5 text-rose" />
+    <section className="border-b border-line">
+      <div className={`mx-auto max-w-6xl px-4 py-8 md:py-10 ${img ? "grid md:grid-cols-[1.25fr_.75fr] gap-8 items-center" : ""}`}>
         <div>
-          <div className="text-[13px] font-medium text-rose">{L.purpose[lang]}</div>
-          <p className="mt-1 font-medium text-ink">{g.purpose[lang]}</p>
-          <div className="mt-4 text-[13px] font-medium text-rose">{L.how[lang]}</div>
-          <ol className="mt-1 space-y-1 list-decimal pl-5 text-ink/75">
-            {g.steps.map((s, i) => <li key={i}>{s[lang]}</li>)}
-          </ol>
-        </div>
-      </div>
-    </aside>
-  );
-}
-
-export function PageHead({ title, sub, tag, children, img, imgAlt = "", bg = false, eyebrow, guide }: { title: string; sub?: string; tag?: "working" | "prototype"; children?: ReactNode; img?: string; imgAlt?: string; bg?: boolean; eyebrow?: string; guide?: View }) {
-  if (img && bg) {
-    // Full-bleed photo background with a soft pink veil so text stays readable.
-    return (
-      <section className="relative overflow-hidden border-b border-line">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img} alt={imgAlt} className="absolute inset-0 size-full object-cover object-[50%_35%]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/40 md:to-transparent" />
-        <div className="relative mx-auto max-w-6xl px-4 py-12 md:py-20">
-          <div className="max-w-xl">
-            {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
-            {tag && <div className="mb-3"><StatusTag kind={tag} /></div>}
-            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">{title}</h1>
-            {sub && <p className="mt-3 text-ink/75 text-lg">{sub}</p>}
-            {children}
-            {guide && <PageGuide view={guide} />}
-          </div>
-        </div>
-      </section>
-    );
-  }
-  return (
-    <section className="hero-bg border-b border-line">
-      <div className={`mx-auto max-w-6xl px-4 py-10 md:py-14 ${img ? "grid md:grid-cols-[1.25fr_.75fr] gap-8 items-center" : ""}`}>
-        <div>
-          {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
-          {tag && <div className="mb-3"><StatusTag kind={tag} /></div>}
-          <h1 className="text-3xl md:text-[2.75rem] md:leading-[1.1] font-semibold tracking-tight">{title}</h1>
-          {sub && <p className="mt-3 max-w-2xl text-ink/70 text-lg">{sub}</p>}
+          <h1 className="text-2xl md:text-[2rem] md:leading-10 font-semibold tracking-tight">{title}</h1>
           {children}
-          {guide && <PageGuide view={guide} />}
         </div>
         {img && (
           <div className="photo hidden md:block aspect-[4/3]">

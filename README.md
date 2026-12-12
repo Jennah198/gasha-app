@@ -1,11 +1,11 @@
 # Gasha (ጋሻ): digital-abuse analysis & support, disguised as a calculator
 
-BRUH-Enat Women's Tech Innovation Hackathon 2026 prototype. Amharic-first, with Afaan Oromo and English. Privacy-first, no accounts.
+BRUH-Enat Women's Tech Innovation Hackathon 2026 prototype. Amharic-first, with Afaan Oromo and English. Privacy-first: the open sections need no account; My space (analysis, vault, chat, community) needs sign-in plus a second lock.
 
 ```bash
 npm install
 cp .env.example .env.local   # optional: add ANTHROPIC_API_KEY
-npm run dev                  # http://localhost:3000 → calculator → create a passcode (6–12 keys with a digit and a symbol, e.g. 58×3+71), then type it and press =
+npm run dev                  # http://localhost:3000 → calculator → create a passcode (6–16 keys with two symbols side by side, e.g. 123++865−965), then type it and press =
 npm run eval                 # score the pipeline on the labelled synthetic corpus
 ```
 
