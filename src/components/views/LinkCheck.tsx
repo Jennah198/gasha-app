@@ -40,9 +40,9 @@ export default function LinkCheck() {
               {res.signals.length === 0 && <li className="text-ink/70">{tx("No warning signs in the address itself.", "በአድራሻው ውስጥ የማስጠንቀቂያ ምልክት የለም።")}</li>}
             </ul>
             <div className="mt-5 rounded-xl bg-lilac p-4 text-sm text-ink/80">
-              <b>{tx("Safer habit:", "ደህንነቱ የተጠበቀ ልማድ፦")}</b> {tx("Open the official app or type the address you know instead. No real service asks for your login code in a chat. New scam sites may not be known yet, so “no known issue” is not a guarantee.", "ከመንካት ይልቅ ይፋዊውን መተግበሪያ ይክፈቱ ወይም የሚያውቁትን አድራሻ ይጻፉ። እውነተኛ አገልግሎት በቻት የመግቢያ ኮድ አይጠይቅም። አዲስ የማጭበርበሪያ ገጾች ገና ላይታወቁ ስለሚችሉ “ችግር አልተገኘም” ዋስትና አይደለም።")}
+              <b>{tx("Safer habit:", "ደህንነቱ የተጠበቀ ልማድ፦")}</b> {tx("Instead of tapping, open the official app or type the address you already know. No real service will ask for your login code in a chat. New scam sites may not be known yet, so “no known issue” is not a guarantee.", "ከመንካት ይልቅ ይፋዊውን መተግበሪያ ይክፈቱ ወይም የሚያውቁትን አድራሻ ይጻፉ። እውነተኛ አገልግሎት በቻት የመግቢያ ኮድ አይጠይቅም። አዲስ የማጭበርበሪያ ገጾች ገና ላይታወቁ ስለሚችሉ “ችግር አልተገኘም” ዋስትና አይደለም።")}
             </div>
-            <p className="mt-3 text-xs text-ink/45">{tx("Checks: scheme, encryption, IP hosts, '@' tricks, punycode look-alikes, shorteners, risky endings, brand impersonation (Telegram, WhatsApp, telebirr, CBE…).", "ፍተሻዎች፦ ምስጠራ፣ IP፣ '@'፣ ተመሳሳይ ፊደሎች፣ አጭር ሊንኮች፣ የብራንድ ማስመሰል።")}</p>
+            <p className="mt-3 text-xs text-ink/45">{tx("Checks: scheme, encryption, IP hosts, '@' tricks, punycode look-alikes, shorteners, risky endings, brand impersonation (Telegram, WhatsApp, telebirr, CBE…). Reputation databases are a planned server-side integration.", "ፍተሻዎች፦ ምስጠራ፣ IP፣ '@'፣ ተመሳሳይ ፊደሎች፣ አጭር ሊንኮች፣ የብራንድ ማስመሰል።")}</p>
           </div>
         )}
         <div className="mt-6 flex items-center gap-2 text-xs text-ink/50"><Icon name="lock" className="size-4" />{tx("Following OWASP SSRF guidance: user links are never fetched by a server.", "የOWASP መመሪያን በመከተል፦ ሊንኮች በሰርቨር አይከፈቱም።")}</div>

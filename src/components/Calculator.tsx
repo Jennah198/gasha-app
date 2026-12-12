@@ -1,12 +1,12 @@
 "use client";
 // The disguise. Looks and behaves like a stock phone calculator.
 //  - First visit on a device: the calculator asks the person to create a passcode on its own
-//    keypad (6–12 keys, digits plus at least one symbol, no easy patterns). It's typed twice to confirm.
+//    keypad (digits plus at least one symbol, e.g. 12+34). It's typed twice to confirm.
 //  - After that: a fully working calculator. Typing the passcode and pressing "=" opens the app.
 //    A wrong passcode just calculates, so nothing reveals that there is anything behind it.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LANGS, type Lang } from "@/lib/i18n";
-import { checkPin, hasPin, pinProblem, pinStrength, prefLang, setPin } from "@/lib/lock";
+import { checkPin, hasPin, pinProblem, prefLang, setPin } from "@/lib/lock";
 
 type Op = "+" | "−" | "×" | "÷" | null;
 const KEYS: { k: string; kind: "fn" | "op" | "num"; wide?: boolean }[] = [
@@ -22,26 +22,20 @@ const COPY = {
   create: { am: "የይለፍ ኮድ ይፍጠሩ", om: "Koodii iccitii uumi", en: "Create your passcode" },
   confirm: { am: "ለማረጋገጥ ኮዱን እንደገና ይጻፉ፣ ከዚያ =", om: "Mirkaneessuuf koodii irra deebi'ii barreessi, achi =", en: "Type it again to confirm, then =" },
   mismatch: { am: "አልተመሳሰሉም። እንደገና ይጀምሩ።", om: "Wal hin simne. Irra deebi'ii jalqabi.", en: "They didn't match. Start again." },
-  short: { am: "ቢያንስ 6 ቁልፎች ያስፈልጋሉ።", om: "Yoo xiqqaate furtuu 6 barbaachisa.", en: "Use at least 6 keys." },
+  short: { am: "ቢያንስ 4 ቁልፎች ያስፈልጋሉ።", om: "Yoo xiqqaate furtuu 4 barbaachisa.", en: "Use at least 4 keys." },
   long: { am: "ከ12 ቁልፎች አይበልጥ።", om: "Furtuu 12 hin caalin.", en: "Use at most 12 keys." },
   digit: { am: "ቢያንስ አንድ ቁጥር ይጨምሩ።", om: "Yoo xiqqaate lakkoofsa tokko dabali.", en: "Add at least one number." },
   symbol: { am: "ቢያንስ አንድ ምልክት ይጨምሩ (+ − × ÷ . %)።", om: "Yoo xiqqaate mallattoo tokko dabali (+ − × ÷ . %).", en: "Add at least one symbol (+ − × ÷ . %)." },
-  weak: { am: "በቀላሉ ሊገመት ይችላል። ምሳሌውን፣ ድግግሞሽንና እንደ 123456 ያሉ ተከታታይ ቁጥሮችን ያስወግዱ።", om: "Salphaatti tilmaamama. Fakkeenya, irra deebii fi tartiiba akka 123456 hin fayyadamin.", en: "Too easy to guess. Avoid the example, repeats and runs like 123456." },
   recover: { am: "ኮዱን ከረሱ ልንመልሰው አንችልም። የተሳሳተ ኮድ ዝም ብሎ ያሰላል።", om: "Koodii yoo irraanfatte deebisuu hin dandeenyu. Koodiin dogoggoraa herrega qofa hojjeta.", en: "We can't recover a forgotten code. A wrong code just calculates." },
   show: { am: "አሳይ", om: "Agarsiisi", en: "Show" },
   hide: { am: "ደብቅ", om: "Dhoksi", en: "Hide" },
 };
-const STRENGTH = {
-  weak: { am: "ጥንካሬ፦ ደካማ", om: "Cimina: laafaa", en: "Strength: weak", color: "bg-[#ff453a]" },
-  ok: { am: "ጥንካሬ፦ መካከለኛ", om: "Cimina: giddu-galeessa", en: "Strength: okay", color: "bg-[#ff9f0a]" },
-  strong: { am: "ጥንካሬ፦ ጠንካራ", om: "Cimina: cimaa", en: "Strength: strong", color: "bg-[#30d158]" },
-};
 
 // How to get in, shown on first load in the language currently picked on the switch.
 const HOW: Record<Lang, string> = {
-  am: "ከ6 እስከ 12 ቁልፎች ያሉት፣ ቁጥሮችና አንድ ምልክት ያለው ኮድ ፈጥረው = ይጫኑ። ከዚያ በኋላ ኮድዎን ጽፈው = ሲጫኑ ጋሻ ይከፈታል።",
-  om: "Koodii furtuu 6 hanga 12 qabu, lakkoofsaa fi mallattoo tokko of keessaa qabu uumiitii = tuqi. Booda koodii kee barreessiitii yommuu = tuqxu Gaashaan ni banama.",
-  en: "Create a 6–12 key code with numbers and a symbol, then press =. After that, type it and press = to open Gasha.",
+  am: "ቁጥሮችና አንድ ምልክት ያለው ኮድ ፈጥረው = ይጫኑ። ከዚያ በኋላ ሁልጊዜ ኮድዎን ጽፈው = ሲጫኑ ጋሻ ይከፈታል።",
+  om: "Koodii lakkoofsaa fi mallattoo tokko qabu uumiitii = tuqi. Booda yeroo hunda koodii kee barreessiitii yommuu = tuqxu Gaashaan ni banama.",
+  en: "Create a code with numbers and a symbol, then press =. After that, type your code and press = to open Gasha.",
 };
 const BRAND: Record<Lang, string> = { am: "ጋሻ", om: "Gaashaa", en: "Gasha" };
 const EXAMPLE = ["1", "2", "+", "3", "4", "="];
@@ -70,6 +64,7 @@ export default function Calculator({ onUnlock }: { onUnlock: (lang: Lang) => voi
   const [op, setOp] = useState<Op>(null);
   const [fresh, setFresh] = useState(true);
   const seq = useRef("");
+  const checking = useRef(false);
 
   useEffect(() => {
     // localStorage is only readable in the browser, after hydration.
@@ -95,11 +90,16 @@ export default function Calculator({ onUnlock }: { onUnlock: (lang: Lang) => voi
     onUnlock(lang);
   }, [mode, entry, first, lang, onUnlock]);
 
-  const calcPress = useCallback((k: string) => {
+  const calcPress = useCallback(async (k: string) => {
     if (k === "=") {
-      // Checked in the background so the sum shows at once: a pause after "=" would give the disguise away.
-      void checkPin(seq.current).then((ok) => { if (ok) onUnlock(prefLang() ?? lang); });
+      const typed = seq.current;
       seq.current = "";
+      if (!checking.current && !pinProblem(typed)) {
+        checking.current = true;
+        const ok = await checkPin(typed);
+        checking.current = false;
+        if (ok) { onUnlock(prefLang() ?? lang); return; }
+      }
     } else if (k === "AC") seq.current = "";
     else seq.current = (seq.current + k).slice(-24);
 
@@ -152,10 +152,6 @@ export default function Calculator({ onUnlock }: { onUnlock: (lang: Lang) => voi
             </div>
             <p lang={lang} className="mt-2 text-[13px] text-white/85">{HOW[lang]}</p>
             <p className="mt-2 text-white/45 text-[12px]">{COPY.recover[lang]}</p>
-            {mode === "setup" && entry && !note && (() => {
-              const st = STRENGTH[pinStrength(entry)];
-              return <p className="mt-2 flex items-center gap-1.5 text-[12px] text-white/70"><span aria-hidden="true" className={`size-2 rounded-full ${st.color}`} />{st[lang]}</p>;
-            })()}
             {note &&<p role="alert" className="mt-2 font-semibold text-[#FFC5D3]">{COPY[note][lang]}</p>}
           </div>
         )}

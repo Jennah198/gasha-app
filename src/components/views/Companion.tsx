@@ -2,9 +2,9 @@
 import { useRef, useState } from "react";
 import { useI18n, useTx } from "@/lib/i18n";
 import { Icon, PageHead } from "../ui";
-import { offlineAnswer, type CompanionSource } from "@/lib/companion-offline";
 
-interface Msg { role: "user" | "assistant"; text: string; sources?: CompanionSource[]; urgent?: boolean; mode?: string }
+interface Src { n: number; id: string; title: string; publisher: string; url: string | null; review: string }
+interface Msg { role: "user" | "assistant"; text: string; sources?: Src[]; urgent?: boolean; mode?: string }
 
 function Rich({ text }: { text: string }) {
   // Minimal, safe markdown: **bold** and [n] citation chips. No HTML injection.
@@ -41,17 +41,13 @@ export default function Companion() {
     setMsgs((m) => [...m, { role: "user", text: question }]);
     setQ("");
     setBusy(true);
-    let d: { answer?: string; sources?: CompanionSource[]; urgent?: boolean; mode?: string };
     try {
-      // Offline, or the server can't be reached: answer on this device from the bundled sources.
-      if (!navigator.onLine) throw new Error("offline");
       const res = await fetch("/api/companion", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question, lang, history }) });
-      if (!res.ok) throw new Error(String(res.status));
-      d = await res.json();
+      const d = await res.json();
+      setMsgs((m) => [...m, { role: "assistant", text: d.answer ?? tx("Something went wrong.", "ችግር ተፈጥሯል።"), sources: d.sources, urgent: d.urgent, mode: d.mode }]);
     } catch {
-      d = offlineAnswer(question, lang);
+      setMsgs((m) => [...m, { role: "assistant", text: tx("I couldn't connect. If you are in danger, call 991 if it is safe to do so.", "መገናኘት አልተቻለም። አደጋ ላይ ከሆኑና ደህንነቱ የተጠበቀ ከሆነ 991 ይደውሉ።") }]);
     }
-    setMsgs((m) => [...m, { role: "assistant", text: d.answer ?? tx("Something went wrong.", "ችግር ተፈጥሯል።"), sources: d.sources, urgent: d.urgent, mode: d.mode }]);
     setBusy(false);
     setTimeout(() => end.current?.scrollIntoView({ behavior: "smooth" }), 50);
   }
@@ -65,7 +61,7 @@ export default function Companion() {
             {msgs.length === 0 && (
               <div className="text-center py-6">
                 <div className="mx-auto size-14 rounded-2xl bg-blush text-rose grid place-items-center"><Icon name="chat" className="size-7" /></div>
-                <p className="mt-3 text-ink/70">{tx("Ask a question or pick one below.", "ጥያቄ ይጠይቁ ወይም ከታች አንዱን ይምረጡ።")}</p>
+                <p className="mt-3 text-ink/70">{tx("Ask anything about digital safety, keeping evidence, your rights, or where to find help.", "ስለ ዲጂታል ደህንነት፣ ማስረጃ ማስቀመጥ፣ መብቶችዎ ወይም እርዳታ የት እንደሚገኝ ይጠይቁ።")}</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">{suggestions.map((s) => <button key={s} onClick={() => ask(s)} className="rounded-full border border-line px-4 py-2 text-sm hover:border-rose hover:bg-rose/5">{s}</button>)}</div>
               </div>
             )}
@@ -73,12 +69,11 @@ export default function Companion() {
               <div key={i} className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-ink text-white px-4 py-2.5">{m.text}</div>
             ) : (
               <div key={i} className="max-w-[92%] space-y-2">
-                {m.mode === "offline" && <div className="text-xs font-semibold text-ink/55 flex items-center gap-1.5"><Icon name="book" className="size-4" />{tx("Offline answer from saved sources", "ከተቀመጡ ምንጮች የተገኘ ከመስመር ውጭ መልስ")}</div>}
                 {m.urgent && <div className="rounded-xl bg-rose text-white p-3 text-sm font-semibold flex gap-2"><Icon name="alert" className="size-5 shrink-0" />{t("urgent_banner")}</div>}
                 <div className="rounded-2xl rounded-bl-md bg-lilac px-4 py-3 text-[15px] space-y-1"><Rich text={m.text} /></div>
                 {m.sources && m.sources.length > 0 && (
                   <div className="text-xs space-y-1">
-                    <div className="font-bold text-ink/50">{t("sources")} {(m.mode === "extractive" || m.mode === "offline") && <span className="font-normal">· {tx("shown directly from the source library (AI not used)", "ከምንጭ ቤተ-መጽሐፍት በቀጥታ (AI አልተጠቀመም)")}</span>}</div>
+                    <div className="font-bold text-ink/50">{t("sources")} {m.mode === "extractive" && <span className="font-normal">· {tx("shown directly from the source library (AI not used)", "ከምንጭ ቤተ-መጽሐፍት በቀጥታ (AI አልተጠቀመም)")}</span>}</div>
                     {m.sources.map((s) => (
                       <div key={s.n} className="flex gap-2 items-start"><span className="chip bg-rose/10 text-rose px-1.5 py-0">{s.n}</span>
                         <span>{s.url ? <a className="underline hover:text-rose" href={s.url} target="_blank" rel="noreferrer noopener">{s.title}</a> : s.title} <span className="text-ink/45">· {s.publisher}{s.review !== "verbatim_source" ? ` · ${s.review === "pending_verification" ? tx("pending verification", "ማረጋገጫ በመጠባበቅ") : tx("draft, pending expert review", "ረቂቅ")}` : ""}</span></span></div>
