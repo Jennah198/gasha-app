@@ -1,6 +1,6 @@
 // Offline cache. Neutral names on purpose: the cache shows up in browser storage settings.
 // Bump VERSION to drop every cached file on the next activation.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `calc-${VERSION}`;
 
 // Same-origin files that never change for a given URL: hashed build output, bundled samples,

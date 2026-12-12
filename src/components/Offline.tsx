@@ -48,8 +48,8 @@ export function OfflineBanner() {
     <div role="status" className="bg-lilac text-ink/80 text-sm border-b border-line">
       <p className="mx-auto max-w-6xl px-4 py-2">
         {tx(
-          "You're offline. Analysis on this device, your vault, the directory, Learn and link check still work.",
-          "ከመስመር ውጭ ነዎት። በዚህ መሣሪያ ላይ የሚደረግ ትንተና፣ ማስቀመጫዎ፣ የአገልግሎት ማውጫው፣ ግንዛቤ እና ሊንክ ፍተሻ አሁንም ይሰራሉ።",
+          "You're offline. Everything works except AI chat answers, community, maps and videos.",
+          "ከመስመር ውጭ ነዎት። ከAI ቻት መልሶች፣ ማኅበረሰብ፣ ካርታና ቪዲዮዎች በስተቀር ሁሉም ይሠራል።",
         )}
       </p>
     </div>

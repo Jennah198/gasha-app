@@ -5,13 +5,13 @@
 //  3. Next visits: only the second lock, unless the session has ended on the server.
 import { useEffect, useRef, useState } from "react";
 import { useTx } from "@/lib/i18n";
-import { authenticate, getToken, sessionValid, type AuthError } from "@/lib/account";
+import { authenticate, getToken, sessionValid, setConsent, type AuthError } from "@/lib/account";
 import { checkLock, lockKind, lockProblem, setLock, waitMs, type LockKind } from "@/lib/applock";
 import { Icon, SecretInput } from "./ui";
 
-type Stage = "loading" | "auth" | "setup" | "unlock";
+type Stage = "loading" | "auth" | "consent" | "setup" | "unlock";
 
-export default function PrivateGate({ onUnlock }: { onUnlock: () => void }) {
+export default function PrivateGate({ onUnlock }: { onUnlock: (secret: string) => void }) {
   const [stage, setStage] = useState<Stage>("loading");
 
   useEffect(() => {
@@ -23,14 +23,15 @@ export default function PrivateGate({ onUnlock }: { onUnlock: () => void }) {
   return (
     <section className="mx-auto max-w-sm px-4 py-12 md:py-16">
       <div className="grid place-items-center size-12 rounded-2xl bg-raised text-ink/70 mx-auto"><Icon name="lock" className="size-6" /></div>
-      {stage === "auth" && <Auth onDone={() => setStage("setup")} />}
+      {stage === "auth" && <Auth onDone={(askConsent) => setStage(askConsent ? "consent" : "setup")} />}
+      {stage === "consent" && <Consent onDone={() => setStage("setup")} />}
       {stage === "setup" && <Setup onDone={onUnlock} />}
       {stage === "unlock" && <Unlock onDone={onUnlock} onForgot={() => setStage("auth")} onExpired={() => setStage("auth")} />}
     </section>
   );
 }
 
-function Auth({ onDone }: { onDone: () => void }) {
+function Auth({ onDone }: { onDone: (askConsent: boolean) => void }) {
   const tx = useTx();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [id, setId] = useState("");
@@ -52,9 +53,9 @@ function Auth({ onDone }: { onDone: () => void }) {
     setBusy(true);
     const r = await authenticate(mode, id, pw);
     setBusy(false);
-    if (r) return setErr(r);
+    if ("error" in r) return setErr(r.error);
     setPw("");
-    onDone();
+    onDone(r.me.consent === null);
   }
 
   return (
@@ -111,7 +112,26 @@ function SecretEntry({ kind, onSubmit, label }: { kind: LockKind; onSubmit: (s: 
   );
 }
 
-function Setup({ onDone }: { onDone: () => void }) {
+/** Asked once per account, after sign-in. Unticked by default; saying no changes nothing else. */
+function Consent({ onDone }: { onDone: () => void }) {
+  const tx = useTx();
+  const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="mt-6">
+      <h1 className="text-center text-2xl font-semibold">{tx("Help improve the analysis?", "ትንተናውን ለማሻሻል ይረዳሉ?")}</h1>
+      <p className="mt-4 text-[15px] leading-6 text-ink/70">{tx("With your permission, Gasha may use the messages you analyse, with names, phone numbers and other personal details removed, to train and improve its AI. You can change this any time in Privacy.", "በፈቃድዎ፣ ጋሻ የሚተነትኗቸውን መልዕክቶች ስሞች፣ ስልክ ቁጥሮችና ሌሎች የግል መረጃዎች ተወግደው AIውን ለማሰልጠንና ለማሻሻል ሊጠቀምባቸው ይችላል። ይህን በማንኛውም ጊዜ በግላዊነት ገጽ መቀየር ይችላሉ።")}</p>
+      <label className="mt-5 flex items-start gap-3 rounded-xl border border-line p-4 cursor-pointer has-[:checked]:border-ink">
+        <input type="checkbox" className="mt-0.5 size-5 accent-ink shrink-0" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+        <span className="text-[15px] leading-6">{tx("I agree to let Gasha use my de-identified data to improve its AI", "ጋሻ ማንነቴ የማይታወቅበትን መረጃዬን AIውን ለማሻሻል እንዲጠቀም እስማማለሁ")}</span>
+      </label>
+      <p className="mt-3 text-sm text-ink/50">{tx("Saying no changes nothing about what you can use.", "አለመስማማት የሚጠቀሙበትን ምንም አይቀይርም።")}</p>
+      <button className="btn btn-dark w-full mt-6" disabled={busy} onClick={async () => { setBusy(true); await setConsent(agree); onDone(); }}>{tx("Continue", "ቀጥል")}</button>
+    </div>
+  );
+}
+
+function Setup({ onDone }: { onDone: (secret: string) => void }) {
   const tx = useTx();
   const [kind, setKind] = useState<LockKind>("pin");
   const [first, setFirst] = useState<string | null>(null);
@@ -132,7 +152,7 @@ function Setup({ onDone }: { onDone: () => void }) {
     }
     if (s !== first) { setFirst(null); return setErr(tx("They didn't match. Start again.", "አልተመሳሰሉም። እንደገና ይጀምሩ።")); }
     await setLock(kind, s);
-    onDone();
+    onDone(s);
   }
 
   return (
@@ -145,7 +165,7 @@ function Setup({ onDone }: { onDone: () => void }) {
   );
 }
 
-function Unlock({ onDone, onForgot, onExpired }: { onDone: () => void; onForgot: () => void; onExpired: () => void }) {
+function Unlock({ onDone, onForgot, onExpired }: { onDone: (secret: string) => void; onForgot: () => void; onExpired: () => void }) {
   const tx = useTx();
   const kind = lockKind() ?? "pin";
   const [err, setErr] = useState<string | null>(null);
@@ -159,7 +179,7 @@ function Unlock({ onDone, onForgot, onExpired }: { onDone: () => void; onForgot:
     if (!ok) { setBusy(false); return setErr(tx("Wrong. Try again.", "ተሳስቷል። እንደገና ይሞክሩ።")); }
     // Offline counts as valid; only a session the server has ended asks for sign-in again.
     if (!(await sessionValid())) { setBusy(false); return onExpired(); }
-    onDone();
+    onDone(s);
   }
 
   return (

@@ -16,7 +16,7 @@ export default function FindingCard({ f, conv, nameOf, onSave, onDismiss, onCorr
   defaultOpen?: boolean; f: Finding; conv: NormalizedConversation; nameOf: (pid: string) => string;
   onSave: () => void; onDismiss: () => void; onCorrect: (note: string) => void; onEvidence: (id: string) => void;
 }) {
-  const { t, lang } = useI18n();
+  const { t, base: lang } = useI18n();
   const tx = useTx();
   const pick = usePick();
   const [open, setOpen] = useState(defaultOpen);

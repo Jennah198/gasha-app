@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { KB, type KbEntry } from "@/lib/kb";
-import { useI18n, usePick, useTx } from "@/lib/i18n";
+import { useI18n, usePick, useTx, BCP47 } from "@/lib/i18n";
 import { mapsUrl, PLACES, PLACES_FOR_KB } from "@/data/places";
 import { DHS_ET_2016 } from "@/data/dhs";
 import { Icon, PageHead } from "../ui";
@@ -23,7 +23,7 @@ export default function Learn() {
     speechSynthesis.cancel();
     if (speaking === e.id) return setSpeaking(null);
     const u = new SpeechSynthesisUtterance(pick(e, "summary"));
-    u.lang = lang === "am" ? "am-ET" : lang === "om" ? "om-ET" : "en-US";
+    u.lang = BCP47[lang];
     u.onend = () => setSpeaking(null);
     setSpeaking(e.id);
     speechSynthesis.speak(u);

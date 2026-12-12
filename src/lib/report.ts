@@ -1,7 +1,7 @@
 // Human-friendly exports of vault items: a print-ready PDF report and a Word (.docx) document.
 // Everything is built in the browser; nothing is uploaded. Filenames stay neutral ("notes-…").
 "use client";
-import type { Lang } from "./i18n";
+import { FALLBACK, type Lang } from "./i18n";
 import { fmtEth, fmtGreg } from "./ethdate";
 import { mediaBlob, type VaultItem } from "./vault";
 
@@ -35,8 +35,8 @@ const LBL: L = {
     om: "Kuusaa ragaa dhuunfaa irraa kan qophaa'e. SHA-256n yeroo olkaa'amaniitti fudhatame; erga sanaa jijjiiramuu dhabuu agarsiisa, garuu dhugummaa seeraa hin mirkaneessu. Argannoon mallattoo ofumaan uumame malee murtee seeraa miti.",
   },
 };
-const t = (k: string, lang: Lang) => LBL[k][lang];
-const dual = (iso: string, lang: Lang) => (lang === "en" ? `${fmtGreg(iso, lang)} (${fmtEth(iso, lang)})` : `${fmtEth(iso, lang)} (${fmtGreg(iso, lang)})`);
+const t = (k: string, lang: Lang) => LBL[k][FALLBACK[lang]];
+const dual = (iso: string, l: Lang, lang = FALLBACK[l]) => (lang === "en" ? `${fmtGreg(iso, lang)} (${fmtEth(iso, lang)})` : `${fmtEth(iso, lang)} (${fmtGreg(iso, lang)})`);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const kb = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.ceil(n / 1024)} KB`);
 const fname = (ext: string) => `notes-${new Date().toISOString().slice(0, 10)}.${ext}`;

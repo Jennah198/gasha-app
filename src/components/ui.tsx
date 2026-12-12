@@ -43,6 +43,13 @@ const PATHS: Record<string, string> = {
   moon: "M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z",
   play: "M8 5v14l11-7z",
   home: "M4 11l8-7 8 7M6 9.5V20h12V9.5",
+  bell: "M6 16V11a6 6 0 0112 0v5l1.5 2h-15L6 16zM10 20a2 2 0 004 0",
+  at: "M16 12a4 4 0 11-8 0 4 4 0 018 0zM16 12v1.5a2.5 2.5 0 005 0V12a9 9 0 10-3.5 7.1",
+  flag: "M5 21V4M5 4h11l-2 4 2 4H5",
+  reply: "M10 8L4 13l6 5M4 13h10a6 6 0 016 6",
+  route: "M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM6 15V9a3 3 0 013-3h7M18 9v6a3 3 0 01-3 3H8",
+  locate: "M12 19a7 7 0 100-14 7 7 0 000 14zM12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3",
+  globe: "M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z",
 };
 
 export function Icon({ name, className = "size-5" }: { name: string; className?: string }) {

@@ -4,7 +4,7 @@
 // Videos: checked on YouTube (title and channel via oEmbed, Dec 2026). All are in English.
 import type { Lang } from "@/lib/i18n";
 
-type T = Record<Lang, string>;
+type T = { en: string; am: string; om: string } & Partial<Record<Lang, string>>;
 export interface Lesson { id: string; title: T; points: T[]; video?: { id: string; title: string; channel: string } }
 
 export const LESSONS: Lesson[] = [

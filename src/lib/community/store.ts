@@ -9,6 +9,9 @@ export interface StoredPost extends PublicPost {
   tokenHash: string | null; // sha256 of the author's delete token (token lives only in the author's tab)
   reports: number;
   flags: HoldReason[];
+  authorKey?: string;     // account key of the author (server only, never sent to browsers)
+  mentionKeys?: string[]; // accounts @mentioned, notified once the post is published
+  reportedBy?: string[];  // hashed account keys that reported it, so one person counts once
 }
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";

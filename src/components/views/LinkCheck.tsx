@@ -5,7 +5,7 @@ import { useI18n, useTx } from "@/lib/i18n";
 import { Icon, PageHead } from "../ui";
 
 export default function LinkCheck() {
-  const { t, lang } = useI18n();
+  const { t, base: lang } = useI18n();
   const tx = useTx();
   const [url, setUrl] = useState("");
   const [res, setRes] = useState<ReturnType<typeof checkLink> | null>(null);

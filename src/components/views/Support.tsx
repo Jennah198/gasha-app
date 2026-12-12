@@ -7,6 +7,7 @@ import { Icon, PageHead } from "../ui";
 import { useNav } from "../nav";
 import { DualDate } from "../DateBits";
 import { useOnline } from "../Offline";
+import SafeRoute, { type Destination } from "./SafeRoute";
 
 type Pinned = Place & { lat: number; lon: number };
 const hasPin = (p: Place): p is Pinned => p.lat != null && p.lon != null;
@@ -43,7 +44,7 @@ function popupNode(p: Pinned, lang: Lang, directions: string) {
 const isDesktop = () => matchMedia("(min-width: 1024px)").matches;
 
 export default function Support() {
-  const { lang } = useI18n();
+  const { base: lang } = useI18n();
   const tx = useTx();
   const pick = usePick();
   const online = useOnline();
@@ -64,6 +65,12 @@ export default function Support() {
   const [mapOn, setMapOn] = useState(() => PINNED.some((p) => p.id === focusId));
   const [ready, setReady] = useState(false);
   const [mapErr, setMapErr] = useState(false);
+  const [routeTo, setRouteTo] = useState<Destination | null>(null);
+  const guideBox = useRef<HTMLDivElement>(null);
+  const guideTo = (p: Pinned) => {
+    setRouteTo({ lat: p.lat, lon: p.lon, name: field(p, "name", lang), kind: p.category === "legal" ? "legal" : "one_stop" });
+    requestAnimationFrame(() => guideBox.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
 
   // Create the map once. Offline before it loads: wait (the panel says why). Offline after: keep it.
   const live = mapOn && (online || ready);
@@ -175,6 +182,9 @@ export default function Support() {
           </a>
         </div>
       </PageHead>
+      <div ref={guideBox} className="mx-auto max-w-6xl px-4 pt-8 scroll-mt-20">
+        <SafeRoute key={routeTo ? `${routeTo.lat},${routeTo.lon}` : "near"} to={routeTo} onClose={() => setRouteTo(null)} />
+      </div>
       {/* Phones: controls, map, list in one column. Desktop: controls and list left, map sticky right. */}
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-6 gap-y-4 items-start">
         <div className="card p-5 lg:col-start-1">
@@ -254,7 +264,8 @@ export default function Support() {
               <div className="mt-4 flex flex-wrap gap-2">
                 {p.phone && <a href={`tel:${p.phone}`} className="btn btn-primary min-h-10 text-sm"><Icon name="phone" className="size-4" />{p.phone}</a>}
                 {hasPin(p) && <button className="btn btn-ghost min-h-10 text-sm" onClick={() => showOnMap(p.id)}><Icon name="pin" className="size-4" />{tx("Show on map", "በካርታ አሳይ")}</button>}
-                {p.category !== "emergency" && <a href={mapsUrl(p)} target="_blank" rel="noreferrer noopener" className="btn btn-ghost min-h-10 text-sm"><Icon name="map" className="size-4" />{hasPin(p) ? tx("Directions", "አቅጣጫ") : tx("Search on map", "በካርታ ፈልግ")}</a>}
+                {hasPin(p) && p.category !== "emergency" && online && <button className="btn btn-dark min-h-10 text-sm" onClick={() => guideTo(p)}><Icon name="route" className="size-4" />{tx("Directions", "አቅጣጫ")}</button>}
+                {!hasPin(p) && p.category !== "emergency" && <a href={mapsUrl(p)} target="_blank" rel="noreferrer noopener" className="btn btn-ghost min-h-10 text-sm"><Icon name="map" className="size-4" />{tx("Search on map", "በካርታ ፈልግ")}</a>}
               </div>
             </article>
           ))}

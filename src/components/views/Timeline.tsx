@@ -7,7 +7,7 @@ import type { Finding, NormalizedConversation } from "@/lib/types";
 
 export default function Timeline({ conv, findings, onPick }: { conv: NormalizedConversation; findings: Finding[]; onPick: (id: string) => void }) {
   const tx = useTx();
-  const { lang } = useI18n();
+  const { base: lang } = useI18n();
   const short = (iso: string) => { if (lang === "en") return iso.slice(5); const e = toEth(iso)!; return `${ETH_MONTHS[lang][e.month - 1].slice(0, lang === "am" ? 3 : 4)} ${e.day}`; };
   const self = new Set(conv.participants.filter((p) => p.is_self).map((p) => p.participant_id));
   const msgs = conv.messages.filter((m) => m.timestamp && m.kind !== "service");

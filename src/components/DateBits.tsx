@@ -6,7 +6,7 @@ import { ETH_MONTHS, daysInEthMonth, ethToIso, fmtEth, fmtGreg, toEth } from "@/
 
 /** "ኅዳር 26, 2019 ዓ.ም. · Dec 5, 2026": Ethiopian first in Amharic/Oromo, Gregorian first in English. */
 export function DualDate({ iso, className = "" }: { iso: string | null | undefined; className?: string }) {
-  const { lang } = useI18n();
+  const { base: lang } = useI18n();
   if (!iso) return null;
   const eth = fmtEth(iso, lang), greg = fmtGreg(iso, lang);
   return (
@@ -18,7 +18,7 @@ export function DualDate({ iso, className = "" }: { iso: string | null | undefin
 
 /** Date input with an Ethiopian / Gregorian calendar switch. Value is always ISO yyyy-mm-dd. */
 export function DateInput({ value, onChange, label, compact = false }: { value: string; onChange: (iso: string) => void; label: string; compact?: boolean }) {
-  const { lang } = useI18n();
+  const { base: lang } = useI18n();
   const [cal, setCal] = useState<"eth" | "greg">(lang === "en" ? "greg" : "eth");
   const today = new Date().toISOString().slice(0, 10);
   const e = toEth(value || today)!;

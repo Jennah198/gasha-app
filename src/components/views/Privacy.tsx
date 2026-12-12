@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getMe, getToken, setConsent } from "@/lib/account";
 import { useTx } from "@/lib/i18n";
 import { needsStrongerPin, pinProblem, setPin } from "@/lib/lock";
 import { PageHead, SecretInput } from "../ui";
@@ -10,16 +11,17 @@ export default function Privacy() {
     [tx("Your chat export file", "የቻት ኤክስፖርት ፋይልዎ"), tx("Read in this browser only", "በዚህ ብራውዘር ብቻ ይነበባል"), tx("Never uploaded or stored", "አይጫንም፣ አይቀመጥም")],
     [tx("Messages, AI mode", "መልዕክቶች (AI ሁነታ)"), tx("Names → “Person A/B”; phones, emails, handles, URL paths removed. Sent once to the classifier", "ስሞች → “Person A/B”፤ ስልክ፣ ኢሜይል፣ ሊንክ ይወገዳሉ። አንድ ጊዜ ይላካሉ"), tx("Not stored or logged by this app's server. Processed by the AI provider under its API terms", "በሰርቨራችን አይቀመጥም")],
     [tx("Messages, on-device mode", "መልዕክቶች (በመሣሪያ ሁነታ)"), tx("Never leave the device", "ከመሣሪያው አይወጡም"), "—"],
-    [tx("Vault (session)", "ማስቀመጫ (ክፍለ ጊዜ)"), tx("Tab memory", "የትር ማህደረ ትውስታ"), tx("Erased on quick exit / tab close", "በፈጥኖ ውጣ ይጠፋል")],
-    [tx("Vault (device)", "ማስቀመጫ (መሣሪያ)"), tx("IndexedDB, AES-256-GCM with your passphrase", "IndexedDB፣ በይለፍ ሐረግዎ ተመስጥሮ"), tx("Until you delete it", "እስኪያጠፉት")],
+    [tx("Vault", "ማስቀመጫ"), tx("This device only, AES-256-GCM, opened by your My space lock", "በዚህ መሣሪያ ብቻ፣ AES-256-GCM፣ በየግል ቦታዬ መቆለፊያ የሚከፈት"), tx("Until you delete it", "እስኪያጠፉት")],
     [tx("Companion questions", "የአጋዡ ጥያቄዎች"), tx("Sent to the server to retrieve sources (and to the AI provider, if configured)", "ምንጮችን ለማግኘት ወደ ሰርቨር ይላካሉ"), tx("Not stored; no chat history kept", "አይቀመጡም")],
-    [tx("Location", "አካባቢ"), tx("Only if you tap “use my location”. Rounded, in memory", "“አካባቢዬን ተጠቀም” ሲነኩ ብቻ"), tx("Never sent to our server", "ወደ ሰርቨራችን አይላክም")],
+    [tx("Location", "አካባቢ"), tx("Only when you ask for directions. Sent through our server to OpenStreetMap services to find places and a route", "አቅጣጫ ሲጠይቁ ብቻ። ቦታዎችንና መንገድ ለማግኘት በሰርቨራችን በኩል ወደ OpenStreetMap ይላካል"), tx("Not stored", "አይቀመጥም")],
     [tx("Links you check", "የሚፈትሹት ሊንክ"), tx("Analysed in the browser", "በብራውዘር ይተነተናል"), tx("Never fetched, never sent", "አይከፈትም፣ አይላክም")],
     [tx("Calculator passcode", "የካልኩሌተር የይለፍ ኮድ"), tx("Salted PBKDF2 hash in this browser's storage", "በዚህ ብራውዘር ውስጥ እንደ ሃሽ ይቀመጣል"), tx("Never sent anywhere", "የትም አይላክም")],
     [tx("Screenshots you analyse", "የሚተነትኗቸው ስክሪንሾቶች"), tx("Text recognised on this device (the reading model is downloaded from a public CDN)", "ጽሑፉ በዚህ መሣሪያ ይነበባል"), tx("Images never uploaded", "ምስሎቹ አይጫኑም")],
     [tx("Community posts shown in your language", "በቋንቋዎ የሚታዩ የማኅበረሰብ ልጥፎች"), tx("Public post text is sent to a translation service (MyMemory, or Claude if configured)", "የሕዝብ ልጥፍ ጽሑፍ ወደ ትርጉም አገልግሎት ይላካል"), tx("Only already-public, PII-filtered posts", "ቀድሞውንም ይፋ የሆኑ፣ የግል መረጃ የተጣራባቸው ልጥፎች ብቻ")],
     [tx("Read to me", "አንብብልኝ"), tx("Device voice first. Amharic falls back to an online voice for public page text only", "መጀመሪያ የመሣሪያው ድምፅ። ለአማርኛ የሕዝብ ገጽ ጽሑፍ ብቻ የኦንላይን ድምፅ"), tx("Vault items and chat messages are never sent", "የማስቀመጫ ንጥሎችና የቻት መልዕክቶች አይላኩም")],
-    [tx("Accounts, analytics, ads", "አካውንት፣ ትንታኔ፣ ማስታወቂያ"), tx("None", "የለም"), "—"],
+    [tx("Account", "አካውንት"), tx("Scrambled phone or email, scrambled password, your choices", "የተቀየረ ስልክ ወይም ኢሜይል፣ የተቀየረ የይለፍ ቃል፣ ምርጫዎችዎ"), tx("Until you ask us to delete it", "እንድናጠፋው እስኪጠይቁ")],
+    [tx("Community posts", "የማኅበረሰብ ልጥፎች"), tx("Our database, linked to your account so you get replies and can delete them", "የእኛ ዳታቤዝ፣ ምላሽ እንዲደርስዎና እንዲያጠፉት ከአካውንትዎ ጋር የተያያዘ"), tx("30 days", "30 ቀናት")],
+    [tx("Analytics, ads", "ትንታኔ፣ ማስታወቂያ"), tx("None", "የለም"), "—"],
   ];
   return (
     <>
@@ -42,7 +44,7 @@ export default function Privacy() {
           </div>
         </div>
       </div>
-      <div className="mx-auto max-w-6xl px-4 pb-10"><PasscodeCard /></div>
+      <div className="mx-auto max-w-6xl px-4 pb-10 space-y-6"><AiConsentCard /><PasscodeCard /></div>
     </>
   );
 }
@@ -77,5 +79,27 @@ function PasscodeCard() {
         {msg && <p role="status" className={`text-sm font-semibold ${msg.ok ? "text-[#11785d]" : "text-rose"}`}>{msg.text}</p>}
       </form>
     </section>
+  );
+}
+
+/** The AI-training choice made at sign-in, changeable here. Shown only when signed in. */
+function AiConsentCard() {
+  const tx = useTx();
+  const [on, setOn] = useState<boolean | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSignedIn(!!getToken());
+    void getMe().then((m) => setOn(m?.consent ?? false));
+  }, []);
+  if (!signedIn || on === null) return null;
+  return (
+    <label className="card p-5 max-w-xl flex items-start gap-3 cursor-pointer">
+      <input type="checkbox" className="mt-0.5 size-5 accent-ink shrink-0" checked={on} onChange={async (e) => { setOn(e.target.checked); await setConsent(e.target.checked); }} />
+      <span>
+        <span className="block font-medium">{tx("Help improve the AI", "AIውን ለማሻሻል ያግዙ")}</span>
+        <span className="block mt-1 text-sm text-ink/60">{tx("Allow Gasha to use the messages you analyse, with personal details removed, to train and improve its analysis.", "ጋሻ የሚተነትኗቸውን መልዕክቶች የግል መረጃ ተወግዶ ትንተናውን ለማሰልጠንና ለማሻሻል እንዲጠቀም ይፍቀዱ።")}</span>
+      </span>
+    </label>
   );
 }

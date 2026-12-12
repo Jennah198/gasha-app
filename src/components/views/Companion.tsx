@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { useI18n, useTx } from "@/lib/i18n";
+import { FALLBACK, useI18n, useTx } from "@/lib/i18n";
 import { Icon, PageHead } from "../ui";
 import { offlineAnswer, type CompanionSource } from "@/lib/companion-offline";
 
@@ -49,7 +49,7 @@ export default function Companion() {
       if (!res.ok) throw new Error(String(res.status));
       d = await res.json();
     } catch {
-      d = offlineAnswer(question, lang);
+      d = offlineAnswer(question, FALLBACK[lang]);
     }
     setMsgs((m) => [...m, { role: "assistant", text: d.answer ?? tx("Something went wrong.", "ችግር ተፈጥሯል።"), sources: d.sources, urgent: d.urgent, mode: d.mode }]);
     setBusy(false);

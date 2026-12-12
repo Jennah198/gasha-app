@@ -10,7 +10,7 @@ import { useI18n, useTx } from "@/lib/i18n";
 import { Icon } from "./ui";
 
 const SEL = "h1,h2,h3,h4,p,li,label,blockquote,summary,dt,dd,[data-read]";
-const BCP: Record<string, string> = { am: "am", om: "om", en: "en" };
+const BCP: Record<string, string> = { am: "am", om: "om", ti: "ti", so: "so", aa: "aa", en: "en" };
 
 function collect(root: HTMLElement) {
   const all = [...root.querySelectorAll<HTMLElement>(SEL)];
