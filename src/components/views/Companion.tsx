@@ -58,7 +58,7 @@ export default function Companion() {
 
   return (
     <>
-      <PageHead guide="companion" tag="working" title={tx("Safety companion", "የደህንነት አጋዥ")} sub={tx("Answers come only from verified sources and always show them. Not legal, medical or counselling advice.", "መልሶች ከተረጋገጡ ምንጮች ብቻ ይመጣሉ፣ ምንጮቹንም ያሳያሉ። የሕግ፣ የሕክምና ወይም የምክር አገልግሎት አይደለም።")} />
+      <PageHead title={tx("Chat", "ውይይት")} />
       <div className="mx-auto max-w-3xl px-4 py-8">
         <div className="card p-0 overflow-hidden">
           <div className="p-5 space-y-4 min-h-[340px] max-h-[60dvh] overflow-y-auto" aria-live="polite">
@@ -87,7 +87,7 @@ export default function Companion() {
                 )}
               </div>
             ))}
-            {busy && <div className="flex gap-1.5 px-2">{[0, 1, 2].map((i) => <span key={i} className="size-2 rounded-full bg-ink/30 animate-bounce" style={{ animationDelay: `${i * 120}ms` }} />)}</div>}
+            {busy && <div className="flex gap-1.5 px-2">{[0, 1, 2].map((i) => <span key={i} className="size-2 rounded-full bg-ink/30 animate-pulse" style={{ animationDelay: `${i * 120}ms` }} />)}</div>}
             <div ref={end} />
           </div>
           <form className="border-t border-line p-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); void ask(q); }}>

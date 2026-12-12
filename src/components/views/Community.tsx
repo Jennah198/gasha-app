@@ -126,7 +126,7 @@ export default function Community() {
 
   return (
     <>
-      <PageHead guide="community" tag="working" eyebrow={tx("You are not alone", "ብቻዎን አይደሉም")} title={tx("Community", "ማኅበረሰብ")} sub={tx("A pseudonymous, moderated support space. No real names, direct messages or images.", "በብዕር ስም፣ ቁጥጥር ያለበት የመደጋገፊያ ቦታ። እውነተኛ ስም፣ ቀጥተኛ መልዕክት ወይም ምስል የለም።")} />
+      <PageHead title={tx("Community", "ማኅበረሰብ")} />
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-[1fr_320px] gap-6 items-start">
         <div className="space-y-4 min-w-0">
           {crisis && (
@@ -321,7 +321,7 @@ function PostCard({ p, topicLabel, isMine, supported, open, onToggle, onSupport,
       )}
       {p.demo && <div className="mt-2 text-[11px] text-ink/40">{tx("Demo post (synthetic)", "የማሳያ ልጥፍ (ሰው ሰራሽ)")}</div>}
       <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-        <button onClick={onSupport} aria-pressed={supported} className={`chip px-3 py-1.5 border ${supported ? "bg-rose text-white border-rose" : "border-line hover:border-rose"}`}>🤍 {tx("I hear you", "እሰማሻለሁ")} · {p.support}</button>
+        <button onClick={onSupport} aria-pressed={supported} className={`chip px-3 py-1.5 border ${supported ? "bg-rose text-white border-rose" : "border-line hover:border-rose"}`}><Icon name="heart" className="size-3.5" />{tx("I hear you", "እሰማሻለሁ")} · {p.support}</button>
         <button onClick={onToggle} aria-expanded={open} className="chip px-3 py-1.5 border border-line hover:border-ink"><Icon name="chat" className="size-3.5" />{p.replies} {tx("replies", "ምላሾች")}</button>
         <span className="ml-auto flex gap-3 text-ink/50">
           {isMine ? <button onClick={onDelete} className="hover:text-rose">{tx("Delete", "አጥፋ")}</button> : <button onClick={onReport} className="hover:text-rose">{tx("Report", "ሪፖርት")}</button>}

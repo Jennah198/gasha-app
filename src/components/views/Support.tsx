@@ -163,7 +163,18 @@ export default function Support() {
 
   return (
     <>
-      <PageHead guide="support" tag="prototype" eyebrow={tx("One-stop centres · Legal aid · Emergency lines", "የአንድ ማዕከል አገልግሎት · የሕግ እርዳታ · የአደጋ ጊዜ")} title={tx("Find support", "ድጋፍ ያግኙ")} sub={tx("A directory, not a safety guarantee. Each listing shows its source and whether it was verified locally.", "ማውጫ እንጂ የደህንነት ዋስትና አይደለም። እያንዳንዱ ዝርዝር ምንጩንና በአካባቢው መረጋገጡን ያሳያል።")} />
+      <PageHead title={tx("Find help", "እርዳታ ፈልግ")}>
+        <div className="mt-6 grid grid-cols-2 gap-3 max-w-xl">
+          <a href="tel:907" className="rounded-2xl bg-rose text-white p-4 sm:p-5 flex items-center gap-3 hover:bg-ink transition-colors">
+            <Icon name="siren" className="size-6 shrink-0" />
+            <span><span className="block text-2xl sm:text-3xl font-semibold tabular-nums leading-none">907</span><span className="mt-1.5 block text-sm text-white/80">{tx("Emergency", "አደጋ ጊዜ")}</span></span>
+          </a>
+          <a href="tel:991" className="rounded-2xl bg-ink text-white p-4 sm:p-5 flex items-center gap-3 hover:bg-ink-2 transition-colors">
+            <Icon name="shield" className="size-6 shrink-0" />
+            <span><span className="block text-2xl sm:text-3xl font-semibold tabular-nums leading-none">991</span><span className="mt-1.5 block text-sm text-white/80">{tx("Police", "ፖሊስ")}</span></span>
+          </a>
+        </div>
+      </PageHead>
       {/* Phones: controls, map, list in one column. Desktop: controls and list left, map sticky right. */}
       <div className="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-6 gap-y-4 items-start">
         <div className="card p-5 lg:col-start-1">

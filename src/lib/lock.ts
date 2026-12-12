@@ -39,11 +39,17 @@ async function hash(pin: string, salt: Uint8Array, iterations: number) {
 
 export const hasPin = () => !!read()?.h;
 
-type Problem = "short" | "long" | "digit" | "symbol" | "weak";
+type Problem = "short" | "long" | "digit" | "symbol" | "seq" | "weak";
+
+/** Longest passcode, in keys. */
+export const PIN_MAX = 16;
+/** Operator keys; a new passcode needs two of them side by side, like 123++865−965. */
+const OPS = ["+", "−", "×", "÷"];
+const hasOpPair = (chars: string[]) => chars.some((c, i) => i > 0 && OPS.includes(c) && OPS.includes(chars[i - 1]));
 
 function shapeProblem(chars: string[], min: number): Problem | null {
   if (chars.length < min) return "short";
-  if (chars.length > 12) return "long";
+  if (chars.length > PIN_MAX) return "long";
   if (!chars.some((c) => /\d/.test(c))) return "digit";
   if (!chars.some((c) => PIN_SYMBOLS.includes(c))) return "symbol";
   return null;
@@ -51,7 +57,7 @@ function shapeProblem(chars: string[], min: number): Problem | null {
 
 /**
  * Guessable even if the shape is fine:
- *  - contains the on-screen example 12+34, or 1234
+ *  - contains an example shown in the app (58−−302+17, or the older 12+34), or 1234
  *  - fewer than 3 different keys (111+11)
  *  - the digits, symbols ignored, are one key repeated or a straight run (5+5×5, 123456, 65+4321, 7890.1)
  *  - one block typed over and over (12+12+, 1+1+1+)
@@ -59,7 +65,7 @@ function shapeProblem(chars: string[], min: number): Problem | null {
  */
 function isWeakPin(pin: string) {
   const chars = [...pin];
-  if (pin.includes("1234") || pin.includes("12+34")) return true;
+  if (["1234", "12+34", "58−−302+17"].some((x) => pin.includes(x))) return true;
   if (new Set(chars).size < 3) return true;
   const d = chars.filter((c) => /\d/.test(c)).map(Number);
   if (d.length >= 3) {
@@ -70,9 +76,10 @@ function isWeakPin(pin: string) {
   return chars.length <= 7 && /19[4-9]\d|20[0-3]\d/.test(pin);
 }
 
-/** Rules for a new passcode: 6–12 keys, at least one digit and one symbol key, not guessable. */
+/** Rules for a new passcode: 6–16 keys, digits, two operator keys side by side, not guessable. */
 export function pinProblem(pin: string): Problem | null {
-  return shapeProblem([...pin], 6) ?? (isWeakPin(pin) ? "weak" : null);
+  const chars = [...pin];
+  return shapeProblem(chars, 6) ?? (hasOpPair(chars) ? null : "seq") ?? (isWeakPin(pin) ? "weak" : null);
 }
 
 /** Live hint while creating. Strong = valid, 8+ keys, 5+ different keys. */
@@ -96,7 +103,7 @@ export async function setPin(pin: string, lang?: Lang) {
   weak = pinProblem(pin) !== null;
 }
 
-/** Unlock check. Accepts the old 4–12 key format so passcodes made before the stricter rules still work. */
+/** Unlock check. Accepts older, looser formats (4+ keys, no operator pair) so existing passcodes still work. */
 export async function checkPin(pin: string) {
   const s = read();
   const iter = s?.h ? iterOf(s) : null;

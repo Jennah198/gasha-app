@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "../ui";
 // Day-by-day timeline of the conversation. Bars = messages from others; marks = messages cited as evidence.
 import { useI18n, useTx } from "@/lib/i18n";
 import { ETH_MONTHS, fmtEth, fmtGreg, toEth } from "@/lib/ethdate";
@@ -38,7 +39,7 @@ export default function Timeline({ conv, findings, onPick }: { conv: NormalizedC
           <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm bg-ink/70" />{tx("from others", "ከሌሎች")}</span>
           <span className="flex items-center gap-1"><span className="size-2.5 rounded-sm bg-ink/15" />{tx("from you", "ከእርስዎ")}</span>
           <span className="flex items-center gap-1"><span className="size-2.5 rounded-full bg-rose" />{tx("cited message", "የተጠቀሰ መልዕክት")}</span>
-          <span className="flex items-center gap-1">☾ {tx("23:00–05:00", "ሌሊት")}</span>
+          <span className="flex items-center gap-1"><Icon name="moon" className="size-3" />{tx("23:00–05:00", "ሌሊት")}</span>
         </div>
       </div>
       <div className="mt-4 flex items-end gap-[3px] h-40 overflow-x-auto pb-6 relative">
@@ -47,7 +48,7 @@ export default function Timeline({ conv, findings, onPick }: { conv: NormalizedC
             <div className="flex flex-col-reverse items-center gap-0.5 mb-1">
               {b.marks.map((mk) => (
                 <button key={mk.id} title={mk.id} onClick={() => { onPick(mk.id); document.getElementById(`msg-${mk.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }); }}
-                  className="size-3 rounded-full ring-2 ring-white grid place-items-center text-[7px] text-white" style={{ background: color[mk.level] }} aria-label={`Message ${mk.id}`}>{mk.night ? "☾" : ""}</button>
+                  className="size-3 rounded-full ring-2 ring-white grid place-items-center text-[7px] text-white" style={{ background: color[mk.level] }} aria-label={`Message ${mk.id}`}>{mk.night && <Icon name="moon" className="size-2" />}</button>
               ))}
             </div>
             <div className="w-full rounded-t bg-ink/70" style={{ height: `${(b.others / max) * 70}%` }} />

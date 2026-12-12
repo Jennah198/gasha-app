@@ -1,12 +1,12 @@
 "use client";
 // The disguise. Looks and behaves like a stock phone calculator.
 //  - First visit on a device: the calculator asks the person to create a passcode on its own
-//    keypad (6–12 keys, digits plus at least one symbol, no easy patterns). It's typed twice to confirm.
+//    keypad (6–16 keys, digits plus two operator keys side by side, no easy patterns). Typed twice to confirm.
 //  - After that: a fully working calculator. Typing the passcode and pressing "=" opens the app.
 //    A wrong passcode just calculates, so nothing reveals that there is anything behind it.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LANGS, type Lang } from "@/lib/i18n";
-import { checkPin, hasPin, pinProblem, pinStrength, prefLang, setPin } from "@/lib/lock";
+import { checkPin, hasPin, PIN_MAX, pinProblem, pinStrength, prefLang, setPin } from "@/lib/lock";
 
 type Op = "+" | "−" | "×" | "÷" | null;
 const KEYS: { k: string; kind: "fn" | "op" | "num"; wide?: boolean }[] = [
@@ -23,9 +23,10 @@ const COPY = {
   confirm: { am: "ለማረጋገጥ ኮዱን እንደገና ይጻፉ፣ ከዚያ =", om: "Mirkaneessuuf koodii irra deebi'ii barreessi, achi =", en: "Type it again to confirm, then =" },
   mismatch: { am: "አልተመሳሰሉም። እንደገና ይጀምሩ።", om: "Wal hin simne. Irra deebi'ii jalqabi.", en: "They didn't match. Start again." },
   short: { am: "ቢያንስ 6 ቁልፎች ያስፈልጋሉ።", om: "Yoo xiqqaate furtuu 6 barbaachisa.", en: "Use at least 6 keys." },
-  long: { am: "ከ12 ቁልፎች አይበልጥ።", om: "Furtuu 12 hin caalin.", en: "Use at most 12 keys." },
+  long: { am: "ከ16 ቁልፎች አይበልጥ።", om: "Furtuu 16 hin caalin.", en: "Use at most 16 keys." },
   digit: { am: "ቢያንስ አንድ ቁጥር ይጨምሩ።", om: "Yoo xiqqaate lakkoofsa tokko dabali.", en: "Add at least one number." },
   symbol: { am: "ቢያንስ አንድ ምልክት ይጨምሩ (+ − × ÷ . %)።", om: "Yoo xiqqaate mallattoo tokko dabali (+ − × ÷ . %).", en: "Add at least one symbol (+ − × ÷ . %)." },
+  seq: { am: "ሁለት ምልክቶችን ጎን ለጎን ያስቀምጡ፣ ለምሳሌ −− ወይም +×።", om: "Mallattoo lama walitti aansii kaa'i, fakkeenyaaf −− ykn +×.", en: "Put two symbols side by side, like −− or +×." },
   weak: { am: "በቀላሉ ሊገመት ይችላል። ምሳሌውን፣ ድግግሞሽንና እንደ 123456 ያሉ ተከታታይ ቁጥሮችን ያስወግዱ።", om: "Salphaatti tilmaamama. Fakkeenya, irra deebii fi tartiiba akka 123456 hin fayyadamin.", en: "Too easy to guess. Avoid the example, repeats and runs like 123456." },
   recover: { am: "ኮዱን ከረሱ ልንመልሰው አንችልም። የተሳሳተ ኮድ ዝም ብሎ ያሰላል።", om: "Koodii yoo irraanfatte deebisuu hin dandeenyu. Koodiin dogoggoraa herrega qofa hojjeta.", en: "We can't recover a forgotten code. A wrong code just calculates." },
   show: { am: "አሳይ", om: "Agarsiisi", en: "Show" },
@@ -37,14 +38,14 @@ const STRENGTH = {
   strong: { am: "ጥንካሬ፦ ጠንካራ", om: "Cimina: cimaa", en: "Strength: strong", color: "bg-[#30d158]" },
 };
 
-// How to get in, shown on first load in the language currently picked on the switch.
-const HOW: Record<Lang, string> = {
-  am: "ከ6 እስከ 12 ቁልፎች ያሉት፣ ቁጥሮችና አንድ ምልክት ያለው ኮድ ፈጥረው = ይጫኑ። ከዚያ በኋላ ኮድዎን ጽፈው = ሲጫኑ ጋሻ ይከፈታል።",
-  om: "Koodii furtuu 6 hanga 12 qabu, lakkoofsaa fi mallattoo tokko of keessaa qabu uumiitii = tuqi. Booda koodii kee barreessiitii yommuu = tuqxu Gaashaan ni banama.",
-  en: "Create a 6–12 key code with numbers and a symbol, then press =. After that, type it and press = to open Gasha.",
-};
-const BRAND: Record<Lang, string> = { am: "ጋሻ", om: "Gaashaa", en: "Gasha" };
-const EXAMPLE = ["1", "2", "+", "3", "4", "="];
+// First-run steps, in the language picked on the switch. The current step is highlighted.
+const STEPS: Record<Lang, string>[] = [
+  { am: "6–16 ቁልፎችን ይጻፉ። ሁለት ምልክቶችን ጎን ለጎን ያካትቱ።", om: "Furtuu 6–16 barreessi. Mallattoo lama walitti aansee galchi.", en: "Type 6–16 keys. Include two symbols side by side." },
+  { am: "= ይጫኑ፣ እንደገና ይጻፉት፣ ደግመው = ይጫኑ።", om: "= tuqi, irra deebi'ii barreessi, ammas = tuqi.", en: "Press =, type it again, then press = again." },
+  { am: "በሚቀጥለው ጊዜ፦ ኮድዎን ጽፈው = ሲጫኑ ይከፈታል።", om: "Yeroo itti aanu: koodii kee barreessiitii = tuqi, ni banama.", en: "Next time: type your passcode and press = to open." },
+];
+// Shown as keycaps. pinProblem rejects it, so nobody can copy it as their passcode.
+const EXAMPLE = ["5", "8", "−", "−", "3", "0", "2", "+", "1", "7"];
 
 function fmt(n: number) {
   if (!isFinite(n)) return "Error";
@@ -83,7 +84,7 @@ export default function Calculator({ onUnlock }: { onUnlock: (lang: Lang) => voi
     setNote(null);
     if (k === "AC") return setEntry("");
     if (k === "±") return setEntry((e) => [...e].slice(0, -1).join("")); // acts as backspace while creating
-    if (k !== "=") return setEntry((e) => ([...e].length < 12 ? e + k : e));
+    if (k !== "=") return setEntry((e) => ([...e].length < PIN_MAX ? e + k : e));
     if (mode === "setup") {
       const p = pinProblem(entry);
       if (p) return setNote(p);
@@ -129,34 +130,44 @@ export default function Calculator({ onUnlock }: { onUnlock: (lang: Lang) => voi
 
   const setup = mode === "setup" || mode === "confirm";
   const shown = setup ? (entry ? (visible ? entry : "•".repeat([...entry].length)) : "") : display;
-  const size = shown.length > 9 ? "text-5xl" : shown.length > 7 ? "text-6xl" : "text-7xl";
+  const size = shown.length > 12 ? "text-4xl" : shown.length > 9 ? "text-5xl" : shown.length > 7 ? "text-6xl" : "text-7xl";
 
   return (
     <main className="min-h-dvh bg-black text-white flex items-end sm:items-center justify-center select-none" style={{ fontFamily: "-apple-system, 'SF Pro Display', 'Helvetica Neue', Roboto, var(--font-noto-ethiopic), sans-serif" }}>
       <div className="w-full max-w-sm px-4 pb-8 sm:pb-6 sm:rounded-[44px] sm:bg-black sm:shadow-[0_0_0_10px_#1c1c1e] sm:py-8">
         {setup && (
-          <div className="mb-3 rounded-3xl bg-[#1c1c1e] p-4 text-[13px] leading-snug" aria-live="polite">
+          <div className="mb-3 rounded-3xl bg-[#1c1c1e] p-4" aria-live="polite">
             <div className="flex items-center justify-between gap-2">
-              <div className="font-semibold text-[15px]">{mode === "setup" ? COPY.create[lang] : COPY.confirm[lang]}</div>
+              <h1 className="font-semibold text-[17px]">{mode === "setup" ? COPY.create[lang] : COPY.confirm[lang]}</h1>
               <div className="flex rounded-full bg-black/60 p-0.5" role="radiogroup" aria-label="Language">
                 {LANGS.map((l) => (
                   <button key={l.id} role="radio" aria-checked={lang === l.id} onClick={() => setLang(l.id)} className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${lang === l.id ? "bg-[#FFC5D3] text-black" : "text-white/60"}`}>{l.label}</button>
                 ))}
               </div>
             </div>
-            <div className="mt-2 flex items-center gap-1" aria-label="Example: 1 2 + 3 4 =">
-              {EXAMPLE.map((k, i) => (
-                <span key={i} aria-hidden="true" className={`grid place-items-center size-7 rounded-full text-[14px] ${k === "=" || k === "+" ? "bg-[#ff9f0a] text-white" : "bg-[#333333] text-white"}`}>{k}</span>
-              ))}
-              <span aria-hidden="true" className="ml-1 whitespace-nowrap text-white/70 text-[12px]">→ {BRAND[lang]}</span>
+            <ol lang={lang} className="mt-3 space-y-2 text-[14px] leading-snug">
+              {STEPS.map((st, i) => {
+                const now = (mode === "setup" && i === 0) || (mode === "confirm" && i === 1);
+                return (
+                  <li key={i} className={`flex gap-2.5 ${now ? "text-white" : "text-white/45"}`}>
+                    <span aria-hidden="true" className={`grid place-items-center size-5 shrink-0 rounded-full text-[11px] font-semibold tabular-nums ${now ? "bg-[#ff9f0a] text-white" : "bg-[#333333] text-white/60"}`}>{i + 1}</span>
+                    <span>{st[lang]}</span>
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="mt-3 flex items-center gap-1" role="img" aria-label={`Example: ${EXAMPLE.join(" ")}`}>
+              {EXAMPLE.map((k, i) => {
+                const pair = i === 2 || i === 3;
+                return <span key={i} aria-hidden="true" className={`grid place-items-center size-6 rounded-full text-[13px] ${pair ? "bg-[#ff9f0a] text-white" : "bg-[#333333] text-white/80"}`}>{k}</span>;
+              })}
             </div>
-            <p lang={lang} className="mt-2 text-[13px] text-white/85">{HOW[lang]}</p>
-            <p className="mt-2 text-white/45 text-[12px]">{COPY.recover[lang]}</p>
+            <p className="mt-3 text-white/45 text-[12px]">{COPY.recover[lang]}</p>
             {mode === "setup" && entry && !note && (() => {
               const st = STRENGTH[pinStrength(entry)];
               return <p className="mt-2 flex items-center gap-1.5 text-[12px] text-white/70"><span aria-hidden="true" className={`size-2 rounded-full ${st.color}`} />{st[lang]}</p>;
             })()}
-            {note &&<p role="alert" className="mt-2 font-semibold text-[#FFC5D3]">{COPY[note][lang]}</p>}
+            {note && <p role="alert" className="mt-2 font-semibold text-[13px] text-[#FFC5D3]">{COPY[note][lang]}</p>}
           </div>
         )}
         <div className="flex items-center justify-end gap-2 px-3 min-h-6 text-white/45 text-xl tabular-nums truncate">
