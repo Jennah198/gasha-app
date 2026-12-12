@@ -46,14 +46,14 @@ function HelpLine({ n, label }: { n: string; label: string }) {
     timer.current = setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <li className="flex items-stretch gap-1 rounded-xl bg-white/15">
-      <a href={`tel:${n}`} className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-xl px-4 hover:bg-white/10 transition-colors">
-        <Icon name="phone" className="size-[18px] shrink-0" />
+    <li className="flex items-stretch gap-1 rounded-xl border border-[#f3dbe2] bg-white">
+      <a href={`tel:${n}`} className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-xl px-4 hover:bg-tint-rose/60 transition-colors">
+        <Icon name="phone" className="size-[18px] shrink-0 text-rose" />
         <span className="text-2xl font-semibold tabular-nums">{n}</span>
-        <span className="min-w-0 text-sm leading-5 text-white/85">{label}</span>
+        <span className="min-w-0 text-sm leading-5 text-ink/70">{label}</span>
       </a>
       <button onClick={() => void copy()} aria-label={`${tx("Copy", "ቅዳ")} ${n}`}
-        className="flex min-w-14 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-medium hover:bg-white/10 transition-colors">
+        className="flex min-w-14 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-medium text-rose hover:bg-tint-rose/60 transition-colors">
         <Icon name={copied ? "check" : "copy"} className="size-[18px]" />
         <span className={copied ? "" : "sr-only"} aria-live="polite">{copied ? tx("Copied", "ተቀድቷል") : ""}</span>
       </button>
@@ -69,13 +69,13 @@ export default function Home() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-6 md:py-12 grid gap-4 md:grid-cols-[1.1fr_1fr] md:gap-6 md:items-start">
-      <div className="rounded-2xl bg-rose p-5 text-white md:p-6">
+      <div className="rounded-2xl border border-[#f6d3dd] bg-tint-rose p-5 text-ink md:p-6">
         <h1 className="text-2xl font-semibold leading-8">{t("cta_help")}</h1>
-        <p className="mt-1 text-[15px] text-white/85">{tx("Tap to call, or copy the number. Call only if it is safe", "ለመደወል ይንኩ ወይም ቁጥሩን ይቅዱ። ደህንነትዎ ከተጠበቀ ብቻ ይደውሉ")}</p>
+        <p className="mt-1 text-[15px] text-ink/70">{tx("Tap to call, or copy the number. Call only if it is safe", "ለመደወል ይንኩ ወይም ቁጥሩን ይቅዱ። ደህንነትዎ ከተጠበቀ ብቻ ይደውሉ")}</p>
         <ul className="mt-4 space-y-2">
           {LINES.map((l) => <HelpLine key={l.n} n={l.n} label={pick(l)} />)}
         </ul>
-        <button onClick={() => go("support")} className="mt-4 flex min-h-11 items-center gap-2 text-[15px] font-medium underline underline-offset-4">
+        <button onClick={() => go("support")} className="mt-4 flex min-h-11 items-center gap-2 text-[15px] font-medium text-rose underline underline-offset-4">
           {tx("Find a safe place near you", "በአቅራቢያዎ ደህንነቱ የተጠበቀ ቦታ ያግኙ")} <Icon name="arrow" className="size-[18px]" />
         </button>
       </div>
