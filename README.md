@@ -5,7 +5,7 @@ BRUH-Enat Women's Tech Innovation Hackathon 2026 prototype. Amharic-first, with 
 ```bash
 npm install
 cp .env.example .env.local   # optional: add ANTHROPIC_API_KEY
-npm run dev                  # http://localhost:3000 → calculator → create a passcode (6–12 keys with a digit and a symbol, e.g. 58×3+71), then type it and press =
+npm run dev                  # http://localhost:3000 → calculator → create a passcode (e.g. 12+34), then type it and press =
 npm run eval                 # score the pipeline on the labelled synthetic corpus
 ```
 
